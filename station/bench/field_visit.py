@@ -79,7 +79,7 @@ def visit(root, ask=input, *, simulation=None, from_receivers=False, start="m2")
             "VLC 直连，只传视频。",
             "VLC 仍然直连，加入找球。保持原取景和拍摄模式。",
             "保留找球，换低延迟接收器直连。",
-            "前面通过后，保持接收器和找球，再对照 720p90。",
+            "前面能正常传完后，保持接收器和找球，再对照 720p90。",
         )
         for text, comparison in zip(steps, v18_dual.VIDEO_SEQUENCE):
             stages.append((comparison[0], text, lambda row=comparison:
