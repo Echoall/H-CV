@@ -28,10 +28,11 @@ def capture(run, vlc, url, plan, simulated):
                 if clock.cancelled:
                     raise KeyboardInterrupt from None
                 raise
+        progress = {"observe_progress": True} if plan.get("video_sequence") else {}
         result = low_delay.receive(url, folder, *low_delay.binaries(), plan["seconds"] + 2, plan["framedrop"],
                                    env=env, diagnostic=diagnostic,
                                    tick=update_clock if clock else None,
-                                   display_rect=clock.video_rect if clock else None)
+                                   display_rect=clock.video_rect if clock else None, **progress)
     finally:
         if clock:
             clock.close()

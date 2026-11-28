@@ -113,12 +113,18 @@ def physical(run, mode, ask, original, vlc):
     if combined:
         from station.bench.hubei_m1 import prepare
         entry = prepare(run, v18=v18_combined)
+    elif v18_combined:
+        from station.bench import m1_v18
+        m1_v18.prepare(run, combined=True)
+        entry = "detection = None\n"
     if v18_combined:
         devices = power.boards()
         if len(devices) != 1:
             raise RuntimeError("无法确认唯一的 USB 设备，本轮未开始。")
         run.usb_board = devices[0]
-    if run.summary["plan"].get("optical"):
+    if run.summary["plan"].get("video_sequence"):
+        print("保持轨道取景，视频窗口会自动关闭。")
+    elif run.summary["plan"].get("optical"):
         print("请固定相机，对准电脑左半边，两轮保持位置和光照。")
     elif run.summary["plan"].get("receiver_ab"):
         print("两轮请保持同样的取景和光照。")
@@ -134,7 +140,7 @@ def physical(run, mode, ask, original, vlc):
     if comparison:
         observe = bool(run.summary["plan"].get("receiver_ab"))
         source = (script + "\nrun(%r, supervised_stop=%r, observe=%r)\n" % (wifi, supervised_stop, observe)).encode()
-    elif combined:
+    elif combined or v18_combined:
         if run.summary["plan"].get("sensor_mode"):
             width, height, fps = run.summary["plan"]["sensor_mode"]
             if (width, height, fps) not in ((1920, 1080, 60), (1280, 720, 90)):

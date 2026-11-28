@@ -84,7 +84,7 @@ def remux_mp4(directory, ffmpeg):
 
 
 def receive(url, directory, ffmpeg, ffplay, seconds, framedrop, *, diagnostic=False, env=None, tick=None,
-            display_rect=None):
+            display_rect=None, observe_progress=False):
     target = urlsplit(url)
     if (target.scheme != "rtsp" or not target.hostname or not target.port or target.username is not None
             or target.path in ("", "/") or target.query or target.fragment or seconds <= 0):
@@ -95,6 +95,11 @@ def receive(url, directory, ffmpeg, ffplay, seconds, framedrop, *, diagnostic=Fa
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     with receiver_path(url, directory, diagnostic, result) as local:
         ingest, display = commands(ffmpeg, ffplay, local, framedrop)
+        if observe_progress:
+            ingest[1:1] = ["-stats_period", "0.25", "-progress", "receiver.progress"]
+        progress = directory / "receiver.progress"
+        progress_start = progress_end = None
+        previous_frame = 0
         if display_rect:
             left, top, width, height = display_rect
             display[1:1] = ["-alwaysontop", "-noborder", "-left", str(left), "-top", str(top),
@@ -117,6 +122,18 @@ def receive(url, directory, ffmpeg, ffplay, seconds, framedrop, *, diagnostic=Fa
                     if writer.poll() is not None or viewer.poll() is not None:
                         reason = "receiver_exit" if writer.poll() is not None else "player_exit"
                         break
+                    if observe_progress and progress.is_file():
+                        with progress.open("rb") as stream:
+                            stream.seek(max(0, progress.stat().st_size - 2048))
+                            # Ignore an incomplete final report.
+                            for field in stream.read().split(b"\n")[:-1]:
+                                if field.startswith(b"frame="):
+                                    number = field[6:].strip()
+                                    if number.isdigit() and int(number) > previous_frame:
+                                        previous_frame = int(number)
+                                        progress_end = time.time()
+                                        if progress_start is None:
+                                            progress_start = progress_end
                     if tick:
                         tick()
                     time.sleep(0.006 if tick else 0.05)
@@ -139,6 +156,8 @@ def receive(url, directory, ffmpeg, ffplay, seconds, framedrop, *, diagnostic=Fa
                     tick()
     result.update(reason=reason, recorder_exit=writer.returncode, player_exit=viewer.returncode,
                   framedrop=framedrop, mp4_ready=remux_mp4(directory, ffmpeg))
+    if observe_progress:
+        result.update(client_progress_start_epoch=progress_start, client_progress_end_epoch=progress_end)
     (directory / "receiver.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 

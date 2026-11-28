@@ -54,6 +54,12 @@ def wizard(output, simulate=False, port="auto"):
         status = "全部通过" if summary["passed"] else ("有项目未达标" if summary["complete"] else "未完成")
         text = [f"# M2 {'电脑模拟' if simulate else '现场'}", "", f"{status}，已记录 {len(results)} 项。",
                 summary.get("error", ""), "", "详见 measurements/results.csv。" if results else "本轮尚无测量数据。"]
+        insertion = results.get("insertion", {})
+        frames = insertion.get("frames_including_change")
+        if insertion:
+            number = f"{frames} 帧（含球首次入画）" if frames is not None else "未确认有效帧变化"
+            verdict = "通过" if insertion["passed"] else "未达到验收条件"
+            text.extend(["", f"M1 真球进入后 VALID=1（上限 3 帧）记录为 {number}，{verdict}。"])
         (output / "summary.md").write_text("\n".join(text) + "\n", encoding="utf-8")
         print(status, summary.get("error", ""), output)
     return 0 if summary["passed"] else 2

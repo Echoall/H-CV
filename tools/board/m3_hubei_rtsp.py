@@ -223,9 +223,11 @@ def run(wifi, detection=None, private_pool=False):
     print("HCV_RTSP_PRIVATE,%s,%d,%s" % (address, RTSP_PORT, RTSP_SESSION))
     if ap:
         print("HCV_AP_READY")
-    if private_pool and detection is not None:
+    if private_pool:
         from hcv.video_observation import MainHeartbeat, observed_server
-        detection.main_heartbeat = MainHeartbeat()
+        heartbeat = MainHeartbeat()
+        if detection is not None:
+            detection.main_heartbeat = heartbeat
         server = observed_server(CameraRtspServer)
     else:
         server = CameraRtspServer()
@@ -237,14 +239,16 @@ def run(wifi, detection=None, private_pool=False):
         began = last = time.ticks_ms()
         while time.ticks_diff(time.ticks_ms(), began) < 125000:
             tick()
-            time.sleep(1)
+            time.sleep_ms(250 if private_pool else 1000)
+            if private_pool:
+                heartbeat.tick()
             if server.thread_over:
                 raise RuntimeError("encoder thread exited early")
             if time.ticks_diff(time.ticks_ms(), last) >= 5000:
                 server.status()
                 last = time.ticks_ms()
     finally:
-        if private_pool and detection is not None:
+        if private_pool:
             print("HCV_SERVICE_STOP_BEGIN")
         server.stop()
         print("HCV_CH0_CONFIG_CLEANUP")

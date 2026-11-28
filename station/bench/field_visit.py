@@ -4,10 +4,10 @@ import subprocess
 import sys
 from types import SimpleNamespace
 
-from station.bench import bench, m1_v18, player_compare, sensor_reuse, v18_dual
+from station.bench import bench, m1_v18, m2, player_compare, sensor_reuse, v18_dual
 
 
-def visit(root, ask=input, *, simulation=None, from_receivers=False):
+def visit(root, ask=input, *, simulation=None, from_receivers=False, start="m2"):
     root.mkdir(parents=True)
     simulated = bool(simulation)
     args = SimpleNamespace(runs=root, simulate=simulation, replay=None, skip_mode_list=False,
@@ -70,11 +70,29 @@ def visit(root, ask=input, *, simulation=None, from_receivers=False):
     )
     if from_receivers:
         stages = stages[2:]
+    elif start in ("m2", "video"):
+        stages = [
+            ("M2", "用 USB 做标定，准备纸尺、水平仪、钢球和台灯。",
+             lambda: m2.wizard(root / "m2", simulate=simulated)),
+        ] if start == "m2" else []
+        steps = (
+            "VLC 直连，只传视频。",
+            "VLC 仍然直连，加入找球。保持原取景和拍摄模式。",
+            "保留找球，换低延迟接收器直连。",
+            "前面通过后，保持接收器和找球，再对照 720p90。",
+        )
+        for text, comparison in zip(steps, v18_dual.VIDEO_SEQUENCE):
+            stages.append((comparison[0], text, lambda row=comparison:
+                           v18_dual.run_mode(root, row[3], ask, simulation, comparison=row)))
     try:
         for name, prompt, action in stages:
             print(name, prompt, flush=True)
-            if not simulated and ask("回车继续；输入 q 保存并退出 > ").strip().lower() == "q":
-                break
+            if not simulated:
+                if name in ("vlc-chn0", "vlc-chn1", "ffplay-chn1", "ffplay-chn1-90"):
+                    if ask("本轮要暂时连接板载 Wi-Fi。输入「视频」继续，回车保存退出 > ").strip() != "视频":
+                        break
+                elif ask("回车继续；输入 q 保存并退出 > ").strip().lower() == "q":
+                    break
             row = {"stage": name, "started": bench.now(), "status": "running"}
             result["stages"].append(row)
             bench.write_json(root / "visit.json", result)
@@ -95,9 +113,9 @@ def visit(root, ask=input, *, simulation=None, from_receivers=False):
     finally:
         result["finished_available_steps"] = len(result["stages"]) == len(stages)
         complete = result["finished_available_steps"] and all(r["status"] == "passed" for r in result["stages"])
-        result["full_visit_accepted"] = bool(complete and not simulated and not from_receivers)
+        result["full_visit_accepted"] = bool(complete and not simulated and not from_receivers and start == "all")
         bench.write_json(root / "visit.json", result)
         print("结果目录", root, flush=True)
-    if any(r["status"] == "failed" for r in result["stages"]):
+    if any(r["status"] in ("failed", "detection_timing_failed") for r in result["stages"]):
         return 1
     return 0 if complete else 2

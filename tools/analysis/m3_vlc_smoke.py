@@ -95,6 +95,10 @@ def record_with_libvlc(vlc, url, recording, *, seconds=5, diagnostic_log=True, s
                 raise RuntimeError("LibVLC could not start playback")
             resources.callback(api("media_player_stop", None, instance_type), player)
             state = api("media_player_get_state", ctypes.c_int, instance_type)
+            if hubei:
+                get_time = api("media_player_get_time", ctypes.c_int64, instance_type)
+                previous_position = -1
+                progress_start = progress_end = None
             deadline = time.monotonic() + 8
             while (current_state := state(player)) != 3:
                 if time.monotonic() >= deadline or current_state in (6, 7):
@@ -121,15 +125,23 @@ def record_with_libvlc(vlc, url, recording, *, seconds=5, diagnostic_log=True, s
                     window.tick(elapsed)
                 if hubei and elapsed >= next_sample:
                     next_sample = elapsed + 0.2
-                    if window is None:
+                    position = get_time(player)
+                    if position > previous_position and position > 0:
+                        previous_position = position
+                        progress_end = time.time()
+                        if progress_start is None:
+                            progress_start = progress_end
+                    if render_pipe is not None:
                         if render_pipe.error:
                             raise render_pipe.error
                         current = render_pipe.frames.picture
-                    else:
+                    elif window is not None:
                         # Sample the returned image only. The running PC clock is on the left.
                         image = window.grab()
                         w, h = image.size
                         current = image.crop((w // 2, h // 6, w, 5 * h // 6)).resize((160, 96)).tobytes()
+                    else:
+                        current = None
                     if current is not None and current != previous:
                         if last is None or elapsed - last > 1:
                             first = elapsed
@@ -144,7 +156,8 @@ def record_with_libvlc(vlc, url, recording, *, seconds=5, diagnostic_log=True, s
                 display = dict(changed_display_samples=samples,
                       continuous_display_s=round(longest, 3),
                       display_start_epoch=display_epoch + longest_start,
-                      display_end_epoch=display_epoch + longest_start + longest)
+                      display_end_epoch=display_epoch + longest_start + longest,
+                      client_progress_start_epoch=progress_start, client_progress_end_epoch=progress_end)
                 if render_pipe is not None:
                     display["headless_rendered_frames"] = render_pipe.frames.frame_count
                 print("HCV_DISPLAY " + json.dumps(display), flush=True)

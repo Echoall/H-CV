@@ -11,11 +11,11 @@ def test_cancel_and_failed_sensor_leave_following_stages_untouched(tmp_path, mon
     def unexpected(*args):
         pytest.fail("started a physical test")
     monkeypatch.setattr(field_visit.sensor_reuse, "field", unexpected)
-    assert field_visit.visit(tmp_path/"cancelled", lambda _: "q") == 2
+    assert field_visit.visit(tmp_path/"cancelled", lambda _: "q", start="all") == 2
     assert json.loads((tmp_path/"cancelled/visit.json").read_text())["stages"] == []
     monkeypatch.setattr(field_visit.sensor_reuse, "field", lambda *args: 1)
     monkeypatch.setattr(field_visit.m1_v18, "main", unexpected)
-    assert field_visit.visit(tmp_path/"failed", lambda _: "") == 1
+    assert field_visit.visit(tmp_path/"failed", lambda _: "", start="all") == 1
     record = json.loads((tmp_path/"failed/visit.json").read_text())
     assert [(r["stage"],r["status"]) for r in record["stages"]] == [("S0a","failed")]
     assert not record["full_visit_accepted"]
@@ -52,6 +52,26 @@ def test_resuming_at_receivers_runs_only_remaining_stages(tmp_path, monkeypatch)
     assert completed == ["receivers", 60, 90]
     assert record["previous_stages_not_run"] == ["S0a", "S1"]
     assert record["finished_available_steps"] and not record["full_visit_accepted"]
+
+
+def test_default_visit_starts_with_usb_and_orders_video_comparison(tmp_path, monkeypatch):
+    completed = []
+
+    def calibrate(root, simulate):
+        completed.append(("m2", simulate))
+        return 0
+
+    def dual(root, mode, ask, simulation, *, comparison):
+        completed.append(comparison)
+        return 0 if not comparison[2] else "detection_timing_failed"
+
+    monkeypatch.setattr(field_visit.m2, "wizard", calibrate)
+    monkeypatch.setattr(v18_dual, "run_mode", dual)
+    replies = iter(("", "视频", "视频", "视频", ""))
+    assert field_visit.visit(tmp_path / "run", lambda _: next(replies)) == 1
+    assert completed == [("m2", False), ("vlc-chn0", "vlc200", False, (1920, 1080, 60)),
+                         ("vlc-chn1", "vlc200", True, (1920, 1080, 60)),
+                         ("ffplay-chn1", "ffplay", True, (1920, 1080, 60))]
 
 
 @pytest.mark.parametrize("fps", (60, 90))
