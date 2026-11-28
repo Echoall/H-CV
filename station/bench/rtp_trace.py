@@ -57,7 +57,7 @@ def _record_describe(header, body, from_board, at_ms, requests, redact):
 
 
 @contextmanager
-def trace(endpoint, stats, redact, *, on_frame_end=None):
+def trace(endpoint, stats, redact, *, on_frame_end=None, describe_body=None, on_video_packet=None):
     target = urlsplit(endpoint)
     cancelled = Event()
     with socket.socket() as listener:
@@ -133,6 +133,8 @@ def trace(endpoint, stats, redact, *, on_frame_end=None):
                                             last_ns = stamp
                                             sequence = int.from_bytes(header[6:8], "big")
                                             ssrc = header[12:16]
+                                            if on_video_packet is not None:
+                                                on_video_packet(header[4:], stamp)
                                             if on_frame_end is not None and header[5] & 0x80:
                                                 on_frame_end(stamp, int.from_bytes(header[8:12], "big"), sequence)
                                             if ssrc == last_ssrc and sequence != expected_sequence:
@@ -144,6 +146,11 @@ def trace(endpoint, stats, redact, *, on_frame_end=None):
                                     elif not (from_board and board_passthrough):
                                         _record_describe(header, body, from_board, stamp // 1_000_000,
                                                          describes, redact)
+                                        if (from_board and describe_body is not None and body.startswith(b"v=")
+                                                and b"application/sdp" in header.lower()):
+                                            body = describe_body(body)
+                                            header = re.sub(rb"(?im)^(Content-Length:[ \t]*)\d+",
+                                                            lambda match: match[1] + str(len(body)).encode(), header)
                                         cseq = re.search(rb"(?im)^CSeq:[ \t]*(\d+)", header)
                                         if not from_board and header.startswith(b"PLAY ") and cseq:
                                             play_sequence = cseq[1]

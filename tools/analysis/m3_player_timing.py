@@ -130,7 +130,7 @@ def summarize(samples, started, rejected):
 
 
 @contextmanager
-def marked_source(out, ffmpeg, mediamtx):
+def marked_source(out, ffmpeg, mediamtx, *, encoder_options=()):
     tcp = local_port()
     url = f"rtsp://127.0.0.1:{tcp}/hcv"
     cfg = out / "server.yml"
@@ -156,7 +156,7 @@ def marked_source(out, ffmpeg, mediamtx):
         encoder = spawn("publisher", [ffmpeg.resolve(), "-hide_banner", "-loglevel", "warning",
                         "-f", "rawvideo", "-pixel_format", "gray", "-video_size", f"{WIDTH}x{HEIGHT}",
                         "-framerate", str(FPS), "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset",
-                        "ultrafast", "-tune", "zerolatency", "-g", "10", "-pix_fmt", "yuv420p",
+                        "ultrafast", "-tune", "zerolatency", "-g", "10", "-pix_fmt", "yuv420p", *encoder_options,
                         "-f", "rtsp", "-rtsp_transport", "tcp", url], stdin=subprocess.PIPE)
         done = Event()
         thread = Thread(target=publish, args=(encoder.stdin, stamps, done), daemon=True)
