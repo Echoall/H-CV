@@ -193,9 +193,12 @@ def record(port, directory, transition=False, calibration_path=None, seconds=2, 
     return rows, result
 
 
-def capture_ball_samples(port, directory, fingerprint):
+def capture_ball_samples(port, directory, fingerprint, *, config_directory=None):
     countdown()
-    run_cued_capture(port, directory, "m2_reference.py", "HCV_BALL_SAMPLES = True\n",
+    params = "HCV_BALL_SAMPLES = True\n"
+    if config_directory:
+        params += f"HCV_M2_CONFIG_DIRECTORY = {config_directory!r}\n"
+    run_cued_capture(port, directory, "m2_reference.py", params,
                      "HCV_M2_CAPTURE_CUE", 24)
     samples_file = directory / "ball-pixels.json"
     subprocess.run(board_command(port, "get", REMOTE + "m2-ball-pixels.json", samples_file),
@@ -206,13 +209,14 @@ def capture_ball_samples(port, directory, fingerprint):
     return packet["u_px"]
 
 
-def collect_ball_points(port, output, fingerprint):
+def collect_ball_points(port, output, fingerprint, *, config_directory=None):
     output.mkdir()
+    config_args = {"config_directory": config_directory} if config_directory else {}
     points = {}
     for mm in BALL_POSITIONS_MM:
         for attempt in count(1):
             input(f"把球心对准 {mm / 10:+g} cm 刻线，手移开，放稳后按回车采集。")
-            columns = capture_ball_samples(port, output / f"{mm:+d}mm-{attempt}", fingerprint)
+            columns = capture_ball_samples(port, output / f"{mm:+d}mm-{attempt}", fingerprint, **config_args)
             try:
                 anchor = ball_anchor(mm, columns)
             except ValueError as error:
@@ -267,10 +271,10 @@ def transition_result(rows, first_changed, insertion, max_interval_ms, fps):
     }
 
 
-def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=None, *, config_directory=None):
+def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=None, *,
+              config_directory=None, method_only=False):
     output.mkdir(parents=True)
-    if config_directory and (calib_mode != "ruler" or compare_with is not None):
-        raise ValueError("the alternate configuration is supported by the ruler wizard")
+    started = time.monotonic()
     config_args = {"config_directory": config_directory} if config_directory else {}
     input("相机和纸尺固定，横尺调平，台灯正常，清空检测区。准备好拍底图再按回车，五声低音后听高音。")
     image, reference = capture_reference(port, output, **config_args)
@@ -282,7 +286,7 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
         if compare_with.get("method", "ruler") != other_mode:
             raise ValueError(f"comparison file must contain the {other_mode} calibration")
     if calib_mode == "ball":
-        points = collect_ball_points(port, output / "ball-anchors", reference["fingerprint"])
+        points = collect_ball_points(port, output / "ball-anchors", reference["fingerprint"], **config_args)
         calibration = build_ball_calibration(points, reference, config, level_deg)
     else:
         calibration = build_calibration(image, strip or select_ruler(image), reference, config, level_deg)
@@ -299,17 +303,21 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
     zero["zero_check_passed"] = zero["valid"] >= 100 and abs(zero["mean_mm"]) < 3
     results = {"normal_+0mm": zero}
     save_results(output, results)
+    write_json(output / "calibration-timing.json",
+               {"seconds": time.monotonic() - started, "zero_passed": zero["zero_check_passed"]})
     if not zero["zero_check_passed"]:
         raise ValueError("zero check failed: put the ball on the physical 0 tick and verify numbering")
-    subprocess.run(board_command(port, "put", pending, REMOTE + "calib.json"),
-                   check=True, timeout=120)
+    if not method_only:
+        subprocess.run(board_command(port, "put", pending, REMOTE + "calib.json"), check=True, timeout=120)
     pending.replace(output / "calib.json")
 
     if compare_with is not None:
         print("请重新摆放七个静态点，两套 LUT 将使用同一批新采集的像素坐标。", flush=True)
-        points = collect_ball_points(port, output / "comparison-points", reference["fingerprint"])
+        points = collect_ball_points(port, output / "comparison-points", reference["fingerprint"], **config_args)
         ruler, ball = (calibration, compare_with) if calib_mode == "ruler" else (compare_with, calibration)
         write_json(output / "lut-comparison.json", compare_calibrations(ruler, ball, points, config))
+        return True
+    if method_only:
         return True
 
     def measure(label, prompt, target_mm):
@@ -353,12 +361,16 @@ def main():
     parser.add_argument("--calib-mode", choices=("ruler", "ball"), default="ruler")
     parser.add_argument("--compare-with", type=Path,
                         help="after the zero check, compare with an existing LUT at seven fresh points")
+    parser.add_argument("--config-directory", help="board directory containing config.json")
+    parser.add_argument("--method-only", action="store_true",
+                        help="archive calibration after the zero check without activating it on the board")
     args = parser.parse_args()
     if not abs(args.level_deg) <= 0.2:
         parser.error("ruler must be level within ±0.2°")
     other = json.loads(args.compare_with.read_text(encoding="utf-8")) if args.compare_with else None
     return 0 if field_run(args.port, args.output.resolve(), args.strip, args.level_deg,
-                          args.calib_mode, other) else 2
+                          args.calib_mode, other, config_directory=args.config_directory,
+                          method_only=args.method_only) else 2
 
 
 if __name__ == "__main__":

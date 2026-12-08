@@ -174,14 +174,15 @@ def test_ball_mode_retries_only_the_unstable_point(tmp_path, monkeypatch):
     assert attempts == ["-120mm-1", "-120mm-2"] + [f"{mm:+d}mm-1" for mm in BALL_POSITIONS_MM[1:]]
 
 
-@pytest.mark.parametrize("zero_mm, succeeds, fps, expected_seconds", [
-    (2.9, True, 90, 2), (3.0, False, 90, 2), (2.9, True, 30, 4),
+@pytest.mark.parametrize("zero_mm, succeeds, fps, expected_seconds, config_dir", [
+    (2.9, True, 90, 2, None), (3.0, False, 90, 2, None), (2.9, True, 30, 4, None),
+    (2.9, True, 60, 2, "/sdcard/hcv/m1_v18_1080p60"),
 ])
 def test_ball_field_mode_has_independent_zero_and_compares_fresh_samples(
-        tmp_path, monkeypatch, zero_mm, succeeds, fps, expected_seconds):
+        tmp_path, monkeypatch, zero_mm, succeeds, fps, expected_seconds, config_dir):
     config, reference, points = ball_fixture()
-    if fps == 30:
-        config["sensor"].update(width=1920, height=1080, fps=30)
+    if fps != 90:
+        config["sensor"].update(width=1920, height=1080, fps=fps)
     reference["fingerprint"] = calibration_fingerprint(config)
     ruler_points = {mm: [value + 1.7 for value in values] for mm, values in points.items()}
     ruler = build_ball_calibration(ruler_points, reference, config, 0)
@@ -191,16 +192,22 @@ def test_ball_field_mode_has_independent_zero_and_compares_fresh_samples(
     uploads = []
     captures = []
     monkeypatch.setattr("builtins.input", lambda _prompt: "")
-    monkeypatch.setattr(m2_field, "capture_reference", lambda _port, _output: (None, reference))
+    def capture_reference(_port, _output, *, config_directory=None):
+        assert config_directory == config_dir
+        return None, reference
+
+    monkeypatch.setattr(m2_field, "capture_reference", capture_reference)
     monkeypatch.setattr(m2_field.subprocess, "run",
                         lambda command, check, timeout: uploads.append(command[-1]))
 
-    def collect(_port, directory, fingerprint):
+    def collect(_port, directory, fingerprint, *, config_directory=None):
+        assert config_directory == config_dir
         assert fingerprint == reference["fingerprint"]
         captures.append(directory.name)
         return fresh_points if directory.name == "comparison-points" else points
 
-    def check_zero(_port, _directory, *, calibration_path, seconds):
+    def check_zero(_port, _directory, *, calibration_path, seconds, config_directory=None):
+        assert config_directory == config_dir
         assert calibration_path.endswith("/calib.pending.json")
         assert seconds == expected_seconds
         assert uploads == ["/sdcard/hcv/calib.pending.json"]
@@ -210,8 +217,14 @@ def test_ball_field_mode_has_independent_zero_and_compares_fresh_samples(
     monkeypatch.setattr(m2_field, "collect_ball_points", collect)
     monkeypatch.setattr(m2_field, "record", check_zero)
     if succeeds:
-        assert m2_field.field_run("auto", output, None, 0, "ball", ruler)
-        assert uploads == ["/sdcard/hcv/calib.pending.json", "/sdcard/hcv/calib.json"]
+        assert m2_field.field_run("auto", output, None, 0, "ball", ruler,
+                                  config_directory=config_dir, method_only=bool(config_dir))
+        expected_uploads = ["/sdcard/hcv/calib.pending.json"]
+        if not config_dir:
+            expected_uploads.append("/sdcard/hcv/calib.json")
+        assert uploads == expected_uploads
+        timing = json.loads((output / "calibration-timing.json").read_text())
+        assert timing["zero_passed"] and timing["seconds"] >= 0
         assert captures == ["ball-anchors", "comparison-points"]
         comparison = json.loads((output / "lut-comparison.json").read_text())
         assert [row["x_mm"] for row in comparison] == list(BALL_POSITIONS_MM)
