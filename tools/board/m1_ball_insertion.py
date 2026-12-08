@@ -43,6 +43,9 @@ def record():
         tick()
         blocks.append(memoryview(bytearray(FRAMES_PER_BLOCK * record_bytes)))
     count = 0
+    ruler_rows = globals().get("HCV_M2_RULER_ROWS")
+    ruler_frames = []
+    ruler_center = 60 if LEAD_SECONDS else limit // 2
 
     def observe(frame, packet):
         nonlocal count
@@ -54,6 +57,8 @@ def record():
             0.25, 0.25, roi=bounds, hint=AREA, alloc=ALLOC_REF,
             data=buffer[offset + PACKET_SIZE:offset + record_bytes],
         )
+        if ruler_rows and ruler_center - 2 <= count < ruler_center + 3:
+            ruler_frames.append(frame.to_numpy_ref()[ruler_rows[0]:ruler_rows[1], :].tobytes())
         count += 1
         if count == signal_frame:
             print("HCV_FIELD_CUE,frame=%d" % (count - 1))
@@ -72,6 +77,10 @@ def record():
                 break
             output.write(block[:frames * record_bytes])
             remaining -= frames
+    if ruler_rows:
+        with open("/sdcard/hcv/m2-ruler-strip.raw", "wb") as stream:
+            for pixels in ruler_frames:
+                stream.write(pixels)
     print("HCV_M1_BALL_EVIDENCE,frames=%d,width=%d,height=%d" % (count, width, height))
 
 

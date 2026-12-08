@@ -1,4 +1,4 @@
-"""Operator-led ruler calibration and field acceptance with a saved partial report."""
+"""Operator-led M2 calibration and field acceptance with a saved partial report."""
 
 import argparse
 from contextlib import nullcontext
@@ -12,14 +12,19 @@ from station.bench import bench, m1_v18
 from tools.board.board import image_matches
 
 
-def wizard(output, simulate=False, port="auto"):
+def wizard(output, simulate=False, port="auto", *, replay_bracket=False):
     output.mkdir(parents=True, exist_ok=False)
     measurements = output / "measurements"
+    simulate = simulate or replay_bracket
     summary = dict(simulation=simulate, complete=False, passed=False, step="电脑与板子自检")
     try:
         if simulate:
             from tools.analysis.m2_field_replay import rehearsal
-            session = rehearsal(output)
+            if replay_bracket:
+                from tools.analysis.m2_field_replay import bracket_rehearsal
+                session = bracket_rehearsal(output)
+            else:
+                session = rehearsal(output)
         else:
             session = nullcontext()
         with session:
@@ -35,13 +40,20 @@ def wizard(output, simulate=False, port="auto"):
                 raise ValueError("请先把尺面调平至 ±0.2° 内")
             summary["level_deg"] = angle
             options = {}
-            if not simulate and image_matches(info.stdout, "v1.8"):
+            if replay_bracket:
+                options.update(config_directory=field.HYBRID_CONFIG_DIR, calib_mode="ball", hybrid_setup=True)
+            elif not simulate:
+                if not image_matches(info.stdout, "v1.8"):
+                    raise RuntimeError("正式标定需要幻尔 K230 v1.8")
                 summary["step"] = "部署幻尔 v1.8 标定依赖"
                 run = bench.Run(output / "deployment", {"id": "m2-v18", "title": "v1.8 标定依赖"}, False)
-                m1_v18.prepare(run, board_command=field.board_command(port))
-                options["config_directory"] = "/sdcard/hcv/m1_v18"
-                summary.update(verified_image="v1.8", **options)
-            summary["step"] = "标定、七点、光照、进出球"
+                directory = m1_v18.prepare(run, board_command=field.board_command(port), mode="1080p60",
+                                           config_directory="m2_hybrid")
+                options.update(config_directory=directory, calib_mode="ball", hybrid_setup=True)
+                field.write_json(output / "board-info.json", {"info": info.stdout})
+                summary["verified_image"] = "v1.8"
+            summary.update(options)
+            summary["step"] = "搭台、摆球标定、七点、光照、进出球、有球长跑"
             passed = field.field_run(port, measurements, None, angle, **options)
             summary.update(complete=True, passed=passed, step="全部采集完毕")
     except (EOFError, KeyboardInterrupt, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
@@ -67,10 +79,12 @@ def wizard(output, simulate=False, port="auto"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--simulate", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--simulate", action="store_true", help="尺标合成演练")
+    modes.add_argument("--replay-bracket", action="store_true", help="用支架实拍素材演练 hybrid 向导")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--port", default="auto")
     args = parser.parse_args()
     path = args.output or Path(__file__).resolve().parent / "runs" / (
         datetime.now().strftime("%Y%m%d-%H%M%S-%f") + "-m2")
-    raise SystemExit(wizard(path, args.simulate, args.port))
+    raise SystemExit(wizard(path, args.simulate, args.port, replay_bracket=args.replay_bracket))

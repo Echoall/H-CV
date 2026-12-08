@@ -41,12 +41,13 @@ def test_v18_prepares_verified_config_and_keeps_selected_port(tmp_path, monkeypa
         calls.append(command)
         return SimpleNamespace(stdout=inventory)
 
-    def prepare(run, *, board_command):
+    def prepare(run, *, board_command, mode, config_directory):
         assert run.directory.is_dir()
-        calls.append(board_command)
+        calls.append((board_command, mode, config_directory))
+        return "/sdcard/hcv/" + config_directory
 
-    def field_run(port, output, strip, angle, *, config_directory):
-        calls.append((port, strip, angle, config_directory))
+    def field_run(port, output, strip, angle, *, config_directory, calib_mode, hybrid_setup):
+        calls.append((port, strip, angle, config_directory, calib_mode, hybrid_setup))
         return True
 
     monkeypatch.setattr(m2.subprocess, "run", subprocess_run)
@@ -55,5 +56,25 @@ def test_v18_prepares_verified_config_and_keeps_selected_port(tmp_path, monkeypa
     monkeypatch.setattr("builtins.input", lambda _: "0.1")
     assert m2.wizard(tmp_path / "v18", port="COM3") == 0
     assert calls[0][-3:] == ["--port", "COM3", "info"]
-    assert calls[1][-2:] == ["--port", "COM3"]
-    assert calls[2] == ("COM3", None, 0.1, "/sdcard/hcv/m1_v18")
+    assert calls[1][0][-2:] == ["--port", "COM3"]
+    assert calls[1][1:] == ("1080p60", "m2_hybrid")
+    assert calls[2] == ("COM3", None, 0.1, "/sdcard/hcv/m2_hybrid", "ball", True)
+
+
+def test_ruler_shift_and_empty_longrun_are_independently_checked():
+    import numpy as np
+    from tools.calib import m2_field as field
+
+    rng = np.random.default_rng(21)
+    ruler = rng.uniform(40, 200, (26, 640)).astype(np.float32)
+    moved = np.roll(ruler, (2, 4), axis=(0, 1))
+    shift = field.measure_ruler_shift(ruler, moved, (85, 320, 530))
+    assert abs(shift["dx_px"] - 4) < 0.1
+    assert all(match[1] == 2 for match in shift["matches"])
+
+    result = field.assess_occupied(field.HYBRID_BASELINE, calibration_id=123)
+    assert not result["passed"]
+    assert not result["checks"]["calibrated"]
+    assert not result["checks"]["occupied"]
+    assert result["checks"]["p95_within_6ms"]
+    assert result["checks"]["gc_count"] and result["checks"]["gc_pause"]

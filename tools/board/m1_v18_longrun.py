@@ -19,5 +19,6 @@ claim()
 from main_hcv import run
 
 run(max_runtime_s=610, config_directory=globals().get("M1_CONFIG_DIRECTORY", "/sdcard/hcv/m1_v18"),
-    calibration_path="/sdcard/hcv/calib.json", report_capture_span=True)
+    calibration_path=globals().get("M1_CALIBRATION_PATH", "/sdcard/hcv/calib.json"),
+    report_capture_span=True)
 print("HCV_M1_V18_RETURNED")

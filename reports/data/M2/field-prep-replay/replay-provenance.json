@@ -1,0 +1,27 @@
+{
+  "simulation": true,
+  "input": "reports/data/M2/bracket-20261208",
+  "positions_mm": [
+    0,
+    -50,
+    50,
+    -100,
+    100,
+    -120,
+    120
+  ],
+  "synthetic_endpoints_mm": [
+    -120,
+    120
+  ],
+  "frame_transform": "0.85 horizontal scale and center padding, with positional shifts for endpoints",
+  "operator_selected_ruler_columns": [
+    79,
+    194,
+    308,
+    422,
+    533
+  ],
+  "transition": "spliced recorded empty and occupied pixels with scripted VALID delays",
+  "longrun": "historical empty timing with synthetic occupancy and calibration metadata"
+}
