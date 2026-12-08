@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "/sdcard/hcv/hcv/media_session_guard.py", line 59, in claim
+RuntimeError: HCV_MEDIA_SESSION_ALREADY_USED

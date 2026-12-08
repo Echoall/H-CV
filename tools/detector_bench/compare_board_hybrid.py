@@ -14,7 +14,7 @@ def compare():
     results = {}
     for session, context in CONTEXT.items():
         reference, board = make_reference(context), make_board(context)
-        count = mismatches = 0
+        count = mismatches = window_mismatches = 0
         errors = []
         for clip in clips:
             if clip.session != session:
@@ -26,11 +26,14 @@ def compare():
                 count += 1
                 mismatches += found != detected
                 if found and detected:
+                    _, proposal = reference.g.detect(frame)
+                    window_mismatches += int(proposal) != board.detector._proposal()
                     errors.append((float(abs(x - expected_x)), clip.name, index))
         results[session] = {
             "frames": count,
             "presence_mismatches": mismatches,
             "joint_detections": len(errors),
+            "proposal_window_mismatches": window_mismatches,
             "center_over_0_1_px": sum(error > 0.1 for error, _, _ in errors),
             "center_over_1_px": [row for row in errors if row[0] > 1.0],
             "center_p95_px": float(np.percentile([row[0] for row in errors], 95)),

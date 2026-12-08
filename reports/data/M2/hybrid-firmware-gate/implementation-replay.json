@@ -1,0 +1,151 @@
+{
+  "bracket": {
+    "frames": 3123,
+    "presence_mismatches": 0,
+    "joint_detections": 2846,
+    "proposal_window_mismatches": 0,
+    "center_over_0_1_px": 12,
+    "center_over_1_px": [
+      [
+        1.2075439175871452,
+        "bracket/independent-plus10-diffuse",
+        28
+      ],
+      [
+        1.2545087624791904,
+        "bracket/independent-plus10-diffuse",
+        116
+      ],
+      [
+        1.530325606978522,
+        "bracket/independent-plus10-diffuse",
+        126
+      ]
+    ],
+    "center_p95_px": 0.029951843848948556,
+    "worst_centers": [
+      [
+        1.530325606978522,
+        "bracket/independent-plus10-diffuse",
+        126
+      ],
+      [
+        1.2545087624791904,
+        "bracket/independent-plus10-diffuse",
+        116
+      ],
+      [
+        1.2075439175871452,
+        "bracket/independent-plus10-diffuse",
+        28
+      ],
+      [
+        0.653988465389034,
+        "bracket/fixed-plus10-diffuse",
+        74
+      ],
+      [
+        0.6073326905606109,
+        "bracket/independent-plus10-diffuse",
+        35
+      ],
+      [
+        0.23402407736034547,
+        "bracket/independent-plus10-diffuse",
+        82
+      ],
+      [
+        0.21626243330035777,
+        "bracket/independent-plus10-diffuse",
+        105
+      ],
+      [
+        0.15495012508756645,
+        "bracket/independent-plus10-diffuse",
+        19
+      ],
+      [
+        0.1511722210161679,
+        "bracket/fixed-plus10-diffuse",
+        101
+      ],
+      [
+        0.13995177320566654,
+        "bracket/fixed-plus10-side#2",
+        46
+      ]
+    ]
+  },
+  "dorm": {
+    "frames": 2754,
+    "presence_mismatches": 0,
+    "joint_detections": 2130,
+    "proposal_window_mismatches": 0,
+    "center_over_0_1_px": 8,
+    "center_over_1_px": [
+      [
+        2.6814429563366957,
+        "dorm/roll-rl",
+        8
+      ],
+      [
+        2.1070614176711615,
+        "dorm/roll-rl",
+        30
+      ]
+    ],
+    "center_p95_px": 0.017267910729862022,
+    "worst_centers": [
+      [
+        2.6814429563366957,
+        "dorm/roll-rl",
+        8
+      ],
+      [
+        2.1070614176711615,
+        "dorm/roll-rl",
+        30
+      ],
+      [
+        0.4200146938084117,
+        "dorm/roll-dim",
+        39
+      ],
+      [
+        0.36597963835665936,
+        "dorm/roll-dim",
+        122
+      ],
+      [
+        0.17793088364123832,
+        "dorm/roll-dim",
+        40
+      ],
+      [
+        0.135593767675811,
+        "dorm/roll-dim",
+        139
+      ],
+      [
+        0.13051130137239397,
+        "dorm/enter-exit",
+        27
+      ],
+      [
+        0.10513633376751841,
+        "dorm/roll-dim",
+        35
+      ],
+      [
+        0.0788631786336964,
+        "dorm/enter-exit",
+        25
+      ],
+      [
+        0.06248182256831569,
+        "dorm/roll-dim",
+        43
+      ]
+    ]
+  }
+}

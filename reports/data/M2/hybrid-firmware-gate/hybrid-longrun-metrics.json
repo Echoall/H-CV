@@ -1,0 +1,62 @@
+{
+  "hybrid": {
+    "raw_log": "reports/data/M2/hybrid-firmware-gate/hybrid-longrun.log",
+    "raw_log_sha256": "7d4e37f720d921a42019c733061495525702e201dd8fbd7cf0b0a3c3eee7136b",
+    "completed_marker": true,
+    "board_start": "HCV_M1_BEGIN,mode=1920x1080x60,detect=640x360,roi=0:150:640:48,calib_ok=0,calib_id=0,state=1,err=3,detector_fast=1,detector=hybrid,roi_buffer=preallocated",
+    "checks": {
+      "sensor_selected_1080p60": true,
+      "configured_m1": true,
+      "ten_minutes": true,
+      "rounds_complete": true,
+      "process_windows_complete": true,
+      "p95_within_6ms": true,
+      "parser_clean": true,
+      "capture_span_complete": true
+    },
+    "frame_count": 34789,
+    "found": 0,
+    "valid": 0,
+    "elapsed_us": 610553803,
+    "capture_span_us": 610012364,
+    "max_sample_process_p95_us": 3918,
+    "max_sample_detect_p95_us": 3746,
+    "inter_round_gc_count": 20,
+    "inter_round_gc_total_us": 489484,
+    "worst_inter_round_gc_us": 26604
+  },
+  "profile": {
+    "raw_log": "reports/data/M1/1080p60-dorm/longrun.log",
+    "raw_log_sha256": "cbd9a2b7d2dab7f24fd259ee24b3e9c39896e1fa94ecad80f0ad754d31fdcfec",
+    "completed_marker": true,
+    "board_start": "HCV_M1_BEGIN,mode=1920x1080x60,detect=640x360,roi=0:150:640:48,calib_ok=0,calib_id=0,state=1,err=3,detector_fast=1,profile=mean_pooled,roi_buffer=preallocated,shape_candidates=3",
+    "checks": {
+      "sensor_selected_1080p60": true,
+      "configured_m1": true,
+      "ten_minutes": true,
+      "rounds_complete": true,
+      "process_windows_complete": true,
+      "p95_within_6ms": true,
+      "parser_clean": true,
+      "capture_span_complete": true
+    },
+    "frame_count": 34789,
+    "found": 1,
+    "valid": 0,
+    "elapsed_us": 610554723,
+    "capture_span_us": 610008763,
+    "max_sample_process_p95_us": 5662,
+    "max_sample_detect_p95_us": 5504,
+    "inter_round_gc_count": 20,
+    "inter_round_gc_total_us": 988163,
+    "worst_inter_round_gc_us": 50087
+  },
+  "hybrid_acceptance": {
+    "correct_detector": true,
+    "duration_610_seconds": true,
+    "normal_completion": true,
+    "m1_timing_checks": true,
+    "gc_count_no_more_than_profile": true,
+    "gc_total_no_more_than_profile": true
+  }
+}

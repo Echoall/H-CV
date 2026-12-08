@@ -1,0 +1,5 @@
+HYBRID_HEAP crop 64 MemoryError
+HYBRID_HEAP difference 0 ok
+HYBRID_HEAP mean_pool 64 MemoryError
+HYBRID_HEAP shifted_draw 0 ok
+HYBRID_MEAN [0, 1, 254]
