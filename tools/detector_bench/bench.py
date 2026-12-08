@@ -1,6 +1,6 @@
-"""Detector contest benchmark.  python tools/contest/bench.py [detector ...] [--ref startup]
+"""Detector contest benchmark.  python tools/detector_bench/bench.py [detector ...] [--ref startup]
 
-A detector is tools/contest/detectors/<name>.py exposing make(ctx) -> object with
+A detector is tools/detector_bench/detectors/<name>.py exposing make(ctx) -> object with
   set_reference(frames)  # uint8 (N,48,640) empty-channel frames, same setup (may ignore)
   detect(roi) -> (found: bool, x: float)   # roi uint8 (48,640); x in ROI pixels
 and a module string K230_OPS describing the per-frame operations on the board.
