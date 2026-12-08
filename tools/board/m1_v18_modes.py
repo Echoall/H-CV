@@ -6,8 +6,10 @@ identity = os.uname()
 if identity.machine != "k230_canmv_hiwonder" or identity.release.split("-")[0] != "v1.8":
     raise RuntimeError("Expected Hiwonder v1.8")
 name, modes = Sensor.list_mode(id=2)
+width, height, fps = globals().get("M1_SENSOR_MODE", (1280, 720, 90))
+label = "%dx%d@%d" % (width, height, fps)
 supported = "gc2093" in name.lower() and any(
-    mode["width"] == 1280 and mode["height"] == 720 and mode["fps"] == 90 for mode in modes)
-print("HCV_M1_SENSOR_MODE", identity.release, name, "1280x720@90", int(supported))
+    mode["width"] == width and mode["height"] == height and mode["fps"] == fps for mode in modes)
+print("HCV_M1_SENSOR_MODE", identity.release, name, label, int(supported))
 if not supported:
-    raise RuntimeError("GC2093 720p90 not advertised")
+    raise RuntimeError("GC2093 mode not advertised: " + label)

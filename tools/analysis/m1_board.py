@@ -81,6 +81,12 @@ def analyze(path):
             default=0,
         ),
     }
+    intervals = sum(max(0, int(sample["frames"]) - 1) for sample in samples)
+    interval_us = sum(int(sample["elapsed_us"]) for sample in samples
+                      if int(sample["frames"]) > 1 and "elapsed_us" in sample)
+    if intervals and all("elapsed_us" in sample for sample in samples):
+        result["sample_capture_interval_count"] = intervals
+        result["sample_mean_capture_interval_us"] = interval_us / intervals
     if fps and rounds and all("active_us" in item for item in rounds):
         for item in rounds:
             expected = item["active_us"] * fps // 1_000_000

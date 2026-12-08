@@ -33,6 +33,22 @@ def test_boundary_timing_reconciles_active_gc_and_other_work(tmp_path):
     assert result["boundary_unattributed_us"] == 20
 
 
+def test_1080p60_assessment_uses_sixty_frame_slots(tmp_path):
+    log = tmp_path / "60hz.log"
+    log.write_text(
+        "find sensor gc2093_csi2, type 30, output 1920x1080@60\n"
+        "HCV_M1_BEGIN,mode=1920x1080x60,detector_fast=1\n"
+        "HCV_M1_CAPTURE_SPAN_US,601000000\n"
+        "HCV_M1_SUMMARY,frames=36000,elapsed_us=601100000,rx_crc=0,rx_len=0\n",
+        encoding="utf-8",
+    )
+    result = m1_v18.assess(log, expected_mode="1080p60")
+    assert result["checks"]["sensor_selected_1080p60"]
+    assert result["wall_duration_dropped"] == 60
+    with pytest.raises(ValueError, match="模式"):
+        m1_v18.assess(log, expected_mode="720p90")
+
+
 @pytest.mark.parametrize("process_us,span,expected", [(6000, 600_000_000, True),
                                                       (6001, 600_000_000, False),
                                                       (6000, 600_020_000, False)])
