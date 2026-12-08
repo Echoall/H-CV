@@ -31,8 +31,11 @@ class Gradient:
         pass   # reference-free
 
     def energy(self, roi):
+        # Board arithmetic: |dI/dx| is a uint8 image and mean_pooled(1,H) truncates the
+        # column mean to an integer (verified on K230 v1.8, 2026-12-08). Emulated exactly
+        # so the PC reference and the board agree frame by frame.
         r = roi[self.band[0]:self.band[1]].astype(np.int16)
-        return np.abs(np.diff(r, axis=1)).mean(axis=0)
+        return np.floor(np.abs(np.diff(r, axis=1)).mean(axis=0))
 
     def detect(self, roi):
         e = self.energy(roi)
