@@ -1,0 +1,56 @@
+{
+  "auto": {
+    "intervals": 3426,
+    "span_us": 60004763,
+    "fps": 57.09546757146595,
+    "exposure": {
+      "start": {
+        "ae": true,
+        "exposure_us": 10005.93
+      },
+      "end": {
+        "ae": true,
+        "exposure_us": 10005.93
+      }
+    },
+    "interval_quantiles_us": {
+      "p5": 16378.0,
+      "p50": 17492.0,
+      "p95": 18700.0,
+      "max": 37922.0
+    },
+    "interval_counts": {
+      "under_15ms": 4,
+      "15_to_20ms": 3419,
+      "20_to_30ms": 2,
+      "at_least_30ms": 1
+    }
+  },
+  "fixed": {
+    "intervals": 3426,
+    "span_us": 60004758,
+    "fps": 57.095472329044306,
+    "exposure": {
+      "start": {
+        "ae": false,
+        "exposure_us": 7487.336
+      },
+      "end": {
+        "ae": false,
+        "exposure_us": 7487.336
+      }
+    },
+    "interval_quantiles_us": {
+      "p5": 16530.0,
+      "p50": 17496.0,
+      "p95": 18517.0,
+      "max": 22875.0
+    },
+    "interval_counts": {
+      "under_15ms": 1,
+      "15_to_20ms": 3424,
+      "20_to_30ms": 1,
+      "at_least_30ms": 0
+    }
+  }
+}
