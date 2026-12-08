@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "/sdcard/hcv/main_hcv.py", line 527, in run
+  File "/sdcard/hcv/hcv/config.py", line 182, in load_config
+  File "/sdcard/hcv/hcv/config.py", line 48, in _read
+OSError: [Errno 2] ENOENT

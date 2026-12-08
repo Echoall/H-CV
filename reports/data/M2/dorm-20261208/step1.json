@@ -1,0 +1,37 @@
+{
+  "test": "搭台与认尺",
+  "status": "未验证",
+  "baseline_full_span": "未入镜",
+  "wide_view_full_span": "未确认",
+  "physical_zero": "未确认",
+  "level_deg": null,
+  "ruler_note": "打印尺无数字。可见粗线每隔五条厘米长线出现一次。宽度量级以长刻度间隔为1cm估算。",
+  "measurements": {
+    "720p90": {
+      "manual_five_interval_mark_x": [
+        196,
+        597,
+        997
+      ],
+      "px_per_cm_if_main_ticks_are_1cm": 80.1,
+      "approximate_visible_width_cm": 15.98,
+      "if_center_mark_is_zero": {
+        "minus_12_x": -364.2,
+        "plus_12_x": 1558.2
+      }
+    },
+    "1080p60": {
+      "manual_five_interval_mark_x": [
+        345,
+        613,
+        879
+      ],
+      "px_per_cm_if_main_ticks_are_1cm": 53.400000000000006,
+      "approximate_visible_width_cm": 23.97,
+      "if_center_mark_is_zero": {
+        "minus_12_x": -27.8,
+        "plus_12_x": 1253.8
+      }
+    }
+  }
+}

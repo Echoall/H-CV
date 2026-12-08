@@ -1,0 +1,402 @@
+{
+  "replay_roi_rows": {
+    "baseline": [
+      150,
+      198
+    ],
+    "track": [
+      148,
+      191
+    ]
+  },
+  "reference_frames": 60,
+  "params": {
+    "diameter_px": 20,
+    "gate_px": 20,
+    "snr_min": 6,
+    "snr_good": 20,
+    "noise_floor": 0.5,
+    "background_alpha": 0.05,
+    "polarity": "dark",
+    "noise_update_interval": 30,
+    "background_recovery_frames": 30,
+    "background_recovery_alpha": 0.05,
+    "m1_fast": true
+  },
+  "clips": {
+    "roll-lr": {
+      "run": "20261208-180206-186192-ball-roll",
+      "frames": 173,
+      "source_sha256": "75c7cc09525b1a6db90fcced709862c9fbfd93f439be18c7ca4c64852a761f80",
+      "video_sha256": "e7f50deecbc323937c16a952d97970ea11dc4178483addfc747d834d385a464d",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:02:12.475+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.03150609997101128,
+        "last_frame_offset_s": 7.99227059999248,
+        "fps": 21.605965105428773
+      }
+    },
+    "roll-rl": {
+      "run": "20261208-180906-486703-ball-roll",
+      "frames": 172,
+      "source_sha256": "26c3e12ab8ed36e443f50b63313eb9ab564092cb0e928bad57e59595d5493d37",
+      "video_sha256": "db4a6d155c9817f6b6a0a41b5099ad313b9529ed40c60f0ab931a8b385e104b8",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:09:12.781+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.03236519999336451,
+        "last_frame_offset_s": 7.959964699984994,
+        "fps": 21.570211764630713
+      }
+    },
+    "roll-turn": {
+      "run": "20261208-181240-032894-ball-roll",
+      "frames": 173,
+      "source_sha256": "e11a2ae226f98c412386d2e7b3c37be85930d2d7bf62e021d61bfe74388be52e",
+      "video_sha256": "3227b109af4f7de325aef4c7f061044972612b973e30e68241272c924e9e5fcc",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:12:46.379+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.018033699947409332,
+        "last_frame_offset_s": 7.976912599988282,
+        "fps": 21.611083942880033
+      }
+    },
+    "enter-exit": {
+      "run": "20261208-181634-867038-ball-roll",
+      "frames": 173,
+      "source_sha256": "8655b99e758b83b203f291c45a4c89a289cf2b3ba2fe78167739c677a8aab6f3",
+      "video_sha256": "346ac21cc3f48cb34e9fb84881137baa130d072330136b2b49885b83ea190291",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:16:41.146+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.01608860003761947,
+        "last_frame_offset_s": 7.967364100040868,
+        "fps": 21.631749522441993
+      }
+    },
+    "roll-dim": {
+      "run": "20261208-182909-459532-ball-roll",
+      "frames": 173,
+      "source_sha256": "dbbdd1f7a7b217d6446d5418edb8051f1b942d7c1af9841513429fb7b781f955",
+      "video_sha256": "1cec02e930263e9987b3f6af9f5a9d7c373fe2578b29b97442240ee8bc4cc3c9",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:29:15.730+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.0008947000023908913,
+        "last_frame_offset_s": 7.9688520999625325,
+        "fps": 21.586460791175966
+      }
+    },
+    "normal-0": {
+      "run": "20261208-184602-060842-ball-roll",
+      "frames": 172,
+      "source_sha256": "4e8dbfe01ff27984dca8d3a8a0f74e85699f1696e1d6cf2c2ddd2c002266eca3",
+      "video_sha256": "d81128f154815f7033fded8ada8abf606a6e8bf5a5a3ea0a878ea9288cc88f42",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:46:08.409+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.03223259997321293,
+        "last_frame_offset_s": 7.977895999967586,
+        "fps": 21.521173423998945
+      }
+    },
+    "minus-5": {
+      "run": "20261208-185117-524933-ball-roll",
+      "frames": 173,
+      "source_sha256": "f1697560882ac03c87d4f707b07ba185c79350457fc72094b9508ce9e7bbf9b7",
+      "video_sha256": "493d00631e3df71589c895fb99a017c2f40fe07fd68630c81e048039431fbe28",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:51:23.810+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.032517699990421534,
+        "last_frame_offset_s": 7.976091699965764,
+        "fps": 21.65272206195019
+      }
+    },
+    "plus-5": {
+      "run": "20261208-185453-092883-ball-roll",
+      "frames": 173,
+      "source_sha256": "18c60c1976a39294028dd7987fff1e81da67e1786e123d757255eeec594df19d",
+      "video_sha256": "0a39060d78d7f0a236d42ae14beb4db353124334b7ee8557282579da5da2e547",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:54:59.407+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.017830200027674437,
+        "last_frame_offset_s": 7.992080600000918,
+        "fps": 21.569425509961054
+      }
+    },
+    "minus-10": {
+      "run": "20261208-185738-514478-ball-roll",
+      "frames": 172,
+      "source_sha256": "1b36b6a88c7e9c4a42addf064fe179d2e936be68a259b5185af3e535b8abbd39",
+      "video_sha256": "1ef96e1a77245e9a3791e12b3c429b86c77893ae9b2dd9b62d47ede939c7ad17",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T18:57:44.799+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.03144739998970181,
+        "last_frame_offset_s": 7.980427899979986,
+        "fps": 21.512192664230213
+      }
+    },
+    "plus-10": {
+      "run": "20261208-190021-316001-ball-roll",
+      "frames": 172,
+      "source_sha256": "60655abdfa34ba8d83b3e96b431d0a81c22fa7f316b8408a4f6c1d0611ad2788",
+      "video_sha256": "6c899c37ddf7f249b11037b8818dfbb095f9f390308ac8228dcd1e003e1a4bee",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:00:27.595+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.01658200001111254,
+        "last_frame_offset_s": 7.9971337000024505,
+        "fps": 21.42709005947366
+      }
+    },
+    "minus-12": {
+      "run": "20261208-190310-214017-ball-roll",
+      "frames": 172,
+      "source_sha256": "620a01d472d62054f48461a4f521c6d7c4c8cbad1c556bc9b15fbcc381cb571c",
+      "video_sha256": "7002bdc465d84ef92c44dacff5448350642d177b7b644382446a3cb18de53837",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:03:16.482+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.03250069997739047,
+        "last_frame_offset_s": 7.96083539997926,
+        "fps": 21.568211543839045
+      }
+    },
+    "plus-12": {
+      "run": "20261208-190600-018809-ball-roll",
+      "frames": 173,
+      "source_sha256": "078ff71389b53dd964fe0fe63214c4fd38474b54a4c4866d3092c5ac935f5feb",
+      "video_sha256": "517260c129bf479af1080861ea5e3e62ff53d8fce8809734a4f438d021583b6d",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:06:06.374+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.01601439999649301,
+        "last_frame_offset_s": 7.9914984999923036,
+        "fps": 21.56608901020696
+      }
+    },
+    "normal-empty": {
+      "run": "20261208-190939-962614-ball-roll",
+      "frames": 172,
+      "source_sha256": "fe9b5b7b23801d537b759f700ab488c9a81ee97f0d679fac39731857f227b651",
+      "video_sha256": "9d0b00605e29889aebf4461bb8f7069150e4486a20f5fef205ba983e0cb2c40a",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:09:46.232+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.016369700024370104,
+        "last_frame_offset_s": 7.988446199975442,
+        "fps": 21.44986942875542
+      }
+    },
+    "dim-empty": {
+      "run": "20261208-191038-743099-ball-roll",
+      "frames": 172,
+      "source_sha256": "d3c8931628eb38eb5991c7d4b9841e39d7dd53d0f222028aca4863673a5fdaa5",
+      "video_sha256": "d67c39e4abd28ebe02d22fb2449874106b0ebd01b5f934f92fd6fee79efbc9b3",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:10:45.077+08:00",
+        "requested_seconds": 8,
+        "frames": 172,
+        "first_frame_offset_s": 0.031258000002708286,
+        "last_frame_offset_s": 7.98612699995283,
+        "fps": 21.4962685119104
+      }
+    },
+    "dim-0": {
+      "run": "20261208-191152-877685-ball-roll",
+      "frames": 173,
+      "source_sha256": "e4b97f662fda3e2238d332147084f6087f4890b248251b6afaf02842f35ebc32",
+      "video_sha256": "ea9bfb44dcdbd7cf703bf553a10b8700db6211d8749c9891901d2030f02bc3a0",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:11:59.180+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.01669479999691248,
+        "last_frame_offset_s": 7.960765699972399,
+        "fps": 21.65136768864069
+      }
+    },
+    "side-empty": {
+      "run": "20261208-191349-347625-ball-roll",
+      "frames": 173,
+      "source_sha256": "10a050f2c4fed22fe6b4eacc76f18561062789a69c197a44d4b564c086930781",
+      "video_sha256": "997db16b77da37d35c5657c846b01d30a1d0d9aba9b180c5ff05baa4893e36e9",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:13:55.635+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.031335100007709116,
+        "last_frame_offset_s": 7.998862000007648,
+        "fps": 21.587627146888117
+      }
+    },
+    "side-0": {
+      "run": "20261208-191455-544946-ball-roll",
+      "frames": 173,
+      "source_sha256": "1b73e79a6eeeee8056941cbddf59153047513cce8c91bae1756dc7009c6916d2",
+      "video_sha256": "3271ef7b313e6cdcdc334c6fb686b60625bf528d5ff98ce75210b271365bd09b",
+      "capture": {
+        "sensor": {
+          "id": 2,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "hmirror": false,
+          "vflip": false
+        },
+        "cue_start": "2026-12-08T19:15:01.817+08:00",
+        "requested_seconds": 8,
+        "frames": 173,
+        "first_frame_offset_s": 0.0009077000431716442,
+        "last_frame_offset_s": 7.979867200017907,
+        "fps": 21.55669545641191
+      }
+    }
+  }
+}

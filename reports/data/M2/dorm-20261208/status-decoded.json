@@ -1,0 +1,68 @@
+[
+  {
+    "seq": 0,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 989,
+    "proc_p95_x10": 43,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  },
+  {
+    "seq": 1,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 887,
+    "proc_p95_x10": 29,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  },
+  {
+    "seq": 2,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 447,
+    "proc_p95_x10": 29,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  },
+  {
+    "seq": 3,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 294,
+    "proc_p95_x10": 29,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  },
+  {
+    "seq": 4,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 221,
+    "proc_p95_x10": 29,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  },
+  {
+    "seq": 5,
+    "state": 4,
+    "err": 10,
+    "fps_x10": 181,
+    "proc_p95_x10": 29,
+    "lat_p95_ms": 0,
+    "stream": 0,
+    "calib_id": 0,
+    "fw_ver": 256
+  }
+]

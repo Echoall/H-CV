@@ -1,0 +1,100 @@
+{
+  "plan": {
+    "id": "m2-step0",
+    "title": "寝室标定第 0 项"
+  },
+  "simulation": false,
+  "started": "2026-12-08T17:39:29.231+08:00",
+  "stages": {
+    "inventory": {
+      "started": "2026-12-08T17:39:29.231+08:00",
+      "ended": "2026-12-08T17:39:29.887+08:00",
+      "exit_code": 0
+    },
+    "upload-__init__.py": {
+      "started": "2026-12-08T17:39:29.889+08:00",
+      "ended": "2026-12-08T17:39:30.703+08:00",
+      "exit_code": 0
+    },
+    "upload-calibration.py": {
+      "started": "2026-12-08T17:39:30.704+08:00",
+      "ended": "2026-12-08T17:39:31.604+08:00",
+      "exit_code": 0
+    },
+    "upload-compat.py": {
+      "started": "2026-12-08T17:39:31.605+08:00",
+      "ended": "2026-12-08T17:39:32.539+08:00",
+      "exit_code": 0
+    },
+    "upload-config.py": {
+      "started": "2026-12-08T17:39:32.541+08:00",
+      "ended": "2026-12-08T17:39:33.834+08:00",
+      "exit_code": 0
+    },
+    "upload-detect_profile.py": {
+      "started": "2026-12-08T17:39:33.835+08:00",
+      "ended": "2026-12-08T17:39:37.158+08:00",
+      "exit_code": 0
+    },
+    "upload-guard.py": {
+      "started": "2026-12-08T17:39:37.160+08:00",
+      "ended": "2026-12-08T17:39:38.026+08:00",
+      "exit_code": 0
+    },
+    "upload-health.py": {
+      "started": "2026-12-08T17:39:38.027+08:00",
+      "ended": "2026-12-08T17:39:38.953+08:00",
+      "exit_code": 0
+    },
+    "upload-link_uart.py": {
+      "started": "2026-12-08T17:39:38.954+08:00",
+      "ended": "2026-12-08T17:39:39.847+08:00",
+      "exit_code": 0
+    },
+    "upload-media_session_guard.py": {
+      "started": "2026-12-08T17:39:39.849+08:00",
+      "ended": "2026-12-08T17:39:40.789+08:00",
+      "exit_code": 0
+    },
+    "upload-proto.py": {
+      "started": "2026-12-08T17:39:40.790+08:00",
+      "ended": "2026-12-08T17:39:41.821+08:00",
+      "exit_code": 0
+    },
+    "upload-tracker.py": {
+      "started": "2026-12-08T17:39:41.823+08:00",
+      "ended": "2026-12-08T17:39:43.279+08:00",
+      "exit_code": 0
+    },
+    "upload-main_hcv.py": {
+      "started": "2026-12-08T17:39:43.280+08:00",
+      "ended": "2026-12-08T17:39:46.095+08:00",
+      "exit_code": 0
+    },
+    "upload-config.json": {
+      "started": "2026-12-08T17:39:46.096+08:00",
+      "ended": "2026-12-08T17:39:47.020+08:00",
+      "exit_code": 0
+    },
+    "after-info": {
+      "started": "2026-12-08T17:41:51.630+08:00",
+      "ended": "2026-12-08T17:41:52.276+08:00",
+      "exit_code": 0
+    }
+  },
+  "network": {},
+  "capture": {},
+  "observations": {},
+  "verified_image": "v1.8",
+  "step": "complete",
+  "passed": true,
+  "capture_started": "2026-12-08T17:41:48.833+08:00",
+  "frame_count": 1,
+  "frame_size": [
+    640,
+    360
+  ],
+  "camera_released": true,
+  "after_info_ok": true,
+  "capture_ended": "2026-12-08T17:41:52.277+08:00"
+}
