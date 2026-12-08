@@ -528,8 +528,10 @@ def _allocation_probe(
 
 
 def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=None,
-        calibration_path=None, shared=None, config_directory="/sdcard/hcv", report_capture_span=False):
-    """Run the bounded M1 loop and print machine-readable evidence lines."""
+        calibration_path=None, shared=None, config_directory="/sdcard/hcv", report_capture_span=False,
+        observe_uart=None):
+    """Run the measurement loop until its limit or a USB interrupt."""
+    runtime_us = None if max_runtime_s is None else int(max_runtime_s * 1_000_000)
     config = load_config(config_directory) if shared is None else shared.config
     channel = 0
     if shared is not None:
@@ -582,7 +584,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
     calib_ok = False
     calib_id = 0
     try:
-        guard_start(float(max_runtime_s) + 20.0)
+        guard_start(None if max_runtime_s is None else float(max_runtime_s) + 20.0)
         if shared is None:
             sensor = Sensor(
                 width=config["sensor"]["width"],
@@ -692,7 +694,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         while True:
             guard_tick()
             loop_start = time.ticks_us()
-            if time.ticks_diff(loop_start, started_us) >= int(max_runtime_s * 1_000_000):
+            if runtime_us is not None and time.ticks_diff(loop_start, started_us) >= runtime_us:
                 break
             if max_frames is not None and frame_number >= int(max_frames):
                 break
@@ -802,7 +804,9 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             health.add("process", process_us)
 
             uart_start = time.ticks_us()
-            link.uart.write(ball_buffer)
+            sent = link.uart.write(ball_buffer)
+            if observe_uart is not None:
+                observe_uart(ball_buffer, sent)
             health.add("uart", time.ticks_diff(time.ticks_us(), uart_start))
             if observe_ball is not None:
                 observe_ball(image, ball_buffer)
@@ -834,16 +838,17 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                             calib_id,
                             FW_VER,
                         )
-                        link.uart.write(status_buffer)
+                        sent = link.uart.write(status_buffer)
+                        if observe_uart is not None:
+                            observe_uart(status_buffer, sent)
                         status_seq = (status_seq + 1) & 0xFF
 
             now_us = time.ticks_us()
             if time.ticks_diff(now_us, next_status_us) >= 0:
-                elapsed = time.ticks_diff(now_us, started_us)
                 stats = health.stats(STAGES.index("process"))
-                fps_x10 = int(
-                    health.frame_count * 10_000_000 / max(1, elapsed)
-                )
+                capture_interval_us = time.ticks_diff(health.last_us, health.first_us)
+                fps_x10 = (int((health.frame_count - 1) * 10_000_000 / capture_interval_us)
+                           if capture_interval_us > 0 else 0)
                 proc_p95_x10 = int(stats[2] / 100)
                 pack_status_into(
                     status_buffer,
@@ -857,7 +862,9 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                     calib_id,
                     FW_VER,
                 )
-                link.uart.write(status_buffer)
+                sent = link.uart.write(status_buffer)
+                if observe_uart is not None:
+                    observe_uart(status_buffer, sent)
                 status_seq = (status_seq + 1) & 0xFF
                 _print_stats(health, dropped, gc.mem_free(), run_info, parser)
                 health.reset()
