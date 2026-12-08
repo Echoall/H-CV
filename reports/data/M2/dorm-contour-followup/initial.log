@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 110, in <module>
+  File "<stdin>", line 101, in probe
+RuntimeError: unexpected horizontal gradient or empty scores
