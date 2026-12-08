@@ -1,0 +1,951 @@
+{
+  "variants": {
+    "baseline": [
+      150,
+      198,
+      "dark",
+      6
+    ],
+    "track": [
+      148,
+      191,
+      "dark",
+      6
+    ],
+    "upper": [
+      148,
+      176,
+      "dark",
+      6
+    ],
+    "sphere_band": [
+      156,
+      187,
+      "dark",
+      6
+    ],
+    "lower": [
+      169,
+      189,
+      "dark",
+      6
+    ],
+    "bright": [
+      148,
+      191,
+      "bright",
+      6
+    ],
+    "both": [
+      148,
+      191,
+      "both",
+      6
+    ],
+    "dark_snr4": [
+      148,
+      191,
+      "dark",
+      4
+    ]
+  },
+  "lights": {
+    "normal": {
+      "silhouette_bounds": [
+        287,
+        314,
+        156,
+        187
+      ],
+      "outline_midpoint_x": 300.5,
+      "unfitted_dark_mass_x": 300.30191745843734,
+      "unfitted_bright_mass_x": 298.67608718277853,
+      "same_light_track_edges": {
+        "ball": {
+          "upper": 153,
+          "lower": 188
+        },
+        "empty": {
+          "upper": 149,
+          "lower": 189
+        }
+      },
+      "non_ball_median_gray_delta": -2.316666666666663,
+      "non_ball_spatial_delta_p95": 63.05166666666664,
+      "variants": {
+        "baseline": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {
+            "horizontal_width": 172
+          },
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 299,
+                "peak": 305,
+                "peak_value": 8059,
+                "horizontal": 10,
+                "score_sum": 104866
+              }
+            ],
+            "noise": 361,
+            "max_deviation": 8059,
+            "gain": 234,
+            "offset": 1827,
+            "best": 299,
+            "best_score": 104866,
+            "threshold": 45486,
+            "sphere_window": {
+              "center": 299,
+              "score_sum": 104866
+            }
+          }
+        },
+        "track": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {
+            "window_below_snr": 172
+          },
+          "median_trace": {
+            "candidates": [],
+            "noise": 1034,
+            "max_deviation": 8979,
+            "gain": 229,
+            "offset": 2868,
+            "best": 300,
+            "best_score": 118043,
+            "threshold": 130284,
+            "sphere_window": {
+              "center": 300,
+              "score_sum": 118043
+            }
+          }
+        },
+        "upper": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [],
+            "noise": 1510,
+            "max_deviation": 6720,
+            "gain": 288,
+            "offset": -1312
+          }
+        },
+        "sphere_band": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 299,
+                "peak": 306,
+                "peak_value": 10406,
+                "horizontal": 11,
+                "score_sum": 132128
+              }
+            ],
+            "noise": 674,
+            "max_deviation": 10406,
+            "gain": 200,
+            "offset": 3990,
+            "best": 299,
+            "best_score": 132128,
+            "threshold": 84924,
+            "sphere_window": {
+              "center": 299,
+              "score_sum": 132128
+            }
+          }
+        },
+        "lower": {
+          "frames": 172,
+          "found": 172,
+          "found_near_sphere": 172,
+          "mean_x": 300.49893069409825,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 300,
+                "peak": 305,
+                "peak_value": 14708,
+                "horizontal": 12,
+                "score_sum": 222804,
+                "vertical": 14
+              }
+            ],
+            "noise": 932,
+            "max_deviation": 14708,
+            "gain": 196,
+            "offset": 5280,
+            "best": 300,
+            "best_score": 222804,
+            "threshold": 117432,
+            "sphere_window": {
+              "center": 300,
+              "score_sum": 222804
+            }
+          }
+        },
+        "bright": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [],
+            "noise": 1034,
+            "max_deviation": 5842,
+            "gain": 229,
+            "offset": 2868
+          }
+        },
+        "both": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 300,
+                "peak": 305,
+                "peak_value": 8979,
+                "horizontal": 11,
+                "score_sum": 137059
+              }
+            ],
+            "noise": 1034,
+            "max_deviation": 8979,
+            "gain": 229,
+            "offset": 2868,
+            "best": 300,
+            "best_score": 137059,
+            "threshold": 130284,
+            "sphere_window": {
+              "center": 300,
+              "score_sum": 137059
+            }
+          }
+        },
+        "dark_snr4": {
+          "frames": 172,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 300,
+                "peak": 305,
+                "peak_value": 8979,
+                "horizontal": 11,
+                "score_sum": 118043
+              }
+            ],
+            "noise": 1034,
+            "max_deviation": 8979,
+            "gain": 229,
+            "offset": 2868,
+            "best": 300,
+            "best_score": 118043,
+            "threshold": 86856,
+            "sphere_window": {
+              "center": 300,
+              "score_sum": 118043
+            }
+          }
+        }
+      },
+      "normal_reference": {
+        "frames": 172,
+        "found": 0,
+        "found_near_sphere": 0,
+        "mean_x": null,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [],
+          "noise": 1034,
+          "max_deviation": 8979,
+          "gain": 229,
+          "offset": 2868,
+          "best": 300,
+          "best_score": 118043,
+          "threshold": 130284,
+          "sphere_window": {
+            "center": 300,
+            "score_sum": 118043
+          }
+        }
+      },
+      "rail_aligned_reference": {
+        "frames": 172,
+        "found": 0,
+        "found_near_sphere": 0,
+        "mean_x": null,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [
+            {
+              "center": 299,
+              "peak": 305,
+              "peak_value": 8654,
+              "horizontal": 11,
+              "score_sum": 114178
+            }
+          ],
+          "noise": 691,
+          "max_deviation": 8654,
+          "gain": 222,
+          "offset": 2682,
+          "best": 299,
+          "best_score": 114178,
+          "threshold": 87066,
+          "sphere_window": {
+            "center": 299,
+            "score_sum": 114178
+          }
+        }
+      },
+      "empty_controls": {
+        "baseline": 0,
+        "track": 0,
+        "upper": 0,
+        "sphere_band": 0,
+        "lower": 0,
+        "bright": 0,
+        "both": 0,
+        "dark_snr4": 0
+      }
+    },
+    "dim": {
+      "silhouette_bounds": [
+        293,
+        322,
+        156,
+        184
+      ],
+      "outline_midpoint_x": 307.5,
+      "unfitted_dark_mass_x": 310.20648688609873,
+      "unfitted_bright_mass_x": 300.58690388065696,
+      "same_light_track_edges": {
+        "ball": {
+          "upper": 151,
+          "lower": 189
+        },
+        "empty": {
+          "upper": 151,
+          "lower": 189
+        }
+      },
+      "non_ball_median_gray_delta": -0.29999999999999716,
+      "non_ball_spatial_delta_p95": 3.7333333333333343,
+      "variants": {
+        "baseline": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.2690496894645,
+          "terminal_decisions": {
+            "found": 173
+          },
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 314,
+                "peak": 309,
+                "peak_value": 6126,
+                "horizontal": 18,
+                "score_sum": 100062,
+                "vertical": 22
+              }
+            ],
+            "noise": 164,
+            "max_deviation": 6126,
+            "gain": 252,
+            "offset": 118,
+            "best": 314,
+            "best_score": 100062,
+            "threshold": 20664,
+            "sphere_window": {
+              "center": 314,
+              "score_sum": 100062
+            }
+          }
+        },
+        "track": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.33494183784654,
+          "terminal_decisions": {
+            "found": 173
+          },
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 314,
+                "peak": 308,
+                "peak_value": 6749,
+                "horizontal": 18,
+                "score_sum": 113105,
+                "vertical": 22
+              }
+            ],
+            "noise": 216,
+            "max_deviation": 6749,
+            "gain": 254,
+            "offset": 15,
+            "best": 314,
+            "best_score": 113105,
+            "threshold": 27216,
+            "sphere_window": {
+              "center": 314,
+              "score_sum": 113105
+            }
+          }
+        },
+        "upper": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.632744676458,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 314,
+                "peak": 309,
+                "peak_value": 6833,
+                "horizontal": 18,
+                "score_sum": 113055,
+                "vertical": 18
+              }
+            ],
+            "noise": 143,
+            "max_deviation": 6833,
+            "gain": 254,
+            "offset": 89,
+            "best": 314,
+            "best_score": 113055,
+            "threshold": 18018,
+            "sphere_window": {
+              "center": 314,
+              "score_sum": 113055
+            }
+          }
+        },
+        "sphere_band": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.3861586304227,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 314,
+                "peak": 309,
+                "peak_value": 8843,
+                "horizontal": 18,
+                "score_sum": 148599,
+                "vertical": 22
+              }
+            ],
+            "noise": 204,
+            "max_deviation": 8843,
+            "gain": 255,
+            "offset": -28,
+            "best": 314,
+            "best_score": 148599,
+            "threshold": 25704,
+            "sphere_window": {
+              "center": 314,
+              "score_sum": 148599
+            }
+          }
+        },
+        "lower": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.2676973882898,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 309,
+                "peak_value": 8600,
+                "horizontal": 19,
+                "score_sum": 150114,
+                "vertical": 11
+              }
+            ],
+            "noise": 209,
+            "max_deviation": 8600,
+            "gain": 257,
+            "offset": -197,
+            "best": 313,
+            "best_score": 150114,
+            "threshold": 26334,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 150114
+            }
+          }
+        },
+        "bright": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [],
+            "noise": 216,
+            "max_deviation": 5539,
+            "gain": 254,
+            "offset": 15,
+            "best": 292,
+            "best_score": 19920,
+            "threshold": 27216,
+            "sphere_window": {
+              "center": 293,
+              "score_sum": 19916
+            }
+          }
+        },
+        "both": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 310.7391463014452,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 310,
+                "peak": 310,
+                "peak_value": 6749,
+                "horizontal": 18,
+                "score_sum": 115931,
+                "vertical": 28
+              }
+            ],
+            "noise": 216,
+            "max_deviation": 6749,
+            "gain": 254,
+            "offset": 15,
+            "best": 310,
+            "best_score": 115931,
+            "threshold": 27216,
+            "sphere_window": {
+              "center": 310,
+              "score_sum": 115931
+            }
+          }
+        },
+        "dark_snr4": {
+          "frames": 173,
+          "found": 173,
+          "found_near_sphere": 173,
+          "mean_x": 313.33494183784654,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 314,
+                "peak": 308,
+                "peak_value": 6749,
+                "horizontal": 18,
+                "score_sum": 113105,
+                "vertical": 22
+              }
+            ],
+            "noise": 216,
+            "max_deviation": 6749,
+            "gain": 254,
+            "offset": 15,
+            "best": 314,
+            "best_score": 113105,
+            "threshold": 18144,
+            "sphere_window": {
+              "center": 314,
+              "score_sum": 113105
+            }
+          }
+        }
+      },
+      "normal_reference": {
+        "frames": 173,
+        "found": 0,
+        "found_near_sphere": 0,
+        "mean_x": null,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [],
+          "noise": 1791,
+          "max_deviation": 7962,
+          "gain": 141,
+          "offset": 7619
+        }
+      },
+      "rail_aligned_reference": {
+        "frames": 173,
+        "found": 173,
+        "found_near_sphere": 173,
+        "mean_x": 313.33494183784654,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [
+            {
+              "center": 314,
+              "peak": 308,
+              "peak_value": 6749,
+              "horizontal": 18,
+              "score_sum": 113105,
+              "vertical": 22
+            }
+          ],
+          "noise": 216,
+          "max_deviation": 6749,
+          "gain": 254,
+          "offset": 15,
+          "best": 314,
+          "best_score": 113105,
+          "threshold": 27216,
+          "sphere_window": {
+            "center": 314,
+            "score_sum": 113105
+          }
+        }
+      },
+      "empty_controls": {
+        "baseline": 0,
+        "track": 0,
+        "upper": 0,
+        "sphere_band": 0,
+        "lower": 0,
+        "bright": 0,
+        "both": 0,
+        "dark_snr4": 0
+      }
+    },
+    "side": {
+      "silhouette_bounds": [
+        289,
+        323,
+        156,
+        184
+      ],
+      "outline_midpoint_x": 306.0,
+      "unfitted_dark_mass_x": 310.7234508563259,
+      "unfitted_bright_mass_x": 293.4508069000226,
+      "same_light_track_edges": {
+        "ball": {
+          "upper": 149,
+          "lower": 192
+        },
+        "empty": {
+          "upper": 148,
+          "lower": 191
+        }
+      },
+      "non_ball_median_gray_delta": -3.183333333333337,
+      "non_ball_spatial_delta_p95": 32.383333333333326,
+      "variants": {
+        "baseline": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {
+            "horizontal_width": 173
+          },
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 315,
+                "peak_value": 9211,
+                "horizontal": 33,
+                "score_sum": 171362
+              }
+            ],
+            "noise": 1282,
+            "max_deviation": 9211,
+            "gain": 307,
+            "offset": -5872,
+            "best": 313,
+            "best_score": 171362,
+            "threshold": 161532,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 171362
+            }
+          }
+        },
+        "track": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {
+            "horizontal_width": 173
+          },
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 316,
+                "peak_value": 10624,
+                "horizontal": 33,
+                "score_sum": 199808
+              }
+            ],
+            "noise": 1406,
+            "max_deviation": 10624,
+            "gain": 384,
+            "offset": -12544,
+            "best": 313,
+            "best_score": 199808,
+            "threshold": 177156,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 199808
+            }
+          }
+        },
+        "upper": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 315,
+                "peak_value": 11412,
+                "horizontal": 39,
+                "score_sum": 221254
+              }
+            ],
+            "noise": 1483,
+            "max_deviation": 11412,
+            "gain": 402,
+            "offset": -13830,
+            "best": 313,
+            "best_score": 221254,
+            "threshold": 186858,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 221254
+            }
+          }
+        },
+        "sphere_band": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 315,
+                "peak_value": 13584,
+                "horizontal": 33,
+                "score_sum": 260280
+              }
+            ],
+            "noise": 1396,
+            "max_deviation": 13584,
+            "gain": 350,
+            "offset": -8940,
+            "best": 313,
+            "best_score": 260280,
+            "threshold": 175896,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 260280
+            }
+          }
+        },
+        "lower": {
+          "frames": 173,
+          "found": 22,
+          "found_near_sphere": 22,
+          "mean_x": 313.03204727344337,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 315,
+                "peak_value": 12662,
+                "horizontal": 31,
+                "score_sum": 238424
+              }
+            ],
+            "noise": 1318,
+            "max_deviation": 12662,
+            "gain": 370,
+            "offset": -11680,
+            "best": 313,
+            "best_score": 238424,
+            "threshold": 166068,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 238424
+            }
+          }
+        },
+        "bright": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [],
+            "noise": 1406,
+            "max_deviation": 6912,
+            "gain": 384,
+            "offset": -12544
+          }
+        },
+        "both": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 316,
+                "peak_value": 10624,
+                "horizontal": 33,
+                "score_sum": 199808
+              }
+            ],
+            "noise": 1406,
+            "max_deviation": 10624,
+            "gain": 384,
+            "offset": -12544,
+            "best": 313,
+            "best_score": 199808,
+            "threshold": 177156,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 199808
+            }
+          }
+        },
+        "dark_snr4": {
+          "frames": 173,
+          "found": 0,
+          "found_near_sphere": 0,
+          "mean_x": null,
+          "terminal_decisions": {},
+          "median_trace": {
+            "candidates": [
+              {
+                "center": 313,
+                "peak": 316,
+                "peak_value": 10624,
+                "horizontal": 33,
+                "score_sum": 199808
+              }
+            ],
+            "noise": 1406,
+            "max_deviation": 10624,
+            "gain": 384,
+            "offset": -12544,
+            "best": 313,
+            "best_score": 199808,
+            "threshold": 118104,
+            "sphere_window": {
+              "center": 313,
+              "score_sum": 199808
+            }
+          }
+        }
+      },
+      "normal_reference": {
+        "frames": 173,
+        "found": 0,
+        "found_near_sphere": 0,
+        "mean_x": null,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [],
+          "noise": 1661,
+          "max_deviation": 7168,
+          "gain": 64,
+          "offset": 14720
+        }
+      },
+      "rail_aligned_reference": {
+        "frames": 173,
+        "found": 0,
+        "found_near_sphere": 0,
+        "mean_x": null,
+        "terminal_decisions": {},
+        "median_trace": {
+          "candidates": [
+            {
+              "center": 313,
+              "peak": 316,
+              "peak_value": 10624,
+              "horizontal": 33,
+              "score_sum": 200192
+            }
+          ],
+          "noise": 1375,
+          "max_deviation": 10624,
+          "gain": 384,
+          "offset": -12928,
+          "best": 313,
+          "best_score": 200192,
+          "threshold": 173250,
+          "sphere_window": {
+            "center": 313,
+            "score_sum": 200192
+          }
+        }
+      },
+      "empty_controls": {
+        "baseline": 0,
+        "track": 0,
+        "upper": 0,
+        "sphere_band": 0,
+        "lower": 0,
+        "bright": 0,
+        "both": 0,
+        "dark_snr4": 0
+      }
+    }
+  }
+}
