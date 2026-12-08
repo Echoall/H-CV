@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": {
+    "sixty_seconds": true,
+    "ball_around_57_hz": true,
+    "status_around_2_hz": true,
+    "contiguous_and_clean": true,
+    "trial_lut": true,
+    "ready": true,
+    "status_fps": true
+  },
+  "sha256": "0d7eeebbe88c0229950e0716d221b391ef5a03d915a7ef64ce3f065b07223c51",
+  "bytes": 72775,
+  "span_ms": 65005,
+  "ball_frames": 3709,
+  "status_frames": 128,
+  "ball_hz": 57.04176601799862,
+  "status_hz": 1.9690793015921852,
+  "max_ball_gap_ms": 40,
+  "crc_errors": 0,
+  "lost_frames": 0,
+  "length_errors": 0,
+  "sync_drops": 0,
+  "trailing_bytes": 0,
+  "valid_ball": 0,
+  "calib_ids": [
+    61441
+  ],
+  "status_fps_median": 57.0,
+  "status_fps_min": 53.0,
+  "status_fps_max": 57.2
+}
