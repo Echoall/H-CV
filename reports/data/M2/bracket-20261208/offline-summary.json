@@ -1,0 +1,513 @@
+{
+  "static": [
+    {
+      "label": "empty-normal",
+      "position_mm": null,
+      "placement": "empty",
+      "light": "normal",
+      "frames": 130,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "run": "201030-254799-empty-normal"
+    },
+    {
+      "label": "empty-off",
+      "position_mm": null,
+      "placement": "empty",
+      "light": "off",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "run": "201355-508006-empty-off"
+    },
+    {
+      "label": "empty-side",
+      "position_mm": null,
+      "placement": "empty",
+      "light": "side",
+      "frames": 128,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 42,
+        "mean": 197.88325789325708,
+        "sd": 53.55448351683968
+      },
+      "run": "201456-593685-empty-side"
+    },
+    {
+      "label": "empty-diffuse",
+      "position_mm": null,
+      "placement": "empty",
+      "light": "diffuse",
+      "frames": 130,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "run": "201650-999361-empty-diffuse"
+    },
+    {
+      "label": "fixed-0-diffuse",
+      "position_mm": 0,
+      "placement": "fixed",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 120,
+        "mean": 313.743288344042,
+        "sd": 0.08623965391625509
+      },
+      "contour": {
+        "count": 129,
+        "mean": 310.0517912229849,
+        "sd": 0.34078276838766475
+      },
+      "run": "201912-222714-fixed-0-diffuse"
+    },
+    {
+      "label": "fixed-0-normal",
+      "position_mm": 0,
+      "placement": "fixed",
+      "light": "normal",
+      "frames": 130,
+      "profile": {
+        "count": 115,
+        "mean": 313.90727956171884,
+        "sd": 0.16335412691855986
+      },
+      "contour": {
+        "count": 130,
+        "mean": 309.92210850209864,
+        "sd": 0.5244417429976068
+      },
+      "run": "202008-413019-fixed-0-normal"
+    },
+    {
+      "label": "fixed-0-off",
+      "position_mm": 0,
+      "placement": "fixed",
+      "light": "off",
+      "frames": 130,
+      "profile": {
+        "count": 130,
+        "mean": 315.2810686962643,
+        "sd": 0.042350870912695085
+      },
+      "contour": {
+        "count": 130,
+        "mean": 312.9977793573298,
+        "sd": 0.10847866642949365
+      },
+      "run": "202111-945578-fixed-0-off"
+    },
+    {
+      "label": "fixed-0-side",
+      "position_mm": 0,
+      "placement": "fixed",
+      "light": "side",
+      "frames": 130,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 130,
+        "mean": 308.00131382173157,
+        "sd": 0.33467610357257854
+      },
+      "run": "202221-423838-fixed-0-side"
+    },
+    {
+      "label": "fixed-plus10-side",
+      "position_mm": null,
+      "placement": "fixed",
+      "light": "side",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 129,
+        "mean": 439.09498350453225,
+        "sd": 0.20692337621382953
+      },
+      "run": "202357-642602-fixed-plus10-side"
+    },
+    {
+      "label": "fixed-plus10-side",
+      "position_mm": 100,
+      "placement": "fixed",
+      "light": "side",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 122,
+        "mean": 555.3867576327109,
+        "sd": 71.96997058172383
+      },
+      "run": "202544-946332-fixed-plus10-side"
+    },
+    {
+      "label": "fixed-plus10-normal",
+      "position_mm": 100,
+      "placement": "fixed",
+      "light": "normal",
+      "frames": 130,
+      "profile": {
+        "count": 15,
+        "mean": 578.6891262285624,
+        "sd": 0.06257232124882915
+      },
+      "contour": {
+        "count": 130,
+        "mean": 574.563643198314,
+        "sd": 0.9648556035813829
+      },
+      "run": "202641-411163-fixed-plus10-normal"
+    },
+    {
+      "label": "fixed-plus10-diffuse",
+      "position_mm": 100,
+      "placement": "fixed",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 129,
+        "mean": 575.3160169888178,
+        "sd": 0.4494534049426216
+      },
+      "run": "202936-891126-fixed-plus10-diffuse"
+    },
+    {
+      "label": "fixed-plus10-off",
+      "position_mm": 100,
+      "placement": "fixed",
+      "light": "off",
+      "frames": 128,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 128,
+        "mean": 567.7120551962144,
+        "sd": 0.3026268728884874
+      },
+      "run": "203039-178935-fixed-plus10-off"
+    },
+    {
+      "label": "fixed-minus10-off",
+      "position_mm": -100,
+      "placement": "fixed",
+      "light": "off",
+      "frames": 129,
+      "profile": {
+        "count": 129,
+        "mean": 56.989884997623605,
+        "sd": 0.18000266687961977
+      },
+      "contour": {
+        "count": 129,
+        "mean": 52.409029547787014,
+        "sd": 0.21514374627506394
+      },
+      "run": "203213-412162-fixed-minus10-off"
+    },
+    {
+      "label": "fixed-minus10-normal",
+      "position_mm": -100,
+      "placement": "fixed",
+      "light": "normal",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 129,
+        "mean": 50.962449869843326,
+        "sd": 0.13266312231202723
+      },
+      "run": "203310-456517-fixed-minus10-normal"
+    },
+    {
+      "label": "fixed-minus10-diffuse",
+      "position_mm": -100,
+      "placement": "fixed",
+      "light": "diffuse",
+      "frames": 131,
+      "profile": {
+        "count": 131,
+        "mean": 56.18036972866321,
+        "sd": 0.06311032334495499
+      },
+      "contour": {
+        "count": 131,
+        "mean": 50.897427581949046,
+        "sd": 0.22080057961551905
+      },
+      "run": "203424-675643-fixed-minus10-diffuse"
+    },
+    {
+      "label": "fixed-minus10-side",
+      "position_mm": -100,
+      "placement": "fixed",
+      "light": "side",
+      "frames": 130,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 130,
+        "mean": 45.05380779228168,
+        "sd": 0.15285101646379945
+      },
+      "run": "203532-782056-fixed-minus10-side"
+    },
+    {
+      "label": "anchor-0-diffuse",
+      "position_mm": 0,
+      "placement": "anchor",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 129,
+        "mean": 315.184200612524,
+        "sd": 0.0590207850593412
+      },
+      "contour": {
+        "count": 129,
+        "mean": 313.3147250673952,
+        "sd": 0.12003701636888049
+      },
+      "run": "203722-351275-anchor-0-diffuse"
+    },
+    {
+      "label": "anchor-minus5-diffuse",
+      "position_mm": -50,
+      "placement": "anchor",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 129,
+        "mean": 182.0117935903812,
+        "sd": 0.035061185989915214
+      },
+      "contour": {
+        "count": 129,
+        "mean": 180.16371054614905,
+        "sd": 0.06278940912985996
+      },
+      "run": "203824-874319-anchor-minus5-diffuse"
+    },
+    {
+      "label": "anchor-plus5-diffuse",
+      "position_mm": 50,
+      "placement": "anchor",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 129,
+        "mean": 430.22669359460093,
+        "sd": 0.2897087611840883
+      },
+      "run": "203914-348370-anchor-plus5-diffuse"
+    },
+    {
+      "label": "anchor-minus10-diffuse",
+      "position_mm": -100,
+      "placement": "anchor",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 129,
+        "mean": 57.70165146472501,
+        "sd": 0.042602532569237475
+      },
+      "contour": {
+        "count": 129,
+        "mean": 53.814582187917594,
+        "sd": 0.14746429600631203
+      },
+      "run": "204020-633273-anchor-minus10-diffuse"
+    },
+    {
+      "label": "anchor-plus10-diffuse",
+      "position_mm": 100,
+      "placement": "anchor",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 0,
+        "mean": null,
+        "sd": null
+      },
+      "contour": {
+        "count": 129,
+        "mean": 575.53467946519,
+        "sd": 0.23867394504551168
+      },
+      "run": "204105-947013-anchor-plus10-diffuse"
+    },
+    {
+      "label": "independent-0-diffuse",
+      "position_mm": 0,
+      "placement": "independent",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 129,
+        "mean": 318.5769163197653,
+        "sd": 0.04888742049648538
+      },
+      "contour": {
+        "count": 129,
+        "mean": 315.3851120792094,
+        "sd": 0.0758894601609618
+      },
+      "run": "204249-072069-independent-0-diffuse"
+    },
+    {
+      "label": "independent-minus5-diffuse",
+      "position_mm": -50,
+      "placement": "independent",
+      "light": "diffuse",
+      "frames": 130,
+      "profile": {
+        "count": 130,
+        "mean": 187.18146017684748,
+        "sd": 0.03411163384178334
+      },
+      "contour": {
+        "count": 130,
+        "mean": 184.9041436469564,
+        "sd": 0.07591859281827533
+      },
+      "run": "204338-050528-independent-minus5-diffuse"
+    },
+    {
+      "label": "independent-plus5-diffuse",
+      "position_mm": 50,
+      "placement": "independent",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 12,
+        "mean": 452.8480749419484,
+        "sd": 0.07772669946767602
+      },
+      "contour": {
+        "count": 129,
+        "mean": 450.3926436898394,
+        "sd": 0.2424060705403868
+      },
+      "run": "204422-134675-independent-plus5-diffuse"
+    },
+    {
+      "label": "independent-minus10-diffuse",
+      "position_mm": -100,
+      "placement": "independent",
+      "light": "diffuse",
+      "frames": 130,
+      "profile": {
+        "count": 15,
+        "mean": 53.36146261332992,
+        "sd": 0.043039345625361464
+      },
+      "contour": {
+        "count": 130,
+        "mean": 49.64856657953596,
+        "sd": 0.1057605975436487
+      },
+      "run": "204528-252367-independent-minus10-diffuse"
+    },
+    {
+      "label": "independent-plus10-diffuse",
+      "position_mm": 100,
+      "placement": "independent",
+      "light": "diffuse",
+      "frames": 129,
+      "profile": {
+        "count": 125,
+        "mean": 575.5401122272528,
+        "sd": 0.0791261862747552
+      },
+      "contour": {
+        "count": 129,
+        "mean": 573.0468723058714,
+        "sd": 0.20553995969089256
+      },
+      "run": "204611-410633-independent-plus10-diffuse"
+    }
+  ],
+  "transitions": [
+    {
+      "run": "204717-143088-transition-1",
+      "frames": 515,
+      "valid": 48,
+      "first_valid": 12,
+      "calibrated": 0
+    },
+    {
+      "run": "204932-233589-transition-2",
+      "frames": 515,
+      "valid": 159,
+      "first_valid": 276,
+      "calibrated": 0
+    },
+    {
+      "run": "205125-994200-transition-3",
+      "frames": 515,
+      "valid": 2,
+      "first_valid": 248,
+      "calibrated": 0
+    }
+  ]
+}

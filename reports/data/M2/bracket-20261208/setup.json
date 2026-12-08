@@ -1,0 +1,24 @@
+{
+  "sensor_mode": "1920x1080@60",
+  "frame": "setup-200636.png",
+  "approximate_ruler_marks_x": [
+    109,
+    512,
+    917,
+    1319,
+    1715
+  ],
+  "assumed_cm_between_marks": 5,
+  "estimated_px_per_cm": 80.3,
+  "estimated_visible_cm": 23.910336239103362,
+  "preview_assumed_zero_x": 917,
+  "physical_zero_confirmed": false,
+  "level_readings_deg": null,
+  "can_raise_camera": false,
+  "edge_margin_requirement_confirmed": false,
+  "status": "capture complete for available positions; height and level unknown",
+  "required_span_mm": 280,
+  "lens_to_ruler_mm": null,
+  "bracket_height_scale": 1.1710416666666668,
+  "height_method": "Scale measured lens-to-ruler vertical distance by target-to-observed width ratio, with lens centred on physical zero"
+}

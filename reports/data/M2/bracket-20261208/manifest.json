@@ -1,0 +1,816 @@
+[
+  {
+    "label": "empty-normal",
+    "light": "normal",
+    "position_mm": null,
+    "operator_offset_mm": null,
+    "placement": "empty",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "201030-254799-empty-normal",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:10:36.850+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.016044000047259033,
+    "last_frame_offset_s": 5.9939300999976695,
+    "fps": 21.579534611920778,
+    "minimum_100_recorded": true,
+    "roi_sha256": "3d2acda65acf606fd495f08f5cc7edc723d604eef44ee9ae5dca326f91c13797"
+  },
+  {
+    "label": "empty-off",
+    "light": "off",
+    "position_mm": null,
+    "operator_offset_mm": null,
+    "placement": "empty",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "201355-508006-empty-off",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:14:01.992+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.015388299943879247,
+    "last_frame_offset_s": 5.959931599965785,
+    "fps": 21.53235219928978,
+    "minimum_100_recorded": true,
+    "roi_sha256": "8d8020cbce8fc8aeea5849ff69abc991a25d93c71c502078aba930a66be61ae1"
+  },
+  {
+    "label": "empty-side",
+    "light": "side",
+    "position_mm": null,
+    "operator_offset_mm": null,
+    "placement": "empty",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "201456-593685-empty-side",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:15:03.028+08:00",
+    "requested_seconds": 6,
+    "frames": 128,
+    "first_frame_offset_s": 0.01664439996238798,
+    "last_frame_offset_s": 5.965002299984917,
+    "fps": 21.350430174942733,
+    "minimum_100_recorded": true,
+    "roi_sha256": "c7a6b4ea03f44077fdc1bb946f59ff28c392cfb74b4714ef7c2d25d09adcf5a1"
+  },
+  {
+    "label": "empty-diffuse",
+    "light": "diffuse",
+    "position_mm": null,
+    "operator_offset_mm": null,
+    "placement": "empty",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "201650-999361-empty-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:16:57.646+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.000916499993763864,
+    "last_frame_offset_s": 5.980037499975879,
+    "fps": 21.57507767452538,
+    "minimum_100_recorded": true,
+    "roi_sha256": "d97cfb251f875f0e08a2b21ce236eec635712a65696415bc3972e207135b75ce"
+  },
+  {
+    "label": "fixed-0-diffuse",
+    "light": "diffuse",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "201912-222714-fixed-0-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:19:18.745+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.0009376999805681407,
+    "last_frame_offset_s": 5.954923300014343,
+    "fps": 21.498204496711228,
+    "minimum_100_recorded": true,
+    "roi_sha256": "96f4d58ff076929d7a56ece6e9937a1c5647888ee66fd1daf68c1d94a2777dbf"
+  },
+  {
+    "label": "fixed-0-normal",
+    "light": "normal",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202008-413019-fixed-0-normal",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:20:14.848+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.032802200003061444,
+    "last_frame_offset_s": 5.999983999994583,
+    "fps": 21.618245316437868,
+    "minimum_100_recorded": true,
+    "roi_sha256": "157ee453689756485eee6c9201290239a3454186b9302d56b5569139cb1938b6"
+  },
+  {
+    "label": "fixed-0-off",
+    "light": "off",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202111-945578-fixed-0-off",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:21:18.424+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.017029199982061982,
+    "last_frame_offset_s": 5.967860799981281,
+    "fps": 21.67764249958223,
+    "minimum_100_recorded": true,
+    "roi_sha256": "7d556d928a13a5a7aefb5d482bf81e8578435cd1ad615f8a621c520865e54751"
+  },
+  {
+    "label": "fixed-0-side",
+    "light": "side",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202221-423838-fixed-0-side",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:22:27.875+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.0011270000250078738,
+    "last_frame_offset_s": 5.970774599991273,
+    "fps": 21.609315766097982,
+    "minimum_100_recorded": true,
+    "roi_sha256": "b07ccf982d365c67440f3c65e88c7e80bc1924545932995b5c60de8b8d5affff"
+  },
+  {
+    "label": "fixed-plus10-side",
+    "light": "side",
+    "position_mm": null,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202357-642602-fixed-plus10-side",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:24:04.299+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.032930699991993606,
+    "last_frame_offset_s": 5.95437240001047,
+    "fps": 21.616357381277705,
+    "minimum_100_recorded": true,
+    "requested_position_mm": 100,
+    "approx_position_mm": 48,
+    "status": "placement_out_of_target",
+    "include_in_fixed_100": false,
+    "roi_sha256": "0b8fc33217d6bedd56e3ac9b6f3d267ce76d1212d4b6beb8c23e7f3cf600d8b1"
+  },
+  {
+    "label": "fixed-plus10-side",
+    "light": "side",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202544-946332-fixed-plus10-side",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:25:51.445+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.001045699988026172,
+    "last_frame_offset_s": 5.9640645000035875,
+    "fps": 21.46563750556446,
+    "minimum_100_recorded": true,
+    "roi_sha256": "024636726bff473c249730b7e1e8964b959f969b089f7144ae212b81ffa25bc6"
+  },
+  {
+    "label": "fixed-plus10-normal",
+    "light": "normal",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202641-411163-fixed-plus10-normal",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:26:47.877+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.01597180002136156,
+    "last_frame_offset_s": 5.961747900000773,
+    "fps": 21.696074293891876,
+    "minimum_100_recorded": true,
+    "roi_sha256": "a9988df163d1ae9a9e3355200f7d580f42cd2a55376cdef7ad0ed12f22e58976"
+  },
+  {
+    "label": "fixed-plus10-diffuse",
+    "light": "diffuse",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "202936-891126-fixed-plus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:29:43.334+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.0011115999659523368,
+    "last_frame_offset_s": 5.969615299953148,
+    "fps": 21.445911141895515,
+    "minimum_100_recorded": true,
+    "roi_sha256": "b657fa78fe22f788b1a4cecc4e1c95d06bca99b7a1a3d0f67ebccc3d1f92efbb"
+  },
+  {
+    "label": "fixed-plus10-off",
+    "light": "off",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203039-178935-fixed-plus10-off",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:30:45.685+08:00",
+    "requested_seconds": 6,
+    "frames": 128,
+    "first_frame_offset_s": 0.03204009996261448,
+    "last_frame_offset_s": 5.973348999978043,
+    "fps": 21.37576115587429,
+    "minimum_100_recorded": true,
+    "roi_sha256": "4afc0692e287c2e73cdb03482e9c4005608be69a01eb9bb5a00cd442db605ace"
+  },
+  {
+    "label": "fixed-minus10-off",
+    "light": "off",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203213-412162-fixed-minus10-off",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:32:19.857+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.0009553999989293516,
+    "last_frame_offset_s": 5.958785899973009,
+    "fps": 21.484330579823794,
+    "minimum_100_recorded": true,
+    "roi_sha256": "08981f0d6484c503cd33bf21dea8d07a6b71b786473a789174973e8130b70162"
+  },
+  {
+    "label": "fixed-minus10-normal",
+    "light": "normal",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203310-456517-fixed-minus10-normal",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:33:16.918+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.0010312999947927892,
+    "last_frame_offset_s": 5.97935039998265,
+    "fps": 21.410700542943584,
+    "minimum_100_recorded": true,
+    "roi_sha256": "7dbac4806c3d866d5e6538b11a4b01b2a60d1e7fcaf3c0bd798e5c49374dc834"
+  },
+  {
+    "label": "fixed-minus10-diffuse",
+    "light": "diffuse",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203424-675643-fixed-minus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:34:31.234+08:00",
+    "requested_seconds": 6,
+    "frames": 131,
+    "first_frame_offset_s": 0.0014056999934837222,
+    "last_frame_offset_s": 5.9883649999974295,
+    "fps": 21.713860657097555,
+    "minimum_100_recorded": true,
+    "roi_sha256": "4cd47f5f1ae56bc186f60a5b64fbe6753beddf953548cacdef05d8bc07cc5e0e"
+  },
+  {
+    "label": "fixed-minus10-side",
+    "light": "side",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "fixed",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203532-782056-fixed-minus10-side",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:35:39.313+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.032049199973698705,
+    "last_frame_offset_s": 5.982201699982397,
+    "fps": 21.680116602021783,
+    "minimum_100_recorded": true,
+    "roi_sha256": "ad2355421f839bab00cc778fc5bc1463fc38349fc15f95dcda9873805aa45fd0"
+  },
+  {
+    "label": "anchor-0-diffuse",
+    "light": "diffuse",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "anchor",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203722-351275-anchor-0-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:37:28.851+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.03113449999364093,
+    "last_frame_offset_s": 5.964620699989609,
+    "fps": 21.57247791358931,
+    "minimum_100_recorded": true,
+    "roi_sha256": "793621834664d7269a01f2a313ef19d14919083d2b72027b487976314b43e2b7"
+  },
+  {
+    "label": "anchor-minus5-diffuse",
+    "light": "diffuse",
+    "position_mm": -50,
+    "operator_offset_mm": null,
+    "placement": "anchor",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203824-874319-anchor-minus5-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:38:31.329+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.0009671999723650515,
+    "last_frame_offset_s": 5.989067599992268,
+    "fps": 21.37572710029621,
+    "minimum_100_recorded": true,
+    "roi_sha256": "ace97dec71e50c953bba1651e6dedafaedfc72163236d28ee00ec6051a058566"
+  },
+  {
+    "label": "anchor-plus5-diffuse",
+    "light": "diffuse",
+    "position_mm": 50,
+    "operator_offset_mm": null,
+    "placement": "anchor",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "203914-348370-anchor-plus5-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:39:20.830+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.016393299971241504,
+    "last_frame_offset_s": 5.9558689999976195,
+    "fps": 21.55072374476278,
+    "minimum_100_recorded": true,
+    "roi_sha256": "bcb5a8c9e25b2bfa6d3f523bdf02d4266c4ead4e517e657e660c882de1c5803f"
+  },
+  {
+    "label": "anchor-minus10-diffuse",
+    "light": "diffuse",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "anchor",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204020-633273-anchor-minus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:40:27.128+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.001041000010445714,
+    "last_frame_offset_s": 5.964904500055127,
+    "fps": 21.462597190401997,
+    "minimum_100_recorded": true,
+    "roi_sha256": "03806b55fb4b8940fffe6072b3e0d976eb88995d54f075cd9a0a0403674e4584"
+  },
+  {
+    "label": "anchor-plus10-diffuse",
+    "light": "diffuse",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "anchor",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204105-947013-anchor-plus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:41:12.366+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.01758520002476871,
+    "last_frame_offset_s": 5.985370100010186,
+    "fps": 21.448494231136376,
+    "minimum_100_recorded": true,
+    "roi_sha256": "ead7e569a02c124f45c52ab5394f462a20973197bb05e88379a8f77a915d0b0d"
+  },
+  {
+    "label": "independent-0-diffuse",
+    "light": "diffuse",
+    "position_mm": 0,
+    "operator_offset_mm": null,
+    "placement": "independent",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204249-072069-independent-0-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:42:55.565+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.03185339999618009,
+    "last_frame_offset_s": 5.998690999986138,
+    "fps": 21.451899411543465,
+    "minimum_100_recorded": true,
+    "roi_sha256": "311fb5d0319231c3a80b68b4923539052fb1e5ce7faa560bbbb56f74e74daac2"
+  },
+  {
+    "label": "independent-minus5-diffuse",
+    "light": "diffuse",
+    "position_mm": -50,
+    "operator_offset_mm": null,
+    "placement": "independent",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204338-050528-independent-minus5-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:43:44.516+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.0010168000007979572,
+    "last_frame_offset_s": 5.978290400002152,
+    "fps": 21.58174589832575,
+    "minimum_100_recorded": true,
+    "roi_sha256": "ac1b127f3bd9f7c7fb4bd1eec0e431a0ac5ff9b9ecac54462d3d186efd2005bc"
+  },
+  {
+    "label": "independent-plus5-diffuse",
+    "light": "diffuse",
+    "position_mm": 50,
+    "operator_offset_mm": null,
+    "placement": "independent",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204422-134675-independent-plus5-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:44:28.625+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.03237800003262237,
+    "last_frame_offset_s": 5.980331300001126,
+    "fps": 21.520007563051614,
+    "minimum_100_recorded": true,
+    "roi_sha256": "b116545fcc7e379a086c5bca81ebee35dc81dbdb8cdad6c7d78aa6743a73c7dd"
+  },
+  {
+    "label": "independent-minus10-diffuse",
+    "light": "diffuse",
+    "position_mm": -100,
+    "operator_offset_mm": null,
+    "placement": "independent",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204528-252367-independent-minus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:45:34.761+08:00",
+    "requested_seconds": 6,
+    "frames": 130,
+    "first_frame_offset_s": 0.0009851999930106103,
+    "last_frame_offset_s": 5.9972265000105835,
+    "fps": 21.51347711767736,
+    "minimum_100_recorded": true,
+    "roi_sha256": "1245973709fe8567be9a6e54a8030c4b2df7be0a22146c1d02785dfbc3c7eb80"
+  },
+  {
+    "label": "independent-plus10-diffuse",
+    "light": "diffuse",
+    "position_mm": 100,
+    "operator_offset_mm": null,
+    "placement": "independent",
+    "roi": [
+      0,
+      130,
+      640,
+      91
+    ],
+    "session_dir": "204611-410633-independent-plus10-diffuse",
+    "sensor": {
+      "id": 2,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "hmirror": false,
+      "vflip": false
+    },
+    "cue_start": "2026-12-08T20:46:17.901+08:00",
+    "requested_seconds": 6,
+    "frames": 129,
+    "first_frame_offset_s": 0.03230740001890808,
+    "last_frame_offset_s": 5.994742800015956,
+    "fps": 21.46773783076348,
+    "minimum_100_recorded": true,
+    "roi_sha256": "05d9ae5c33c69a72d9f155ab8ef88103accee88943ae094f14b91db3afc6f884"
+  }
+]
