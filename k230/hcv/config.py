@@ -129,7 +129,9 @@ def _validate(config):
     _require(len(positions) == 3 and all(type(value) in (int, float) for value in positions)
              and -125 <= positions[0] < positions[1] < positions[2] <= 125, "markers.x_mm")
     _require(markers["polarity"] in ("dark", "bright"), "markers.polarity")
-    _require(config["detector"]["name"] in ("blob", "profile"), "detector.name")
+    _require(config["detector"]["name"] in ("blob", "profile", "hybrid"), "detector.name")
+    if config["detector"]["name"] == "hybrid":
+        hybrid_geometry(config)
 
     tracker = config["tracker"]
     for name in ("q_accel", "r_meas", "gate_mm"):
@@ -185,8 +187,25 @@ def load_config(directory="."):
     return config
 
 
+def hybrid_geometry(config):
+    """Resolve the configured ball width and active row band inside the detection ROI."""
+    params = config["detector"]["params"]
+    roi = config["roi"]
+    diameter = params.get("hybrid_diameter_px", 26.8)
+    first = params.get("hybrid_first_row", 0)
+    height = params.get("hybrid_rows", min(40, roi["h"]))
+    _require(type(diameter) in (int, float) and 5 <= diameter <= (roi["w"] - 12) / 2,
+             "detector.params.hybrid_diameter_px")
+    _require(type(first) is int and 0 <= first < roi["h"], "detector.params.hybrid_first_row")
+    _require(type(height) is int and 0 < height <= min(255, roi["h"] - first),
+             "detector.params.hybrid_rows")
+    return diameter, first, height
+
+
 def runtime_config_warning(config):
     """Return a startup warning and ICD error for an uncalibrated polarity."""
+    if config["detector"]["name"] == "hybrid":
+        return None, 0
     polarity = config["detector"]["params"].get("polarity")
     if polarity == "both":
         return (

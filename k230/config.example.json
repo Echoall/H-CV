@@ -6,7 +6,10 @@
   "isp": {"ae_lock": true, "exposure_us": 3000, "gain": null, "awb_lock": true},
   "roi": {"x": 0, "y": 150, "w": 640, "h": 48},
   "markers": {"enabled": true, "x_mm": [-110.0, 0.0, 110.0], "search_px": 12, "polarity": "dark"},
-  "detector": {"name": "profile", "params": {
+  "detector": {"name": "hybrid", "params": {
+    "hybrid_diameter_px": 26.8,
+    "hybrid_first_row": 0,
+    "hybrid_rows": 40,
     "diameter_px": 20,
     "gate_px": 20,
     "snr_min": 6,

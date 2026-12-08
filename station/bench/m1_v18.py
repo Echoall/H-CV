@@ -7,7 +7,7 @@ from station.bench import bench, hubei
 from tools.analysis.m1_board import analyze
 
 
-MODULES = ("__init__", "calibration", "compat", "config", "detect_profile", "guard", "health",
+MODULES = ("__init__", "calibration", "compat", "config", "detect_hybrid", "detect_profile", "guard", "health",
            "link_uart", "media_session_guard", "proto", "tracker")
 MODES = {"720p90": (1280, 720, 90), "1080p60": (1920, 1080, 60)}
 

@@ -28,6 +28,8 @@ def prepare(run, v18=False):
         directory += "/m1_v18"
     else:
         for relative, target in [("k230/main_hcv.py", "hubei_m1_runner.py"),
+                                 ("k230/hcv/config.py", "hcv/config.py"),
+                                 ("k230/hcv/detect_hybrid.py", "hcv/detect_hybrid.py"),
                                  ("k230/hcv/hubei_detection.py", "hcv/hubei_detection.py")]:
             code, _, _ = run.command("prepare-" + Path(target).stem, bench.BOARD + [
                 "put", str(bench.ROOT / relative), "/sdcard/hcv/" + target], timeout=30)

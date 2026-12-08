@@ -20,7 +20,8 @@ if sys.path[0] != "/sdcard/hcv":
     sys.path.insert(0, "/sdcard/hcv")
 
 from hcv.calibration import runtime_calibration
-from hcv.config import load_config, runtime_config_warning
+from hcv.config import hybrid_geometry, load_config, runtime_config_warning
+from hcv.detect_hybrid import HybridDetector
 from hcv.detect_profile import ProfileDetector
 from hcv.guard import start as guard_start
 from hcv.guard import tick as guard_tick
@@ -309,6 +310,7 @@ def _allocation_probe(
     detail_buffers,
     fast_probe,
     max_frames,
+    hybrid_origin=None,
 ):
     """Measure per-stage free-memory changes with automatic GC disabled."""
     stage_deltas = buffers[:-1]
@@ -342,7 +344,8 @@ def _allocation_probe(
         stage_deltas[0][frame_count] = before - after
 
         before = gc.mem_free()
-        _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
+        if hybrid_origin is None:
+            _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
         after = gc.mem_free()
         stage_deltas[1][frame_count] = before - after
 
@@ -357,7 +360,10 @@ def _allocation_probe(
         detail_buffers[1][frame_count] = before - after
 
         before = gc.mem_free()
-        detector.update(roi_profile, predicted_u=predicted_u, roi_pixels=roi_pixels)
+        if hybrid_origin is None:
+            detector.update(roi_profile, predicted_u=predicted_u, roi_pixels=roi_pixels)
+        else:
+            detector.update(image, hybrid_origin[0], hybrid_origin[1])
         del roi_profile
         after = gc.mem_free()
         detail_buffers[2][frame_count] = before - after
@@ -605,15 +611,17 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             else _load_lut(config, width, calibration_path)
         )
         lut, calib_ok, calib_id, lut_err, background = calibration
-        if background is None:
-            image = sensor.snapshot(chn=channel, timeout=1000)
-            _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
-            background = np.array(profile_array)
-        detector = ProfileDetector(
-            background,
-            config["detector"]["params"],
-            width=width,
-        )
+        hybrid_origin = None
+        if config["detector"]["name"] == "hybrid":
+            diameter, first_row, rows = hybrid_geometry(config)
+            hybrid_origin = (x0, y0 + first_row)
+            detector = HybridDetector(width, rows, diameter)
+        else:
+            if background is None:
+                image = sensor.snapshot(chn=channel, timeout=1000)
+                _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
+                background = np.array(profile_array)
+            detector = ProfileDetector(background, config["detector"]["params"], width=width)
         if not calib_ok and err == 0:
             err = lut_err
         tracker = KalmanTracker(config["tracker"])
@@ -640,7 +648,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         print(
             "HCV_M1_BEGIN,mode=%dx%dx%d,detect=%dx%d,roi=%d:%d:%d:%d,"
             "calib_ok=%d,calib_id=%d,state=%d,err=%d,detector_fast=%d,"
-            "profile=mean_pooled,roi_buffer=preallocated,shape_candidates=3" % (
+            "detector=%s,roi_buffer=preallocated" % (
                 config["sensor"]["width"],
                 config["sensor"]["height"],
                 config["sensor"]["fps"],
@@ -654,7 +662,8 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                 calib_id,
                 state,
                 err,
-                int(detector.fast),
+                int(hybrid_origin is not None or detector.fast),
+                config["detector"]["name"],
             )
         )
         if allocation_probe:
@@ -674,6 +683,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                 allocation_detail_buffers,
                 allocation_fast_probe,
                 probe_frames,
+                hybrid_origin,
             )
             return
         _log_memory(round_index, "start")
@@ -700,9 +710,12 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             process_start = time.ticks_us()
 
             detect_start = time.ticks_us()
-            predicted_u = _u_prediction(tracker, lut)
-            _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
-            detector.update(profile_array, predicted_u=predicted_u, roi_pixels=roi_pixels)
+            if hybrid_origin is None:
+                predicted_u = _u_prediction(tracker, lut)
+                _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
+                detector.update(profile_array, predicted_u=predicted_u, roi_pixels=roi_pixels)
+            else:
+                detector.update(image, hybrid_origin[0], hybrid_origin[1])
             found = detector.found
             quality = detector.quality if found else 0
             u_px = detector.u if found else None

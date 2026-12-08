@@ -35,6 +35,7 @@ def test_reads_base_config_without_override(tmp_path, example):
 
 
 def test_runtime_config_warns_when_polarity_is_not_calibrated(tmp_path, example):
+    example["detector"]["name"] = "profile"
     example["detector"]["params"]["polarity"] = "both"
     write_json(tmp_path / "config.json", example)
     config = load_config(tmp_path)
@@ -122,6 +123,7 @@ def test_invalid_password_error_is_redacted(tmp_path, example):
 
 
 def test_fingerprint_matches_canonical_sha256_without_credentials(example):
+    example["detector"]["name"] = "profile"
     assert calibration_fingerprint(example) == "e5aa30a19ada5159"
     example["wifi"]["password"] = "changed-secret"
     assert calibration_fingerprint(example) == "e5aa30a19ada5159"

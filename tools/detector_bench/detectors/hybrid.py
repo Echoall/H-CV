@@ -10,6 +10,9 @@ Centre : inside a +-1.5 d window around the detection, model the background of e
 """
 import numpy as np
 
+
+SUBPIXEL = 10000
+
 _GRAD_OPS = ("crop band 640xH (C); crop the same band shifted by 1 px (C); image.difference of the two (C) "
             "= |dI/dx|; mean_pooled(1,H) (C) -> 640 profile; then 1-D box + argmax + 3-point refine "
             "in MicroPython/ulab. No reference image to store or update.")
@@ -17,6 +20,14 @@ _GRAD_OPS = ("crop band 640xH (C); crop the same band shifted by 1 px (C); image
 
 def _box(p, w):
     return np.convolve(p, np.ones(int(w)) / int(w), mode="same")
+
+
+def _rim_score(values, positions):
+    """Interpolate on the board's fixed-point grid so equal scores stay equal."""
+    positions = np.clip(positions, 0, (len(values) - 1) * SUBPIXEL)
+    index, fraction = np.divmod(positions, SUBPIXEL)
+    right = np.minimum(index + 1, len(values) - 1)
+    return values[index] * (SUBPIXEL - fraction) + values[right] * fraction
 
 
 class Gradient:
@@ -35,26 +46,28 @@ class Gradient:
         # column mean to an integer (verified on K230 v1.8, 2026-12-08). Emulated exactly
         # so the PC reference and the board agree frame by frame.
         r = roi[self.band[0]:self.band[1]].astype(np.int16)
-        return np.floor(np.abs(np.diff(r, axis=1)).mean(axis=0))
+        return np.abs(np.diff(r, axis=1)).sum(axis=0) // r.shape[0]
 
     def detect(self, roi):
         e = self.energy(roi)
         base = float(np.median(e))
         mad = float(np.median(np.abs(e - base))) * 1.4826
-        sm = _box(e, self.box) - base
+        # Integer sums preserve exact ties. argmax picks the first maximum.
+        sm = np.convolve(e, np.ones(self.box, dtype=np.int64), mode="same")
         i = int(np.argmax(sm))
-        if sm[i] < max(self.min_peak, self.k * mad):
+        if sm[i] / self.box - base < max(self.min_peak, self.k * mad):
             return False, 0.0
         if self.mode == "centroid":
             a, b = max(0, int(i - self.R)), min(len(e), int(i + self.R) + 1)
             w = np.clip(e[a:b] - base, 0, None)
             return True, float(a + (w * np.arange(b - a)).sum() / max(w.sum(), 1e-6) + 0.5)
-        es = _box(e, 3) - base
-        R = self.R
-        cs = np.arange(max(0, i - R), min(len(e) - 1, i + R) + 0.01, 0.25)
-        xs = np.arange(len(es))
-        sc = np.interp(cs - R, xs, es) + np.interp(cs + R, xs, es)
-        return True, float(cs[int(np.argmax(sc))] + 0.5)
+        rims = np.convolve(e, np.ones(3, dtype=np.int64), mode="same")
+        radius = int(self.R * SUBPIXEL + 0.5)
+        first = max(0, i * SUBPIXEL - radius)
+        stop = min((len(e) - 1) * SUBPIXEL, i * SUBPIXEL + radius) + SUBPIXEL // 100
+        candidates = np.arange(first, stop, SUBPIXEL // 4, dtype=np.int64)
+        scores = _rim_score(rims, candidates - radius) + _rim_score(rims, candidates + radius)
+        return True, float((candidates[int(np.argmax(scores))] + SUBPIXEL // 2) / SUBPIXEL)
 
 
 K230_OPS = ("gradient detect: crop band + crop shifted 1 px + image.difference + mean_pooled(1,H) (all C) "
