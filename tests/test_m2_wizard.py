@@ -18,7 +18,7 @@ def test_full_rehearsal_preserves_prompts_records_and_frame_boundaries(tmp_path)
     assert results["removal"]["frames_including_change"] == 9
     assert all(row["passed"] for row in results.values())
     operator = json.loads((output / "operator.json").read_text(encoding="utf-8"))
-    assert operator["cues"] == "LLLLLH" * 15
+    assert operator["cues"] == "LLLLLH" * 13 + "LLLLHH" * 2
     assert (output / "measurements/numbered-ruler.png").is_file()
 
 

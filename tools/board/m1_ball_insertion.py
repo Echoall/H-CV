@@ -17,6 +17,7 @@ from main_hcv import run
 PACKET_SIZE = 19
 SECONDS = globals().get("CAPTURE_SECONDS", 8)
 SIGNAL_FRAME = globals().get("SIGNAL_FRAME", 0)
+LEAD_SECONDS = globals().get("LEAD_SECONDS", 0)
 FRAMES_PER_BLOCK = 64
 EVIDENCE = "/sdcard/hcv/m1-ball-insertion.bin"
 CONFIG_DIRECTORY = globals().pop("HCV_M2_CONFIG_DIRECTORY", "/sdcard/hcv")
@@ -34,6 +35,9 @@ def record():
     image_bytes = width * height
     record_bytes = PACKET_SIZE + image_bytes
     limit = SECONDS * config["sensor"]["fps"]
+    signal_frame = SIGNAL_FRAME or LEAD_SECONDS * config["sensor"]["fps"]
+    if not 0 <= signal_frame <= limit:
+        raise ValueError("start cue must be within the capture window")
     blocks = []
     for _ in range((limit + FRAMES_PER_BLOCK - 1) // FRAMES_PER_BLOCK):
         tick()
@@ -51,11 +55,12 @@ def record():
             data=buffer[offset + PACKET_SIZE:offset + record_bytes],
         )
         count += 1
-        if count == SIGNAL_FRAME:
+        if count == signal_frame:
             print("HCV_FIELD_CUE,frame=%d" % (count - 1))
 
     run(max_runtime_s=SECONDS, max_frames=limit, observe_ball=observe,
         calibration_path=globals().get("CALIBRATION_PATH"), config_directory=CONFIG_DIRECTORY)
+    print("HCV_FIELD_END,frame=%d" % (count - 1))
     start(12)
     with open(EVIDENCE, "wb") as output:
         output.write(("HCV1 %d %d %d\n" % (width, height, count)).encode())

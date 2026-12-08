@@ -39,12 +39,16 @@ def decode_recording(path, output, first_visible):
             raise RuntimeError("could not open the evidence video")
         try:
             canvas = np.zeros((preview_size[1], preview_size[0], 3), dtype=np.uint8)
+            elapsed_ms = 0
             for index in range(count):
                 data = recording.read(record_size)
                 ball = decode_ball(data[:PACKET_SIZE])
                 if ball["seq"] != index % 256:
                     raise ValueError(f"BALL sequence mismatch at frame {index}")
-                rows.append({"frame": index, "valid": bool(ball["status"] & VALID), **ball})
+                dt = (ball["t_cap_ms"] - rows[-1]["t_cap_ms"]) & 0xFFFF if rows else 0
+                elapsed_ms += dt
+                rows.append({"frame": index, "elapsed_ms": elapsed_ms, "interval_ms": dt,
+                             "valid": bool(ball["status"] & VALID), **ball})
                 pixels = np.frombuffer(data, dtype=np.uint8, offset=PACKET_SIZE)
                 image = cv2.resize(pixels.reshape(height, width), (2 * width, 2 * height))
                 canvas[:2 * height] = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
@@ -66,11 +70,8 @@ def decode_recording(path, output, first_visible):
         "frames": count,
         "valid_frames": len(valid_frames),
         "first_valid_frame": valid_frames[0] if valid_frames else None,
-        "frame_interval_max_ms": max(
-            ((current["t_cap_ms"] - previous["t_cap_ms"]) & 0xFFFF
-             for previous, current in zip(rows, rows[1:])),
-            default=0,
-        ),
+        "frame_interval_max_ms": max(row["interval_ms"] for row in rows),
+        "capture_span_ms": rows[-1]["elapsed_ms"],
     }
     if first_visible is not None:
         if not 0 <= first_visible < count:

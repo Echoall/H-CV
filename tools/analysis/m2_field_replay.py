@@ -20,12 +20,17 @@ def emulate(directory, args):
         log = Path(args[args.index("--log") + 1])
         script = Path(args[0]).read_text(encoding="utf-8")
         if "HCV_CAPTURE_CUE = True" in script:
-            cue = "HCV_M2_CAPTURE_CUE"
+            cues = ["HCV_M2_CAPTURE_CUE"]
         else:
-            shutil.copyfile(directory / (log.parent.name + ".bin"), directory / "m1-ball-insertion.bin")
-            cue = "HCV_FIELD_CUE,frame=" + ("89" if "SIGNAL_FRAME = 90\n" in script else "0")
-        log.write_text("synthetic USB\n" + cue + "\n", encoding="utf-8")
-        print(cue, flush=True)
+            recording = directory / (log.parent.name + ".bin")
+            shutil.copyfile(recording, directory / "m1-ball-insertion.bin")
+            with recording.open("rb") as stream:
+                frames = int(stream.readline().split()[-1])
+            begin = 89 if "LEAD_SECONDS = 1\n" in script else 0
+            cues = [f"HCV_FIELD_CUE,frame={begin}", f"HCV_FIELD_END,frame={frames - 1}"]
+        log.write_text("synthetic USB\n" + "\n".join(cues) + "\n", encoding="utf-8")
+        for cue in cues:
+            print(cue, flush=True)
     else:
         raise ValueError(action)
 
@@ -50,15 +55,17 @@ def rehearsal(output):
     cases.update(normal_empty=None, off_empty=None, side_empty=None, insertion=0, removal=0)
     cases.update({"off_+0mm": 0, "side_+0mm": 0})
     for label, target in cases.items():
+        transition = label in ("insertion", "removal")
+        frames = 810 if transition else 180
         with (remote / (label + ".bin")).open("wb") as binary:
-            binary.write(b"HCV1 160 12 180\n")
-            for i in range(180):
+            binary.write(f"HCV1 160 12 {frames}\n".encode())
+            for i in range(frames):
                 present = valid = target is not None
-                if label in ("insertion", "removal"):
+                if transition:
                     present = (i >= 92) == (label == "insertion")
                     valid = i >= 94 if label == "insertion" else i < 100
                 position = int(target * 10) if valid else -32768
-                packet = encode_ball(i, round(i * 1000 / 90), 4 | int(valid), 200 if valid else 0,
+                packet = encode_ball(i % 256, round(i * 1000 / 90), 4 | int(valid), 200 if valid else 0,
                                      position, position, 0, 1, -32768)
                 pixels = np.full((12, 160), 80 if label.startswith("off") else 192, np.uint8)
                 if label.startswith("side"):

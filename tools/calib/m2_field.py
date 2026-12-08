@@ -131,13 +131,13 @@ def tone(high=False):
         print("\a", end="", flush=True)
 
 
-def countdown():
-    for _ in range(5):
+def countdown(beeps=5):
+    for _ in range(beeps):
         tone()
         time.sleep(0.86)
 
 
-def run_cued_capture(port, directory, source, params, cue, timeout, log_path=None):
+def run_cued_capture(port, directory, source, params, cue, timeout, log_path=None, *, ending_cue=None):
     if log_path is None:
         directory.mkdir()
         log_path = directory / "board.log"
@@ -147,6 +147,7 @@ def run_cued_capture(port, directory, source, params, cue, timeout, log_path=Non
         command = board_command(port, "run", script, "--timeout", timeout, "--stream",
                                 "--log", log_path)
         signalled = False
+        ended = False
         with subprocess.Popen(command, stdout=subprocess.PIPE, text=True,
                               encoding="utf-8", errors="replace") as process:
             timer = Timer(timeout + 25, process.kill)
@@ -157,7 +158,11 @@ def run_cued_capture(port, directory, source, params, cue, timeout, log_path=Non
                         signalled = True
                         tone(high=True)
                         print(f"采集提示 {line.strip()}", flush=True)
-                if process.wait() or not signalled:
+                    if ending_cue and not ended and line.startswith(ending_cue):
+                        ended = True
+                        tone(high=True)
+                        print(f"采集结束 {line.strip()}", flush=True)
+                if process.wait() or not signalled or (ending_cue and not ended):
                     raise RuntimeError(f"采集中断或缺少提示信号，请保留 {log_path}")
             except BaseException:
                 if process.poll() is None:
@@ -168,15 +173,15 @@ def run_cued_capture(port, directory, source, params, cue, timeout, log_path=Non
 
 
 def record(port, directory, transition=False, calibration_path=None, seconds=2, *, config_directory=None):
-    params = "CAPTURE_SECONDS = %d\nSIGNAL_FRAME = %d\n" % (
-        8 if transition else seconds, 90 if transition else 1,
-    )
+    params = ("CAPTURE_SECONDS = 9\nLEAD_SECONDS = 1\n" if transition
+              else "CAPTURE_SECONDS = %d\nSIGNAL_FRAME = 1\n" % seconds)
     if calibration_path is not None:
         params += "CALIBRATION_PATH = %r\n" % calibration_path
     if config_directory:
         params += f"HCV_M2_CONFIG_DIRECTORY = {config_directory!r}\n"
-    countdown()
-    run_cued_capture(port, directory, "m1_ball_insertion.py", params, "HCV_FIELD_CUE,", 38)
+    countdown(4 if transition else 5)
+    run_cued_capture(port, directory, "m1_ball_insertion.py", params, "HCV_FIELD_CUE,", 38,
+                     ending_cue="HCV_FIELD_END," if transition else None)
     capture = directory / "capture.bin"
     subprocess.run(board_command(port, "get", REMOTE + "m1-ball-insertion.bin", capture),
                    check=True, timeout=600)
@@ -320,10 +325,10 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
         for position in positions:
             measure(f"{light}_{position:+d}mm",
                     f"{prompt}，把球心对准 {position / 10:+g} cm 刻线", position)
-    input("恢复正常照明，拿走球。按回车后听五声低音，听到高音再把球滚入并停在中间。")
+    input("恢复正常照明，拿走球。按回车后，四声低音倒数，第一声高音时把球滚入，第二声高音结束。")
     for label, insertion in (("insertion", True), ("removal", False)):
         if not insertion:
-            input("保持球在检测区内。按回车后听五声低音，听到高音再拿走球。")
+            input("保持球在检测区内。按回车后，四声低音倒数，第一声高音时拿走球，第二声高音结束。")
         directory = output / label
         rows, result = record(port, directory, transition=True, **config_args)
         if result["valid_frames"] in (0, result["frames"]):
