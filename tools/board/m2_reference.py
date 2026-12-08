@@ -11,26 +11,38 @@ for name in list(sys.modules):
     if name == "main_hcv" or name == "hcv" or name.startswith("hcv."):
         del sys.modules[name]
 
-from hcv.config import calibration_fingerprint, load_config
+from hcv.config import calibration_fingerprint, hybrid_geometry, load_config
+from hcv.detect_hybrid import HybridDetector
 from hcv.detect_profile import ProfileDetector
 from hcv.guard import start, tick
 from main_hcv import _write_column_profile, configure_detector_sensor
 
 
-def sample_ball(sensor, bounds, pixels, profile, detector, fingerprint):
+def sample_ball(sensor, bounds, pixels, profile, detector, fingerprint, hybrid_y):
     from ulab import numpy as np
 
     count = 120
     positions = [None] * count
     columns = np.frombuffer(profile, dtype=np.uint8)
+    ruler_rows = globals().get("HCV_M2_RULER_ROWS")
+    ruler_frames = []
     print("HCV_M2_CAPTURE_CUE")
     for index in range(count):
         tick()
         frame = sensor.snapshot(chn=0, timeout=1000)
-        _write_column_profile(frame, bounds, pixels, profile)
-        detector.update(columns, roi_pixels=pixels)
+        if hybrid_y is None:
+            _write_column_profile(frame, bounds, pixels, profile)
+            detector.update(columns, roi_pixels=pixels)
+        else:
+            detector.update(frame, bounds[0], hybrid_y)
+        if ruler_rows and 58 <= index < 63:
+            ruler_frames.append(frame.to_numpy_ref()[ruler_rows[0]:ruler_rows[1], :].tobytes())
         if detector.found:
             positions[index] = float(detector.u) + bounds[0]
+    if ruler_rows:
+        with open("/sdcard/hcv/m2-ruler-strip.raw", "wb") as stream:
+            for pixels in ruler_frames:
+                stream.write(pixels)
     with open("/sdcard/hcv/m2-ball-pixels.json", "w") as stream:
         json.dump({"fingerprint": fingerprint, "u_px": positions}, stream)
 
@@ -50,13 +62,19 @@ def capture(preview_only=False, rehearsal_roi=None, cue=False, ball_samples=Fals
     if not preview_only:
         pixels = bytearray(width * height)
         profile = bytearray(width)
+    hybrid_y = None
     if ball_samples:
         fingerprint = calibration_fingerprint(config)
         with open("/sdcard/hcv/m2-reference.json", "r") as stream:
             reference = json.load(stream)
         if reference["fingerprint"] != fingerprint or reference["samples"] < 60:
             raise ValueError("ball sampling needs a fresh empty-slot reference")
-        detector = ProfileDetector(reference["bg_profile"], config["detector"]["params"], width=width)
+        if config["detector"]["name"] == "hybrid":
+            diameter, first, rows = hybrid_geometry(config)
+            hybrid_y = bounds[1] + first
+            detector = HybridDetector(width, rows, diameter)
+        else:
+            detector = ProfileDetector(reference["bg_profile"], config["detector"]["params"], width=width)
     elif not preview_only:
         totals = [0] * width
     count = 60
@@ -74,7 +92,7 @@ def capture(preview_only=False, rehearsal_roi=None, cue=False, ball_samples=Fals
             frame = sensor.snapshot(chn=0, timeout=1000)
         if ball_samples:
             frame = None
-            sample_ball(sensor, bounds, pixels, profile, detector, fingerprint)
+            sample_ball(sensor, bounds, pixels, profile, detector, fingerprint, hybrid_y)
             return
         if cue:
             print("HCV_M2_CAPTURE_CUE")
@@ -110,7 +128,7 @@ def capture(preview_only=False, rehearsal_roi=None, cue=False, ball_samples=Fals
                     "sensor": mode,
                     "chn_detect": config["chn_detect"],
                     "roi": roi,
-                    "detector": {"name": config["detector"]["name"]},
+                    "detector": config["detector"],
                 },
                 "samples": count,
                 "bg_profile": [(value + count // 2) // count for value in totals],

@@ -75,6 +75,16 @@ def build_calibration(image, selection, reference, config, level_deg):
     return _calibration_record(anchors, markers, reference, config, level_deg, "ruler")
 
 
+def build_coarse_ruler_calibration(columns, row, reference, config, level_deg):
+    if len(columns) != 5 or any(b - a < 20 for a, b in zip(columns, columns[1:])):
+        raise ValueError("select the five coarse ticks from -10 to +10 cm in order")
+    anchors = [{"x_mm": mm, "u_px": float(column), "n": 1, "std_px": 0.0}
+               for mm, column in zip((-100, -50, 0, 50, 100), columns)]
+    markers = [{"name": f"tick_{anchor['x_mm']:+d}", "x_mm": anchor["x_mm"],
+                "u_px": anchor["u_px"], "v_px": row} for anchor in anchors]
+    return _calibration_record(anchors, markers, reference, config, level_deg, "ruler")
+
+
 def ball_anchor(position_mm, samples):
     """Summarize full-image detector columns. Missing detections are None."""
     columns = [u for u in samples if u is not None]

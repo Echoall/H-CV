@@ -1,0 +1,28 @@
+{
+  "simulation": true,
+  "complete": true,
+  "passed": false,
+  "step": "全部采集完毕",
+  "level_deg": 0.0,
+  "config_directory": "/sdcard/hcv/m2_hybrid",
+  "calib_mode": "ball",
+  "hybrid_setup": true,
+  "cases": {
+    "zero_check": true,
+    "normal_empty": true,
+    "normal_+0mm": true,
+    "normal_-50mm": true,
+    "normal_+50mm": false,
+    "normal_-100mm": true,
+    "normal_+100mm": true,
+    "normal_-120mm": true,
+    "normal_+120mm": true,
+    "off_empty": true,
+    "off_+0mm": true,
+    "side_empty": true,
+    "side_+0mm": false,
+    "insertion": true,
+    "removal": true,
+    "occupied_longrun": true
+  }
+}

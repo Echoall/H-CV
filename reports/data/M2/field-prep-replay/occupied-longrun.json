@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": {
+    "sensor_selected_1080p60": true,
+    "configured_m1": true,
+    "ten_minutes": true,
+    "rounds_complete": true,
+    "process_windows_complete": true,
+    "p95_within_6ms": true,
+    "parser_clean": true,
+    "capture_span_complete": true,
+    "returned": true,
+    "hybrid": true,
+    "calibrated": true,
+    "occupied": true,
+    "gc_count": true,
+    "gc_pause": true
+  },
+  "frames": 34789,
+  "found": 34789,
+  "valid": 34789,
+  "capture_span_us": 610012364,
+  "process_p95_us": 3918,
+  "gc_count": 20,
+  "gc_pause_us": 489484,
+  "empty_gc_count": 20,
+  "empty_gc_pause_us": 489484
+}
