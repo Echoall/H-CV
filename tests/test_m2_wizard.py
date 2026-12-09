@@ -78,3 +78,48 @@ def test_ruler_shift_and_empty_longrun_are_independently_checked():
     assert not result["checks"]["occupied"]
     assert result["checks"]["p95_within_6ms"]
     assert result["checks"]["gc_count"] and result["checks"]["gc_pause"]
+
+
+def test_ruler_wizard_saves_marks_profile_and_ball_corrections(tmp_path, monkeypatch):
+    import numpy as np
+
+    from k230.hcv.calibration import runtime_calibration
+    from k230.hcv.config import calibration_fingerprint
+    from tools.analysis.m4_trial_calibration import generate
+    from tools.calib import m2_field as field
+    from tools.calib.ruler_lut import BALL_POSITIONS_MM
+
+    config, _ = generate()
+    config["geometry"] = {"mode": "ruler", "update_frames": 1}
+    image = np.full((360, 640), 170, np.uint8)
+    image[193:209] = 230
+    marks = [70, 190, 310, 430, 550]
+    for column in marks:
+        image[193:209, column] = 40
+    report = {"config": config, "fingerprint": calibration_fingerprint(config),
+              "samples": 60, "bg_profile": [170] * 640}
+    commands = []
+    monkeypatch.setattr("builtins.input", lambda _prompt: "")
+    monkeypatch.setattr(field, "setup_hybrid", lambda *args, **kwargs: config)
+    monkeypatch.setattr(field, "capture_reference", lambda *args, **kwargs: (image, report))
+    monkeypatch.setattr(field, "select_coarse_ticks", lambda *_args: marks)
+    monkeypatch.setattr(field, "confirm_numbering", lambda *_args: True)
+    monkeypatch.setattr(field, "collect_ball_points", lambda *args, **kwargs: {
+        point: [310.0 + 2.4 * point] * 120 for point in BALL_POSITIONS_MM
+    })
+    monkeypatch.setattr(field.subprocess, "run", lambda cmd, **_kwargs: commands.append(cmd))
+    monkeypatch.setattr(field, "record", lambda *args, **kwargs: (
+        [{"status": 5, "pos_filt": 0}] * 120, {}
+    ))
+    output = tmp_path / "ruler"
+    assert field.field_run("COM3", output, (5, 635, 193, 209), 0.0, "ball",
+                           config_directory=field.RULER_CONFIG_DIR, method_only=True,
+                           hybrid_setup=True, ruler_geometry=True)
+    calibration = json.loads((output / "calib.json").read_text(encoding="utf-8"))
+    model = calibration["ruler_geometry"]
+    assert model["marks"] == marks
+    assert len(model["ruler_prof"]) == 640 and min(model["ruler_prof"]) < 0
+    assert len(model["u"]) == len(model["corr"]) == 7
+    assert all(abs(value) < 1e-8 for value in model["corr"])
+    assert commands[0][-1] == field.RULER_CONFIG_DIR + "/calib.pending.json"
+    runtime_calibration(calibration, config)
