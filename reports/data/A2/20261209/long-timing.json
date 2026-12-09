@@ -1,0 +1,45 @@
+{
+  "fixed": {
+    "frames": 18033,
+    "span_us": 301011021,
+    "valid_geometry_frames": 18033,
+    "found": 11921,
+    "valid_ball_frames": 11887,
+    "gc_count": 10,
+    "gc_total_us": 354532,
+    "gc_max_us": 36996,
+    "process_us": {
+      "p50": 4861,
+      "p95": 4896,
+      "p99": 4924,
+      "max": 7137
+    },
+    "max_regular_window_p95_us": 5013,
+    "parser_clean": true
+  },
+  "ruler": {
+    "frames": 17797,
+    "span_us": 301009137,
+    "valid_geometry_frames": 17797,
+    "found": 11865,
+    "valid_ball_frames": 11832,
+    "gc_count": 9,
+    "gc_total_us": 3274022,
+    "gc_max_us": 370772,
+    "process_us": {
+      "p50": 5161,
+      "p95": 5839,
+      "p99": 8422,
+      "max": 31006
+    },
+    "max_regular_window_p95_us": 8049,
+    "parser_clean": true
+  },
+  "checks": {
+    "five_minutes_each": true,
+    "process_p95_within_6ms": true,
+    "all_frames_have_valid_geometry": true,
+    "gc_count_no_higher": true,
+    "gc_total_no_higher": false
+  }
+}
