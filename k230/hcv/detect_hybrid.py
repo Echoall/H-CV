@@ -7,6 +7,7 @@ from .compat import np
 
 FLANK = 6
 SUBPIXEL = 10000
+RULER_CENTER_WINDOW_SCALE = 1.15
 
 
 def _median_bin(histogram, rank, center=None):
@@ -50,7 +51,7 @@ def _interpolated(values, count, fixed_position):
 
 
 class HybridDetector:
-    def __init__(self, width, height, diameter_px, image_factory=None):
+    def __init__(self, width, height, diameter_px, image_factory=None, *, window_scale=1.5):
         self.pool_options = {}
         if image_factory is None:
             from image import ALLOC_REF, GRAYSCALE, Image
@@ -64,7 +65,7 @@ class HybridDetector:
         self.gradient_count = width - 1
         self.gradient_half_box = max(3, round(diameter_px) | 1) // 2
         self.rim_radius = int(diameter_px * SUBPIXEL / 2 + 0.5)
-        self.local_radius = int(1.5 * diameter_px)
+        self.local_radius = int(window_scale * diameter_px)
         self.center_half_box = max(3, round(diameter_px / 2) | 1) // 2
         self.window_width = min(2 * self.local_radius, width - 2 * FLANK)
         self.band_pixels = bytearray(width * height)
@@ -87,23 +88,44 @@ class HybridDetector:
         self.u = 0.0
         self.quality = 0
 
-    def update(self, image, x=0, y=0):
+    def update(self, image, x=0, y=0, search=None):
         self.band_image.draw_image(image, -x, -y)
+        self.update_band(search)
+
+    def update_band(self, search=None):
         self.left_image.draw_image(self.band_image, 0, 0)
         self.right_image.draw_image(self.band_image, -1, 0)
         self.left_image.difference(self.right_image)
         self.left_image.mean_pooled(1, self.height, data=self.energy, **self.pool_options)
-        proposal = self._proposal()
+        if search is None:
+            proposal = self._proposal()
+        else:
+            first = max(0, search[0])
+            stop = min(self.gradient_count, search[1])
+            if first >= stop:
+                proposal = -1
+            else:
+                for index in range(first):
+                    self.energy[index] = 0
+                for index in range(stop, self.gradient_count):
+                    self.energy[index] = 0
+                proposal = self._proposal(first, stop)
         self.found = proposal >= 0
         if not self.found:
             self.quality = 0
             return
         self.u = self._center(proposal)
+        if search is not None and not search[0] <= self.u < search[1]:
+            self.found = False
+            self.quality = 0
+            return
         # The selected reference reports a binary gate and no confidence score.
         self.quality = 255
 
-    def _proposal(self):
+    def _proposal(self, left=0, right=None):
         n, hist, energy = self.gradient_count, self.histogram, self.energy
+        if right is None:
+            right = n
         for k in range(256):
             hist[k] = 0
         half = self.gradient_half_box
@@ -118,7 +140,7 @@ class HybridDetector:
                 total += energy[x + half]
             if x > half:
                 total -= energy[x - half - 1]
-            if total > best:
+            if total > best and left <= x < right:
                 peak, best = x, total
 
         kernel = 2 * half + 1
@@ -134,8 +156,8 @@ class HybridDetector:
             return -1
 
         radius = self.rim_radius
-        first = max(0, peak * SUBPIXEL - radius)
-        last = min((n - 1) * SUBPIXEL, peak * SUBPIXEL + radius) + SUBPIXEL // 100
+        first = max(left * SUBPIXEL, peak * SUBPIXEL - radius)
+        last = min((right - 1) * SUBPIXEL, peak * SUBPIXEL + radius) + SUBPIXEL // 100
         rim = self.rim
         start = max(0, (first - radius) // SUBPIXEL)
         stop = min(n, (last + radius) // SUBPIXEL + 2)

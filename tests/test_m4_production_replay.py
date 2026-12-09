@@ -10,6 +10,7 @@ import pytest
 
 from k230 import hcv
 from k230.hcv.calibration import runtime_calibration
+from k230.hcv.config import calibration_fingerprint
 from k230.hcv.geometry import interpolate_lut
 from k230.hcv.tracker import KalmanTracker
 from protocol.python.hcv_proto import MSG_BALL, MSG_STATUS, StreamParser, decode_ball, decode_status
@@ -76,7 +77,11 @@ def run_main(monkeypatch, config_path, calib_path, frames):
     def read_frame(*args, **kwargs):
         nonlocal clock
         clock += 17_500
-        image[y:y + 48] = next(iterator)
+        frame = next(iterator)
+        if frame.shape == image.shape:
+            image[:] = frame
+        else:
+            image[y:y + 48] = frame
         return image
 
     def write(packet):
@@ -191,3 +196,37 @@ def test_production_camera_to_uart_to_stm32(tmp_path, monkeypatch, replay_source
                 speed_signs.add(expected["velocity_mm_s"] > 0)
     assert {("dorm/enter-exit", True), ("dorm/enter-exit", False)} <= changes
     assert speed_signs == {True, False}
+
+
+def test_ruler_loss_clears_ball_flags_and_reports_status_error(tmp_path, monkeypatch):
+    from tools.calib.m2_field import build_ruler_geometry
+
+    config, calibration = generate()
+    config["geometry"] = {"mode": "ruler", "update_frames": 1}
+    calibration["fingerprint"] = calibration_fingerprint(config)
+    marks = [40, 175, 310, 445, 580]
+    background = np.full((360, 640), 170, np.uint8)
+    background[193:209] = 230
+    for x in marks:
+        background[193:209, x - 1:x + 2] = 40
+    calibration["ruler_geometry"] = build_ruler_geometry(background, (4, 638, 193, 209),
+                                                        marks, calibration, config)
+    (tmp_path / "config.json").write_text(json.dumps(config))
+    calib_path = tmp_path / "calib.json"
+    calib_path.write_text(json.dumps(calibration))
+
+    rows, cols = np.ogrid[:360, :640]
+    occupied = background.copy()
+    occupied[(rows - 170) ** 2 + (cols - 309.5) ** 2 < 13 ** 2] = 25
+    hidden = occupied.copy()
+    hidden[193:209] = 170
+    packets = StreamParser().feed(run_main(monkeypatch, tmp_path, calib_path,
+                                          [occupied] * 36 + [hidden] * 36 + [occupied] * 36))
+    balls = [decode_ball(packet) for packet in packets if packet.msgid == MSG_BALL]
+    statuses = [decode_status(packet) for packet in packets if packet.msgid == MSG_STATUS]
+    assert balls[35]["status"] & 0x07 == 0x05
+    assert all(ball["status"] & 0x07 == 0 for ball in balls[36:72])
+    assert all(ball["pos_raw"] == ball["pos_filt"] == ball["vel"] == -32768 for ball in balls[36:72])
+    assert balls[-1]["status"] & 0x07 == 0x05
+    assert any(status["err"] == 11 and status["state"] == 1 for status in statuses)
+    assert statuses[-1]["err"] == 0 and statuses[-1]["state"] == 2

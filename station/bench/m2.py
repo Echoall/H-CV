@@ -12,7 +12,7 @@ from station.bench import bench, m1_v18
 from tools.board.board import image_matches
 
 
-def wizard(output, simulate=False, port="auto", *, replay_bracket=False):
+def wizard(output, simulate=False, port="auto", *, replay_bracket=False, ruler_geometry=False):
     output.mkdir(parents=True, exist_ok=False)
     measurements = output / "measurements"
     simulate = simulate or replay_bracket
@@ -47,9 +47,12 @@ def wizard(output, simulate=False, port="auto", *, replay_bracket=False):
                     raise RuntimeError("正式标定需要幻尔 K230 v1.8")
                 summary["step"] = "部署幻尔 v1.8 标定依赖"
                 run = bench.Run(output / "deployment", {"id": "m2-v18", "title": "v1.8 标定依赖"}, False)
+                geometry_options = {"ruler_geometry": True} if ruler_geometry else {}
                 directory = m1_v18.prepare(run, board_command=field.board_command(port), mode="1080p60",
-                                           config_directory="m2_hybrid")
-                options.update(config_directory=directory, calib_mode="ball", hybrid_setup=True)
+                                           config_directory="m2_ruler" if ruler_geometry else "m2_hybrid",
+                                           **geometry_options)
+                options.update(config_directory=directory, calib_mode="ball", hybrid_setup=True,
+                               **geometry_options)
                 field.write_json(output / "board-info.json", {"info": info.stdout})
                 summary["verified_image"] = "v1.8"
             summary.update(options)
@@ -82,9 +85,11 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--simulate", action="store_true", help="尺标合成演练")
     modes.add_argument("--replay-bracket", action="store_true", help="用支架实拍素材演练 hybrid 向导")
+    modes.add_argument("--ruler-geometry", action="store_true", help="现场动态尺标标定")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--port", default="auto")
     args = parser.parse_args()
     path = args.output or Path(__file__).resolve().parent / "runs" / (
         datetime.now().strftime("%Y%m%d-%H%M%S-%f") + "-m2")
-    raise SystemExit(wizard(path, args.simulate, args.port, replay_bracket=args.replay_bracket))
+    raise SystemExit(wizard(path, args.simulate, args.port, replay_bracket=args.replay_bracket,
+                           ruler_geometry=args.ruler_geometry))

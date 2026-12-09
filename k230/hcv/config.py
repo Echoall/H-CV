@@ -94,7 +94,14 @@ def _inside(box, width, height):
 
 
 def _validate(config):
-    _validate_fields(config, _FIELDS)
+    fields = _FIELDS
+    if "geometry" in config:
+        geometry = config["geometry"]
+        rules = {"mode": str}
+        if isinstance(geometry, dict) and "update_frames" in geometry:
+            rules["update_frames"] = int
+        fields = dict(_FIELDS, geometry=rules)
+    _validate_fields(config, fields)
     _require(config["schema"] == 1, "schema")
     sensor = config["sensor"]
     width, height, fps = sensor["width"], sensor["height"], sensor["fps"]
@@ -132,6 +139,14 @@ def _validate(config):
     _require(config["detector"]["name"] in ("blob", "profile", "hybrid"), "detector.name")
     if config["detector"]["name"] == "hybrid":
         hybrid_geometry(config)
+    if "geometry" in config:
+        spec = config["geometry"]
+        _require(spec["mode"] in ("fixed", "ruler"), "geometry.mode")
+        _require(1 <= spec.get("update_frames", 1) <= 5, "geometry.update_frames")
+        if spec["mode"] == "ruler":
+            _require(config["detector"]["name"] == "hybrid" and detect["width"] == 640
+                     and detect["format"] == "GRAYSCALE" and roi["x"] == 0 and roi["w"] == 640,
+                     "geometry.mode requires 640 px grayscale hybrid and a full-width ROI")
 
     tracker = config["tracker"]
     for name in ("q_accel", "r_meas", "gate_mm"):
@@ -240,6 +255,9 @@ def calibration_fingerprint(config):
         "vflip": sensor["vflip"],
         "detector.name": config["detector"]["name"],
     }
+    if config.get("geometry", {}).get("mode") == "ruler":
+        payload["geometry.mode"] = "ruler"
+        payload["hybrid_geometry"] = [str(value) for value in hybrid_geometry(config)]
     digest = hashlib.sha256()
     digest.update(_canonical_json(payload).encode("utf-8"))
     return binascii.hexlify(digest.digest()).decode("ascii")[:16]

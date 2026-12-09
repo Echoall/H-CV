@@ -48,13 +48,19 @@ class Gradient:
         r = roi[self.band[0]:self.band[1]].astype(np.int16)
         return np.abs(np.diff(r, axis=1)).sum(axis=0) // r.shape[0]
 
-    def detect(self, roi):
+    def detect(self, roi, search=None):
         e = self.energy(roi)
+        left, right = (0, len(e)) if search is None else (max(0, search[0]), min(len(e), search[1]))
+        if right <= left:
+            return False, 0.0
+        if search is not None:
+            e[:left] = 0
+            e[right:] = 0
         base = float(np.median(e))
         mad = float(np.median(np.abs(e - base))) * 1.4826
         # Integer sums preserve exact ties. argmax picks the first maximum.
         sm = np.convolve(e, np.ones(self.box, dtype=np.int64), mode="same")
-        i = int(np.argmax(sm))
+        i = left + int(np.argmax(sm[left:right]))
         if sm[i] / self.box - base < max(self.min_peak, self.k * mad):
             return False, 0.0
         if self.mode == "centroid":
@@ -63,8 +69,8 @@ class Gradient:
             return True, float(a + (w * np.arange(b - a)).sum() / max(w.sum(), 1e-6) + 0.5)
         rims = np.convolve(e, np.ones(3, dtype=np.int64), mode="same")
         radius = int(self.R * SUBPIXEL + 0.5)
-        first = max(0, i * SUBPIXEL - radius)
-        stop = min((len(e) - 1) * SUBPIXEL, i * SUBPIXEL + radius) + SUBPIXEL // 100
+        first = max(left * SUBPIXEL, i * SUBPIXEL - radius)
+        stop = min((right - 1) * SUBPIXEL, i * SUBPIXEL + radius) + SUBPIXEL // 100
         candidates = np.arange(first, stop, SUBPIXEL // 4, dtype=np.int64)
         scores = _rim_score(rims, candidates - radius) + _rim_score(rims, candidates + radius)
         return True, float((candidates[int(np.argmax(scores))] + SUBPIXEL // 2) / SUBPIXEL)
@@ -89,8 +95,8 @@ class Hybrid:
     def set_reference(self, frames):
         pass
 
-    def detect(self, roi):
-        found, xg = self.g.detect(roi)
+    def detect(self, roi, search=None):
+        found, xg = self.g.detect(roi, search)
         if not found:
             return False, 0.0
         W = roi.shape[1]
@@ -109,10 +115,14 @@ class Hybrid:
         lvl = sm[i] * self.half
         q = _box(p, 3)
         above = np.nonzero(q > lvl)[0]
+        if above.size == 0:
+            x = a + (b - a) / 2
+            return (True, x) if search is None or search[0] <= x < search[1] else (False, 0.0)
         lo, hi = int(above[0]), int(above[-1])
         l = lo - 1 + (lvl - q[lo - 1]) / (q[lo] - q[lo - 1]) if lo > 0 and q[lo] != q[lo - 1] else lo
         r = hi + (q[hi] - lvl) / (q[hi] - q[hi + 1]) if hi < len(q) - 1 and q[hi] != q[hi + 1] else hi
-        return True, float(a + (l + r) / 2 + 0.5)
+        x = float(a + (l + r) / 2 + 0.5)
+        return (True, x) if search is None or search[0] <= x < search[1] else (False, 0.0)
 
 
 def make(ctx):

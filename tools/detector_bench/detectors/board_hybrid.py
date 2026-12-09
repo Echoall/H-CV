@@ -16,12 +16,17 @@ class ArrayImage:
     def __init__(self, width, height, storage):
         self.pixels = np.frombuffer(storage, dtype=np.uint8).reshape(height, width)
 
-    def draw_image(self, source, x, y):
+    def draw_image(self, source, x, y, *, roi=None):
         if isinstance(source, ArrayImage):
             source = source.pixels
+        if roi is not None:
+            left, top, width, height = roi
+            source = source[top:top + height, left:left + width]
+        dest_x, dest_y = max(x, 0), max(y, 0)
         height, width = self.pixels.shape
-        source = source[-y:-y + height, -x:-x + width]
-        self.pixels[:source.shape[0], :source.shape[1]] = source
+        source_x, source_y = max(-x, 0), max(-y, 0)
+        source = source[source_y:source_y + height - dest_y, source_x:source_x + width - dest_x]
+        self.pixels[dest_y:dest_y + source.shape[0], dest_x:dest_x + source.shape[1]] = source
 
     def difference(self, other):
         self.pixels[:] = np.abs(self.pixels.astype(np.int16) - other.pixels)

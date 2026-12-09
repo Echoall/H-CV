@@ -42,7 +42,7 @@ def _calibration_record(anchors, markers, reference, config, level_deg, method):
         "bg_profile": reference["bg_profile"],
         "interp": "linear",
     }
-    pixels, positions, _ = runtime_calibration(result, config)
+    pixels, positions, _ = runtime_calibration(result, config, require_ruler_geometry=False)
     errors = [
         interpolate_lut(pixels[index], (pixels[index - 1], pixels[index + 1]),
                         (positions[index - 1], positions[index + 1])) - positions[index]

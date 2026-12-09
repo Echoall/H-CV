@@ -9,14 +9,17 @@ from tools.analysis.m1_board import analyze
 
 MODULES = ("__init__", "calibration", "compat", "config", "detect_hybrid", "detect_profile", "guard", "health",
            "link_uart", "media_session_guard", "proto", "tracker")
+RULER_MODULES = ("detect_ruler",)
 MODES = {"720p90": (1280, 720, 90), "1080p60": (1920, 1080, 60)}
 
 
 def prepare(run, *, combined=False, board_command=None, mode="720p90",
-            config_directory=None):
+            config_directory=None, ruler_geometry=False):
     if board_command is None:
         board_command = bench.BOARD
     modules = MODULES + ("hubei_detection", "video_observation") if combined else MODULES
+    if ruler_geometry:
+        modules += RULER_MODULES
     files = [(f"k230/hcv/{name}.py", f"hcv/{name}.py") for name in modules]
     runner = "hubei_m1_runner.py" if combined else "main_hcv.py"
     config_name = "m1-config-1080p60.json" if mode == "1080p60" else "m1-config.json"

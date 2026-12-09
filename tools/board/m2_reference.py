@@ -25,6 +25,7 @@ def sample_ball(sensor, bounds, pixels, profile, detector, fingerprint, hybrid_y
     positions = [None] * count
     columns = np.frombuffer(profile, dtype=np.uint8)
     ruler_rows = globals().get("HCV_M2_RULER_ROWS")
+    search = globals().get("HCV_M2_BALL_SEARCH")
     ruler_frames = []
     print("HCV_M2_CAPTURE_CUE")
     for index in range(count):
@@ -33,8 +34,10 @@ def sample_ball(sensor, bounds, pixels, profile, detector, fingerprint, hybrid_y
         if hybrid_y is None:
             _write_column_profile(frame, bounds, pixels, profile)
             detector.update(columns, roi_pixels=pixels)
-        else:
+        elif search is None:
             detector.update(frame, bounds[0], hybrid_y)
+        else:
+            detector.update(frame, bounds[0], hybrid_y, search)
         if ruler_rows and 58 <= index < 63:
             ruler_frames.append(frame.to_numpy_ref()[ruler_rows[0]:ruler_rows[1], :].tobytes())
         if detector.found:
@@ -72,7 +75,12 @@ def capture(preview_only=False, rehearsal_roi=None, cue=False, ball_samples=Fals
         if config["detector"]["name"] == "hybrid":
             diameter, first, rows = hybrid_geometry(config)
             hybrid_y = bounds[1] + first
-            detector = HybridDetector(width, rows, diameter)
+            if config.get("geometry", {}).get("mode") == "ruler":
+                from hcv.detect_hybrid import RULER_CENTER_WINDOW_SCALE
+
+                detector = HybridDetector(width, rows, diameter, window_scale=RULER_CENTER_WINDOW_SCALE)
+            else:
+                detector = HybridDetector(width, rows, diameter)
         else:
             detector = ProfileDetector(reference["bg_profile"], config["detector"]["params"], width=width)
     elif not preview_only:
@@ -129,6 +137,7 @@ def capture(preview_only=False, rehearsal_roi=None, cue=False, ball_samples=Fals
                     "chn_detect": config["chn_detect"],
                     "roi": roi,
                     "detector": config["detector"],
+                    "geometry": config.get("geometry", {"mode": "fixed"}),
                 },
                 "samples": count,
                 "bg_profile": [(value + count // 2) // count for value in totals],

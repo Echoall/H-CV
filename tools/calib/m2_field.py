@@ -33,11 +33,13 @@ from k230.hcv.calibration import runtime_calibration
 from k230.hcv.config import calibration_fingerprint, hybrid_geometry
 from k230.hcv.geometry import interpolate_lut
 from station.bench import m1_v18, power
+from tools.detector_bench.ruler_reference import MARK_MM, locate_marks, ruler_profile, ruler_row, ruler_search
 
 
 BOARD_TOOLS = ROOT / "tools" / "board"
 REMOTE = "/sdcard/hcv/"
 HYBRID_CONFIG_DIR = REMOTE + "m2_hybrid"
+RULER_CONFIG_DIR = REMOTE + "m2_ruler"
 HYBRID_BASELINE = ROOT / "reports/data/M2/hybrid-firmware-gate/hybrid-longrun.log"
 STATIC_POSITIONS_MM = (0, -50, 50, -100, 100, -120, 120)
 CALIB_OK = 1 << 2
@@ -78,7 +80,7 @@ def capture_reference(port, output, *, config_directory=None):
     return image, reference
 
 
-def setup_hybrid(port, output, config_directory):
+def setup_hybrid(port, output, config_directory, *, ruler_geometry=False):
     input("正常柔光下把球放在 0 点。准备好拍球和球道的全幅预览后按回车。")
     params = f"HCV_PREVIEW_ONLY = True\nHCV_M2_CONFIG_DIRECTORY = {config_directory!r}\n"
     run_cued_capture(port, output, "m2_reference.py", params, "HCV_M2_PREVIEW,", 25,
@@ -105,6 +107,8 @@ def setup_hybrid(port, output, config_directory):
     config["detector"]["name"] = "hybrid"
     config["detector"]["params"].update(hybrid_diameter_px=ball_width, hybrid_first_row=0, hybrid_rows=rows)
     hybrid_geometry(config)
+    if ruler_geometry:
+        config["geometry"] = {"mode": "ruler", "update_frames": 1}
     path = output / "config.json"
     write_json(path, config)
     subprocess.run(board_command(port, "put", path, config_directory + "/config.json", "--hiwonder-v18"),
@@ -122,10 +126,13 @@ def assess_occupied(log, calibration_id, baseline=HYBRID_BASELINE):
     summary = measured["summary"]
     gc_count = sum(window["gc_us"] > 0 for window in measured["rounds"])
     empty_gc_count = sum(window["gc_us"] > 0 for window in empty["rounds"])
+    geometry_line = next((line for line in lines if line.startswith("HCV_A2_GEOMETRY,")), None)
+    geometry_ok = (geometry_line is not None
+                   and f"valid={summary['frames']}" in geometry_line.split(","))
     checks = dict(measured["checks"],
                   returned="HCV_M1_V18_RETURNED" in lines,
                   hybrid="detector=hybrid" in start,
-                  calibrated="calib_ok=1" in start and f"calib_id={calibration_id}" in start,
+                  calibrated=("calib_ok=1" in start or geometry_ok) and f"calib_id={calibration_id}" in start,
                   occupied=summary["found"] > 0 and all(window["valid"] > 0 for window in measured["rounds"]),
                   gc_count=gc_count <= empty_gc_count,
                   gc_pause=measured["inter_round_gc_us"] <= empty["inter_round_gc_us"])
@@ -344,13 +351,15 @@ def record(port, directory, transition=False, calibration_path=None, seconds=2, 
     return rows, result
 
 
-def capture_ball_samples(port, directory, fingerprint, *, config_directory=None, alignment=None):
+def capture_ball_samples(port, directory, fingerprint, *, config_directory=None, alignment=None, search=None):
     countdown()
     params = "HCV_BALL_SAMPLES = True\n"
     if config_directory:
         params += f"HCV_M2_CONFIG_DIRECTORY = {config_directory!r}\n"
     if alignment:
         params += f"HCV_M2_RULER_ROWS = {alignment[0]!r}\n"
+    if search is not None:
+        params += f"HCV_M2_BALL_SEARCH = {search!r}\n"
     run_cued_capture(port, directory, "m2_reference.py", params,
                      "HCV_M2_CAPTURE_CUE", 24)
     samples_file = directory / "ball-pixels.json"
@@ -363,11 +372,13 @@ def capture_ball_samples(port, directory, fingerprint, *, config_directory=None,
     return [value - shift if value is not None else None for value in packet["u_px"]]
 
 
-def collect_ball_points(port, output, fingerprint, *, config_directory=None, alignment=None):
+def collect_ball_points(port, output, fingerprint, *, config_directory=None, alignment=None, search=None):
     output.mkdir()
     config_args = {"config_directory": config_directory} if config_directory else {}
     if alignment:
         config_args["alignment"] = alignment
+    if search is not None:
+        config_args["search"] = search
     points = {}
     for mm in BALL_POSITIONS_MM:
         for attempt in count(1):
@@ -428,12 +439,34 @@ def transition_result(rows, first_changed, insertion, max_interval_ms, fps):
     }
 
 
+def build_ruler_geometry(image, selection, coarse, ball_calibration, config):
+    _, _, top, bottom = selection
+    search_top, search_stop = max(0, top - 20), min(image.shape[0], bottom + 20)
+    ruler_y = ruler_row(image, search_top, search_stop=search_stop)
+    marks, rows = locate_marks(image, coarse, search_top, search_stop)
+    if not np.all(np.isfinite(marks)) or np.max(np.abs(marks - coarse)) > 5:
+        raise ValueError("自动识别与所选粗刻线不符，请重新核对五条刻线")
+    slope, intercept = np.polyfit(marks, rows, 1)
+    _, first, _ = hybrid_geometry(config)
+    positions, corrections = [], []
+    for anchor in ball_calibration["anchors"]:
+        position = interpolate_lut(anchor["u_px"], marks, MARK_MM)
+        positions.append(position)
+        corrections.append(anchor["x_mm"] - position)
+    return {"marks": marks.tolist(), "ruler_prof": ruler_profile(image, ruler_y).tolist(),
+            "u": positions, "corr": corrections, "search_top": search_top, "search_stop": search_stop,
+            "band_off": round(intercept + slope * image.shape[1] / 2) - config["roi"]["y"] - first}
+
+
 def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=None, *,
-              config_directory=None, method_only=False, hybrid_setup=False):
+              config_directory=None, method_only=False, hybrid_setup=False, ruler_geometry=False):
+    if ruler_geometry and (not hybrid_setup or calib_mode != "ball" or compare_with is not None):
+        raise ValueError("动态尺标模式需要搭台和摆球标定")
     output.mkdir(parents=True)
     started = time.monotonic()
     config_args = {"config_directory": config_directory} if config_directory else {}
-    configured = setup_hybrid(port, output, config_directory) if hybrid_setup else None
+    setup_options = {"ruler_geometry": True} if ruler_geometry else {}
+    configured = setup_hybrid(port, output, config_directory, **setup_options) if hybrid_setup else None
     input("相机和纸尺固定，横尺调平，台灯正常，清空检测区。准备好拍底图再按回车，五声低音后听高音。")
     image, reference = capture_reference(port, output, **config_args)
     config = reference["config"]
@@ -441,6 +474,8 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
                                    or hybrid_geometry(config) != hybrid_geometry(configured)):
         raise ValueError("板上检测器配置与搭台预览保存的设置不符")
     static_seconds = max(2, ceil(120 / config["sensor"]["fps"]))
+    if (config.get("geometry", {}).get("mode") == "ruler") != ruler_geometry:
+        raise ValueError("板端尺标模式和本轮标定选项不一致")
     if compare_with is not None:
         runtime_calibration(compare_with, config)
         other_mode = "ball" if calib_mode == "ruler" else "ruler"
@@ -463,18 +498,25 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
         alignment = (ruler_rows, image[ruler_rows[0]:ruler_rows[1]].astype(np.float32), centers)
         config_args["alignment"] = alignment
     if calib_mode == "ball":
-        points = collect_ball_points(port, output / "ball-anchors", reference["fingerprint"], **config_args)
+        ball_args = dict(config_args)
+        if ruler_geometry:
+            diameter, _, _ = hybrid_geometry(config)
+            ball_args["search"] = ruler_search(coarse, diameter, image.shape[1])
+        points = collect_ball_points(port, output / "ball-anchors", reference["fingerprint"], **ball_args)
         calibration = build_ball_calibration(points, reference, config, level_deg)
+        if ruler_geometry:
+            calibration["ruler_geometry"] = build_ruler_geometry(image, selection, coarse, calibration, config)
+            config_args.pop("alignment", None)
     else:
         calibration = build_calibration(image, strip or select_ruler(image), reference, config, level_deg)
         if not confirm_numbering(image, calibration, output):
             raise ValueError("ruler numbering was not confirmed")
     ball_pixels, ball_mm, _ = runtime_calibration(calibration, config) if hybrid_setup else (None, None, None)
-    ruler_lut = runtime_calibration(ruler, config)[:2] if ruler else None
+    ruler_lut = runtime_calibration(ruler, config)[:2] if ruler and not ruler_geometry else None
 
     def summarize(rows, target_mm, report):
         result = static_result(rows, target_mm)
-        if not hybrid_setup or target_mm is None:
+        if ruler_geometry or not hybrid_setup or target_mm is None:
             return result
         shift = report["ruler_dx_px"]
         columns = [interpolate_lut(int(row["pos_filt"]) / 10, ball_mm, ball_pixels) - shift
@@ -489,7 +531,8 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
 
     pending = output / "calib.pending.json"
     write_json(pending, calibration)
-    remote_pending = REMOTE + "calib.pending.json"
+    calibration_dir = config_directory.rstrip("/") + "/" if ruler_geometry else REMOTE
+    remote_pending = calibration_dir + "calib.pending.json"
     subprocess.run(board_command(port, "put", pending, remote_pending), check=True, timeout=120)
     input("把钢球球心对准尺子上实际印刷的 0 刻度。放稳后按回车。")
     zero_case = "zero_check" if hybrid_setup else "normal_+0mm"
@@ -557,7 +600,7 @@ def field_run(port, output, strip, level_deg, calib_mode="ruler", compare_with=N
         save_results(output, results)
     passed = all(item["passed"] for item in results.values())
     if hybrid_setup and passed:
-        subprocess.run(board_command(port, "put", calibration_file, REMOTE + "calib.json"),
+        subprocess.run(board_command(port, "put", calibration_file, calibration_dir + "calib.json"),
                        check=True, timeout=120)
     return passed
 
@@ -574,6 +617,7 @@ def main():
     parser.add_argument("--config-directory", help="board directory containing config.json")
     parser.add_argument("--hybrid-setup", action="store_true",
                         help="measure hybrid geometry and include the occupied long run")
+    parser.add_argument("--ruler-geometry", action="store_true", help="save dynamic ruler geometry and ball corrections")
     parser.add_argument("--method-only", action="store_true",
                         help="archive calibration after the zero check without activating it on the board")
     args = parser.parse_args()
@@ -581,13 +625,15 @@ def main():
         parser.error("ruler must be level within ±0.2°")
     if args.hybrid_setup and args.calib_mode == "ruler":
         parser.error("the full hybrid workflow uses ball calibration; omit --hybrid-setup for the ruler-only comparison")
-    if args.hybrid_setup and args.config_directory != HYBRID_CONFIG_DIR:
-        parser.error(f"--hybrid-setup requires a prepared {HYBRID_CONFIG_DIR} board directory")
+    expected_directory = RULER_CONFIG_DIR if args.ruler_geometry else HYBRID_CONFIG_DIR
+    if args.hybrid_setup and args.config_directory != expected_directory:
+        parser.error(f"--hybrid-setup requires a prepared {expected_directory} board directory")
     other = json.loads(args.compare_with.read_text(encoding="utf-8")) if args.compare_with else None
     method = args.calib_mode or ("ball" if args.hybrid_setup else "ruler")
     return 0 if field_run(args.port, args.output.resolve(), args.strip, args.level_deg,
                           method, other, config_directory=args.config_directory,
-                          method_only=args.method_only, hybrid_setup=args.hybrid_setup) else 2
+                          method_only=args.method_only, hybrid_setup=args.hybrid_setup,
+                          ruler_geometry=args.ruler_geometry) else 2
 
 
 if __name__ == "__main__":

@@ -57,6 +57,7 @@ ERR_CALIB_MISSING = 3
 ERR_CALIB_MISMATCH = 4
 ERR_PROCESS_TIMEOUT = 7
 ERR_CONFIG = 10
+ERR_RULER_GEOMETRY = 11
 ERR_UNKNOWN = 255
 
 FW_VER = 0x0100
@@ -141,16 +142,16 @@ def _exists(path):
 def _load_lut(config, width, path="/sdcard/hcv/calib.json"):
     nominal = PixelLUT((0.0, float(width - 1)), (NOMINAL_MIN_MM, NOMINAL_MAX_MM))
     if not _exists(path):
-        return nominal, False, 0, ERR_CALIB_MISSING, None
+        return nominal, False, 0, ERR_CALIB_MISSING, None, None
     try:
         with open(path, "r") as stream:
             calibration = json.load(stream)
         pixels, physical, background = runtime_calibration(calibration, config)
         lut = PixelLUT(pixels, physical)
         calibration_id = int(calibration.get("id", 0)) & 0xFFFF
-        return lut, True, calibration_id, 0, background
+        return lut, True, calibration_id, 0, background, calibration.get("ruler_geometry")
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return nominal, False, 0, ERR_CALIB_MISMATCH, None
+        return nominal, False, 0, ERR_CALIB_MISMATCH, None, None
 
 
 def configure_detector_sensor(sensor, config):
@@ -538,6 +539,10 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         channel = 1
         if allocation_probe:
             raise ValueError("allocation probe requires exclusive sensor access")
+    ruler_config = config.get("geometry", {})
+    ruler_mode = ruler_config.get("mode") == "ruler"
+    if allocation_probe and ruler_mode:
+        raise ValueError("use regular process timing for ruler mode")
     warning, warning_err = runtime_config_warning(config)
     if warning:
         print("HCV_CONFIG_WARNING," + warning)
@@ -565,6 +570,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
     dropped = 0
     frame_number = 0
     found_count = 0
+    ruler_valid_count = 0
     valid_count = 0
     predicted_count = 0
     lost_count = 0
@@ -612,9 +618,16 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             _load_lut(config, width) if calibration_path is None
             else _load_lut(config, width, calibration_path)
         )
-        lut, calib_ok, calib_id, lut_err, background = calibration
+        lut, calib_ok, calib_id, lut_err, background, ruler_calib = calibration
         hybrid_origin = None
-        if config["detector"]["name"] == "hybrid":
+        if ruler_mode:
+            if ruler_calib is not None:
+                from hcv.detect_ruler import RulerDetector
+
+                diameter, _, rows = hybrid_geometry(config)
+                detector = RulerDetector(width, config["chn_detect"]["height"], rows, diameter,
+                                         ruler_calib, ruler_config.get("update_frames", 1))
+        elif config["detector"]["name"] == "hybrid":
             diameter, first_row, rows = hybrid_geometry(config)
             hybrid_origin = (x0, y0 + first_row)
             detector = HybridDetector(width, rows, diameter)
@@ -631,6 +644,11 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         state = STATE_READY if calib_ok and err == 0 else STATE_NO_CALIB
         if err == ERR_CONFIG:
             state = STATE_FAULT
+        base_state, base_err = state, err
+        if ruler_mode and detector is not None:
+            calib_ok = False
+            if not base_err:
+                state, err = STATE_NO_CALIB, ERR_RULER_GEOMETRY
         if allocation_probe:
             probe_frames = int(max_frames if max_frames is not None else 200)
             allocation_buffers = [
@@ -664,7 +682,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                 calib_id,
                 state,
                 err,
-                int(hybrid_origin is not None or detector.fast),
+                int(ruler_mode or hybrid_origin is not None or detector.fast),
                 config["detector"]["name"],
             )
         )
@@ -712,13 +730,26 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             process_start = time.ticks_us()
 
             detect_start = time.ticks_us()
-            if hybrid_origin is None:
+            if ruler_mode:
+                if detector is not None:
+                    detector.update(image)
+                    if calib_ok and not detector.geometry_valid:
+                        tracker.reset()
+                    calib_ok = detector.geometry_valid
+                    ruler_valid_count += int(calib_ok)
+                    if base_err:
+                        state, err = base_state, base_err
+                    elif calib_ok:
+                        state, err = base_state, 0
+                    else:
+                        state, err = STATE_NO_CALIB, ERR_RULER_GEOMETRY
+            elif hybrid_origin is None:
                 predicted_u = _u_prediction(tracker, lut)
                 _write_column_profile(image, roi_bounds, roi_pixels, profile_pixels)
                 detector.update(profile_array, predicted_u=predicted_u, roi_pixels=roi_pixels)
             else:
                 detector.update(image, hybrid_origin[0], hybrid_origin[1])
-            found = detector.found
+            found = detector is not None and detector.found
             quality = detector.quality if found else 0
             u_px = detector.u if found else None
             if found:
@@ -730,13 +761,16 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             health.add("detect", time.ticks_diff(time.ticks_us(), detect_start))
 
             map_start = time.ticks_us()
-            position_mm = lut.map(u_px) if measurement_found else None
+            position_mm = None
             extrapolated = False
+            if measurement_found:
+                position_mm = detector.position if ruler_mode else lut.map(u_px)
             if calib_ok and position_mm is not None:
                 if not NOMINAL_MIN_MM <= position_mm <= NOMINAL_MAX_MM:
                     position_mm = None
                 else:
-                    extrapolated = u_px < lut.pixels[0] or u_px > lut.pixels[-1]
+                    extrapolated = (detector.extrapolated if ruler_mode
+                                    else u_px < lut.pixels[0] or u_px > lut.pixels[-1])
             health.add("map", time.ticks_diff(time.ticks_us(), map_start))
 
             track_start = time.ticks_us()
@@ -970,6 +1004,9 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                     )
                 )
             elapsed = time.ticks_diff(time.ticks_us(), started_us)
+            if ruler_mode:
+                print("HCV_A2_GEOMETRY,valid=%d,frames=%d,update_frames=%d" %
+                      (ruler_valid_count, frame_number, ruler_config.get("update_frames", 1)))
             print(
                 "HCV_M1_SUMMARY,frames=%d,elapsed_us=%d,dropped=%d,"
                 "found=%d,valid=%d,predicted=%d,lost=%d,rx_crc=%d,rx_len=%d,"
