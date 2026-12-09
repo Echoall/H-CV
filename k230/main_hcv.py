@@ -817,7 +817,14 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
 
             incoming = _uart_pending(link)
             if incoming:
-                for message in parser.feed(incoming):
+                # MCU->K230 messages are optional; a receive-side fault must never stop
+                # the measurement loop (2026-12-09: noise on an open RX pin crashed A-1).
+                try:
+                    rx_messages = parser.feed(incoming)
+                except Exception:
+                    parser = RxParser()
+                    rx_messages = ()
+                for message in rx_messages:
                     if message[0] == MSG_RUN_INFO:
                         run_info[0] = message[2]
                         run_info[1] = message[3]

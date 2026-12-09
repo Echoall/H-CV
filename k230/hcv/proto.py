@@ -77,39 +77,49 @@ def pack_status_into(out, seq, state, err, fps_x10, proc_p95_x10,
 
 
 class RxParser:
-    """Incremental parser for the two MCU-to-K230 message types."""
+    """Incremental parser for the two MCU-to-K230 message types.
+
+    MicroPython's bytearray supports neither item nor slice deletion, so the parser
+    walks a read index and keeps only the unparsed tail (re-sliced once per feed).
+    The tail is capped so line noise on an unconnected RX pin cannot grow memory.
+    """
+
+    MAX_PENDING = 64
 
     def __init__(self):
         self.buffer = bytearray()
         self.crc_errors = 0
         self.length_errors = 0
+        self.dropped = 0
 
     def feed(self, data):
         if data:
             self.buffer.extend(data)
+        buf = self.buffer
+        n = len(buf)
+        i = 0
         messages = []
-        while True:
-            if len(self.buffer) < 3:
-                break
-            if self.buffer[0] != SOF0 or self.buffer[1] != SOF1:
-                del self.buffer[0]
+        while n - i >= 3:
+            if buf[i] != SOF0 or buf[i + 1] != SOF1:
+                i += 1
+                self.dropped += 1
                 continue
-            length = self.buffer[2]
+            length = buf[i + 2]
             if length < 2 or length > 32:
                 self.length_errors += 1
-                del self.buffer[0]
+                i += 1
                 continue
             total = length + 4
-            if len(self.buffer) < total:
+            if n - i < total:
                 break
-            if crc8(self.buffer[2:total - 1]) != self.buffer[total - 1]:
+            if crc8(buf[i + 2:i + total - 1]) != buf[i + total - 1]:
                 self.crc_errors += 1
-                del self.buffer[0]
+                i += 1
                 continue
-            msgid = self.buffer[3]
-            seq = self.buffer[4]
-            payload = bytes(self.buffer[5:total - 1])
-            del self.buffer[:total]
+            msgid = buf[i + 3]
+            seq = buf[i + 4]
+            payload = bytes(buf[i + 5:i + total - 1])
+            i += total
             if msgid == MSG_BALL and len(payload) == 13:
                 messages.append((msgid, seq))
             elif msgid == MSG_RUN_INFO and len(payload) == 11:
@@ -127,4 +137,9 @@ class RxParser:
             elif msgid == MSG_CMD and len(payload) == 3:
                 command, argument = struct.unpack("<Bh", payload)
                 messages.append((msgid, seq, command, argument))
+        if i:
+            self.buffer = buf[i:]
+        if len(self.buffer) > self.MAX_PENDING:
+            self.dropped += len(self.buffer) - self.MAX_PENDING
+            self.buffer = self.buffer[-self.MAX_PENDING:]
         return messages
