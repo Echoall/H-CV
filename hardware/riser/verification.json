@@ -1,0 +1,154 @@
+{
+  "reference_only": true,
+  "assumptions": {
+    "rail_x_relative_to_foot_mm": -18.0,
+    "near_pivot_z_mm": 80.0,
+    "near_pivot_y_mm": -125.0,
+    "tube_radius_mm": 10.0,
+    "max_tilt_actual": null,
+    "measured_height": null,
+    "measured_mass": null
+  },
+  "rows": [
+    {
+      "angle_deg": -20,
+      "tube_to_riser_mm": 0.0,
+      "tube_to_stand_no_shim_mm": 58.836,
+      "ball_end_margin_mm_at_283": 24.809,
+      "ball_end_margin_mm_at_295": 31.136
+    },
+    {
+      "angle_deg": -15,
+      "tube_to_riser_mm": 6.232,
+      "tube_to_stand_no_shim_mm": 52.445,
+      "ball_end_margin_mm_at_283": 24.721,
+      "ball_end_margin_mm_at_295": 31.048
+    },
+    {
+      "angle_deg": -10,
+      "tube_to_riser_mm": 12.956,
+      "tube_to_stand_no_shim_mm": 45.599,
+      "ball_end_margin_mm_at_283": 24.591,
+      "ball_end_margin_mm_at_295": 30.918
+    },
+    {
+      "angle_deg": -5,
+      "tube_to_riser_mm": 15.0,
+      "tube_to_stand_no_shim_mm": 38.358,
+      "ball_end_margin_mm_at_283": 24.42,
+      "ball_end_margin_mm_at_295": 30.747
+    },
+    {
+      "angle_deg": 0,
+      "tube_to_riser_mm": 12.556,
+      "tube_to_stand_no_shim_mm": 30.792,
+      "ball_end_margin_mm_at_283": 24.209,
+      "ball_end_margin_mm_at_295": 30.536
+    },
+    {
+      "angle_deg": 5,
+      "tube_to_riser_mm": 4.388,
+      "tube_to_stand_no_shim_mm": 17.11,
+      "ball_end_margin_mm_at_283": 13.883,
+      "ball_end_margin_mm_at_295": 20.21
+    },
+    {
+      "angle_deg": 10,
+      "tube_to_riser_mm": 0.0,
+      "tube_to_stand_no_shim_mm": 4.098,
+      "ball_end_margin_mm_at_283": 5.5,
+      "ball_end_margin_mm_at_295": 11.827
+    },
+    {
+      "angle_deg": 15,
+      "tube_to_riser_mm": 0.0,
+      "tube_to_stand_no_shim_mm": 0.0,
+      "ball_end_margin_mm_at_283": -0.876,
+      "ball_end_margin_mm_at_295": 5.451
+    },
+    {
+      "angle_deg": 20,
+      "tube_to_riser_mm": 0.0,
+      "tube_to_stand_no_shim_mm": 0.0,
+      "ball_end_margin_mm_at_283": -5.196,
+      "ball_end_margin_mm_at_295": 1.131
+    }
+  ],
+  "fixed_clearance": [
+    {
+      "part": "support block",
+      "distance_to_riser_mm": 82.7
+    },
+    {
+      "part": "servo bracket",
+      "distance_to_riser_mm": 29.606
+    },
+    {
+      "part": "servo",
+      "distance_to_riser_mm": 38.763
+    }
+  ],
+  "rays_nominal_283": {
+    "riser": [
+      {
+        "blocked": 0,
+        "rays": 55,
+        "half_width_mm": 0
+      },
+      {
+        "blocked": 105,
+        "rays": 1155,
+        "half_width_mm": 10
+      },
+      {
+        "blocked": 315,
+        "rays": 2255,
+        "half_width_mm": 20
+      }
+    ],
+    "raised_original_stand": [
+      {
+        "blocked": 16,
+        "rays": 55,
+        "half_width_mm": 0
+      },
+      {
+        "blocked": 353,
+        "rays": 1155,
+        "half_width_mm": 10
+      },
+      {
+        "blocked": 815,
+        "rays": 2255,
+        "half_width_mm": 20
+      }
+    ]
+  },
+  "inertia_mm4": {
+    "original": 9720.0,
+    "rectangular_box": 332077.4912
+  },
+  "stiffness_estimate": [
+    {
+      "E_MPa": 2200,
+      "orig_mm": 0.2612,
+      "riser_plus_shims_mm": 0.0277,
+      "beam_mm": 0.2889,
+      "tip_mass_only_Hz": 29.32
+    },
+    {
+      "E_MPa": 3000,
+      "orig_mm": 0.1915,
+      "riser_plus_shims_mm": 0.0203,
+      "beam_mm": 0.2119,
+      "tip_mass_only_Hz": 34.24
+    },
+    {
+      "E_MPa": 3600,
+      "orig_mm": 0.1596,
+      "riser_plus_shims_mm": 0.017,
+      "beam_mm": 0.1766,
+      "tip_mass_only_Hz": 37.51
+    }
+  ]
+}
