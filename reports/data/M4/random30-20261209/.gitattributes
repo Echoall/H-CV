@@ -1,0 +1,3 @@
+config.json -text
+calib.json -text
+*.pgm binary

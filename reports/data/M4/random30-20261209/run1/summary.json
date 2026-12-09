@@ -1,0 +1,445 @@
+{
+  "frames": 1712,
+  "status_frames": 60,
+  "duration_s": 30.001,
+  "fps": 57.03143228559048,
+  "errors": {
+    "crc": 0,
+    "length": 0,
+    "lost_sequence": 0,
+    "sequence_discontinuities": 0,
+    "sync_bytes": 0,
+    "trailing_bytes": 0
+  },
+  "calib_ids": [
+    61441
+  ],
+  "interval_ms": {
+    "0.5": 18,
+    "0.95": 19,
+    "1": 41
+  },
+  "gap_events": [],
+  "process_p95_ms": 4.953,
+  "fault_frames": 0,
+  "valid_frame_fraction": 0.24240654205607476,
+  "valid_time_fraction": 0.24359188027065765,
+  "position_range_cm": [
+    -10.85,
+    11.29
+  ],
+  "velocity_range_cm_s": [
+    -7.11,
+    6.44
+  ],
+  "max_abs_velocity_cm_s": 7.11,
+  "valid_edges": [
+    {
+      "frame": 634,
+      "t_ms": 11102,
+      "valid": 1
+    },
+    {
+      "frame": 635,
+      "t_ms": 11120,
+      "valid": 0
+    },
+    {
+      "frame": 640,
+      "t_ms": 11207,
+      "valid": 1
+    },
+    {
+      "frame": 641,
+      "t_ms": 11225,
+      "valid": 0
+    },
+    {
+      "frame": 654,
+      "t_ms": 11452,
+      "valid": 1
+    },
+    {
+      "frame": 655,
+      "t_ms": 11470,
+      "valid": 0
+    },
+    {
+      "frame": 699,
+      "t_ms": 12240,
+      "valid": 1
+    },
+    {
+      "frame": 700,
+      "t_ms": 12258,
+      "valid": 0
+    },
+    {
+      "frame": 728,
+      "t_ms": 12748,
+      "valid": 1
+    },
+    {
+      "frame": 732,
+      "t_ms": 12818,
+      "valid": 0
+    },
+    {
+      "frame": 811,
+      "t_ms": 14202,
+      "valid": 1
+    },
+    {
+      "frame": 817,
+      "t_ms": 14308,
+      "valid": 0
+    },
+    {
+      "frame": 833,
+      "t_ms": 14588,
+      "valid": 1
+    },
+    {
+      "frame": 848,
+      "t_ms": 14850,
+      "valid": 0
+    },
+    {
+      "frame": 862,
+      "t_ms": 15095,
+      "valid": 1
+    },
+    {
+      "frame": 891,
+      "t_ms": 15603,
+      "valid": 0
+    },
+    {
+      "frame": 894,
+      "t_ms": 15656,
+      "valid": 1
+    },
+    {
+      "frame": 902,
+      "t_ms": 15796,
+      "valid": 0
+    },
+    {
+      "frame": 908,
+      "t_ms": 15901,
+      "valid": 1
+    },
+    {
+      "frame": 909,
+      "t_ms": 15920,
+      "valid": 0
+    },
+    {
+      "frame": 911,
+      "t_ms": 15954,
+      "valid": 1
+    },
+    {
+      "frame": 914,
+      "t_ms": 16006,
+      "valid": 0
+    },
+    {
+      "frame": 916,
+      "t_ms": 16041,
+      "valid": 1
+    },
+    {
+      "frame": 919,
+      "t_ms": 16094,
+      "valid": 0
+    },
+    {
+      "frame": 921,
+      "t_ms": 16130,
+      "valid": 1
+    },
+    {
+      "frame": 1136,
+      "t_ms": 19929,
+      "valid": 0
+    },
+    {
+      "frame": 1139,
+      "t_ms": 19983,
+      "valid": 1
+    },
+    {
+      "frame": 1140,
+      "t_ms": 19999,
+      "valid": 0
+    },
+    {
+      "frame": 1294,
+      "t_ms": 22697,
+      "valid": 1
+    },
+    {
+      "frame": 1296,
+      "t_ms": 22732,
+      "valid": 0
+    },
+    {
+      "frame": 1298,
+      "t_ms": 22767,
+      "valid": 1
+    },
+    {
+      "frame": 1299,
+      "t_ms": 22785,
+      "valid": 0
+    },
+    {
+      "frame": 1301,
+      "t_ms": 22819,
+      "valid": 1
+    },
+    {
+      "frame": 1327,
+      "t_ms": 23276,
+      "valid": 0
+    },
+    {
+      "frame": 1331,
+      "t_ms": 23346,
+      "valid": 1
+    },
+    {
+      "frame": 1387,
+      "t_ms": 24326,
+      "valid": 0
+    },
+    {
+      "frame": 1445,
+      "t_ms": 25341,
+      "valid": 1
+    },
+    {
+      "frame": 1447,
+      "t_ms": 25377,
+      "valid": 0
+    },
+    {
+      "frame": 1451,
+      "t_ms": 25447,
+      "valid": 1
+    },
+    {
+      "frame": 1453,
+      "t_ms": 25481,
+      "valid": 0
+    },
+    {
+      "frame": 1496,
+      "t_ms": 26235,
+      "valid": 1
+    },
+    {
+      "frame": 1498,
+      "t_ms": 26270,
+      "valid": 0
+    },
+    {
+      "frame": 1500,
+      "t_ms": 26305,
+      "valid": 1
+    },
+    {
+      "frame": 1509,
+      "t_ms": 26462,
+      "valid": 0
+    },
+    {
+      "frame": 1522,
+      "t_ms": 26690,
+      "valid": 1
+    },
+    {
+      "frame": 1525,
+      "t_ms": 26742,
+      "valid": 0
+    },
+    {
+      "frame": 1527,
+      "t_ms": 26779,
+      "valid": 1
+    },
+    {
+      "frame": 1530,
+      "t_ms": 26830,
+      "valid": 0
+    },
+    {
+      "frame": 1534,
+      "t_ms": 26900,
+      "valid": 1
+    },
+    {
+      "frame": 1535,
+      "t_ms": 26919,
+      "valid": 0
+    },
+    {
+      "frame": 1546,
+      "t_ms": 27110,
+      "valid": 1
+    },
+    {
+      "frame": 1550,
+      "t_ms": 27180,
+      "valid": 0
+    },
+    {
+      "frame": 1552,
+      "t_ms": 27215,
+      "valid": 1
+    },
+    {
+      "frame": 1555,
+      "t_ms": 27269,
+      "valid": 0
+    },
+    {
+      "frame": 1558,
+      "t_ms": 27320,
+      "valid": 1
+    },
+    {
+      "frame": 1560,
+      "t_ms": 27356,
+      "valid": 0
+    },
+    {
+      "frame": 1562,
+      "t_ms": 27390,
+      "valid": 1
+    },
+    {
+      "frame": 1565,
+      "t_ms": 27443,
+      "valid": 0
+    },
+    {
+      "frame": 1567,
+      "t_ms": 27479,
+      "valid": 1
+    },
+    {
+      "frame": 1568,
+      "t_ms": 27496,
+      "valid": 0
+    },
+    {
+      "frame": 1570,
+      "t_ms": 27531,
+      "valid": 1
+    },
+    {
+      "frame": 1575,
+      "t_ms": 27619,
+      "valid": 0
+    },
+    {
+      "frame": 1682,
+      "t_ms": 29492,
+      "valid": 1
+    },
+    {
+      "frame": 1683,
+      "t_ms": 29511,
+      "valid": 0
+    }
+  ],
+  "position_jumps": [],
+  "checks": {
+    "duration": true,
+    "fps_reported": true,
+    "uart": true,
+    "calib_id": true,
+    "interval": true,
+    "process_p95": true,
+    "fault": true
+  },
+  "preflight": {
+    "sha256": {
+      "config.json": "8f814f58c80c6527918de5e7ac0b3c3cf59b81462e6a18d050d3ed7551fec3d6",
+      "calib.json": "0806ebd00ee78d87756e2ffa511744f493ade49545a797c4f4c57bd3d570debb"
+    },
+    "calib_id": 61441,
+    "config": {
+      "uart": {
+        "id": 1,
+        "tx_pin": 3,
+        "baud": 115200,
+        "rx_pin": 4
+      },
+      "roi": {
+        "y": 150,
+        "x": 0,
+        "w": 640,
+        "h": 48
+      },
+      "chn_detect": {
+        "format": "GRAYSCALE",
+        "crop": null,
+        "height": 360,
+        "width": 640
+      },
+      "sensor": {
+        "width": 1920,
+        "vflip": false,
+        "fps": 60,
+        "hmirror": false,
+        "id": 2,
+        "height": 1080
+      },
+      "status_hz": 2,
+      "tracker": {
+        "r_meas": 0.3,
+        "reacquire_frames": 3,
+        "coast_max": 3,
+        "gate_mm": 15.0,
+        "q_accel": 2000.0
+      },
+      "detector": {
+        "name": "hybrid",
+        "params": {
+          "noise_floor": 0.5,
+          "diameter_px": 20,
+          "gate_px": 20,
+          "snr_min": 6,
+          "hybrid_first_row": 0,
+          "background_alpha": 0.05,
+          "noise_update_interval": 30,
+          "snr_good": 20,
+          "background_recovery_alpha": 0.05,
+          "m1_fast": true,
+          "background_recovery_frames": 30,
+          "hybrid_diameter_px": 26.8,
+          "polarity": "dark",
+          "hybrid_rows": 40
+        }
+      }
+    },
+    "preview": {
+      "width": 640,
+      "height": 360,
+      "mean_gray": 98.58600694444445,
+      "dark_fraction": 0.0034809027777777776,
+      "saturated_fraction": 0.0,
+      "tube_in_frame": true,
+      "endpoints_plus_minus_12cm": null,
+      "lighting": "正常，未见大面积过曝",
+      "notes": "管子在画面内。实拍尺刻度数字无法可靠辨认，无法确认 ±12 cm 两端覆盖。"
+    }
+  },
+  "acquisition_errors": [],
+  "actions": "用户手动随机滚球，动作以同步视频为准",
+  "source": "生产 K230 实板 UART 与同步画面",
+  "result": "通过"
+}

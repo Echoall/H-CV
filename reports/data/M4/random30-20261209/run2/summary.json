@@ -1,0 +1,518 @@
+{
+  "frames": 1712,
+  "status_frames": 60,
+  "duration_s": 30.034,
+  "fps": 56.96876872877406,
+  "errors": {
+    "crc": 0,
+    "length": 0,
+    "lost_sequence": 0,
+    "sequence_discontinuities": 0,
+    "sync_bytes": 0,
+    "trailing_bytes": 0
+  },
+  "calib_ids": [
+    61441
+  ],
+  "interval_ms": {
+    "0.5": 18,
+    "0.95": 19,
+    "1": 42
+  },
+  "gap_events": [],
+  "process_p95_ms": 5.047,
+  "fault_frames": 0,
+  "valid_frame_fraction": 0.5408878504672897,
+  "valid_time_fraction": 0.5404541519611108,
+  "position_range_cm": [
+    10.61,
+    11.17
+  ],
+  "velocity_range_cm_s": [
+    -5.22,
+    7.79
+  ],
+  "max_abs_velocity_cm_s": 7.79,
+  "valid_edges": [
+    {
+      "frame": 2,
+      "t_ms": 32,
+      "valid": 1
+    },
+    {
+      "frame": 35,
+      "t_ms": 610,
+      "valid": 0
+    },
+    {
+      "frame": 37,
+      "t_ms": 646,
+      "valid": 1
+    },
+    {
+      "frame": 57,
+      "t_ms": 996,
+      "valid": 0
+    },
+    {
+      "frame": 59,
+      "t_ms": 1030,
+      "valid": 1
+    },
+    {
+      "frame": 86,
+      "t_ms": 1503,
+      "valid": 0
+    },
+    {
+      "frame": 88,
+      "t_ms": 1538,
+      "valid": 1
+    },
+    {
+      "frame": 97,
+      "t_ms": 1696,
+      "valid": 0
+    },
+    {
+      "frame": 99,
+      "t_ms": 1730,
+      "valid": 1
+    },
+    {
+      "frame": 103,
+      "t_ms": 1800,
+      "valid": 0
+    },
+    {
+      "frame": 105,
+      "t_ms": 1837,
+      "valid": 1
+    },
+    {
+      "frame": 137,
+      "t_ms": 2397,
+      "valid": 0
+    },
+    {
+      "frame": 139,
+      "t_ms": 2431,
+      "valid": 1
+    },
+    {
+      "frame": 155,
+      "t_ms": 2711,
+      "valid": 0
+    },
+    {
+      "frame": 157,
+      "t_ms": 2747,
+      "valid": 1
+    },
+    {
+      "frame": 167,
+      "t_ms": 2921,
+      "valid": 0
+    },
+    {
+      "frame": 169,
+      "t_ms": 2957,
+      "valid": 1
+    },
+    {
+      "frame": 179,
+      "t_ms": 3132,
+      "valid": 0
+    },
+    {
+      "frame": 181,
+      "t_ms": 3168,
+      "valid": 1
+    },
+    {
+      "frame": 182,
+      "t_ms": 3184,
+      "valid": 0
+    },
+    {
+      "frame": 184,
+      "t_ms": 3219,
+      "valid": 1
+    },
+    {
+      "frame": 200,
+      "t_ms": 3499,
+      "valid": 0
+    },
+    {
+      "frame": 203,
+      "t_ms": 3552,
+      "valid": 1
+    },
+    {
+      "frame": 207,
+      "t_ms": 3622,
+      "valid": 0
+    },
+    {
+      "frame": 209,
+      "t_ms": 3658,
+      "valid": 1
+    },
+    {
+      "frame": 212,
+      "t_ms": 3710,
+      "valid": 0
+    },
+    {
+      "frame": 214,
+      "t_ms": 3745,
+      "valid": 1
+    },
+    {
+      "frame": 218,
+      "t_ms": 3815,
+      "valid": 0
+    },
+    {
+      "frame": 220,
+      "t_ms": 3850,
+      "valid": 1
+    },
+    {
+      "frame": 222,
+      "t_ms": 3885,
+      "valid": 0
+    },
+    {
+      "frame": 224,
+      "t_ms": 3920,
+      "valid": 1
+    },
+    {
+      "frame": 231,
+      "t_ms": 4042,
+      "valid": 0
+    },
+    {
+      "frame": 233,
+      "t_ms": 4078,
+      "valid": 1
+    },
+    {
+      "frame": 235,
+      "t_ms": 4112,
+      "valid": 0
+    },
+    {
+      "frame": 239,
+      "t_ms": 4183,
+      "valid": 1
+    },
+    {
+      "frame": 248,
+      "t_ms": 4340,
+      "valid": 0
+    },
+    {
+      "frame": 250,
+      "t_ms": 4375,
+      "valid": 1
+    },
+    {
+      "frame": 252,
+      "t_ms": 4410,
+      "valid": 0
+    },
+    {
+      "frame": 257,
+      "t_ms": 4499,
+      "valid": 1
+    },
+    {
+      "frame": 258,
+      "t_ms": 4515,
+      "valid": 0
+    },
+    {
+      "frame": 262,
+      "t_ms": 4585,
+      "valid": 1
+    },
+    {
+      "frame": 264,
+      "t_ms": 4620,
+      "valid": 0
+    },
+    {
+      "frame": 270,
+      "t_ms": 4725,
+      "valid": 1
+    },
+    {
+      "frame": 271,
+      "t_ms": 4743,
+      "valid": 0
+    },
+    {
+      "frame": 286,
+      "t_ms": 5006,
+      "valid": 1
+    },
+    {
+      "frame": 289,
+      "t_ms": 5059,
+      "valid": 0
+    },
+    {
+      "frame": 291,
+      "t_ms": 5093,
+      "valid": 1
+    },
+    {
+      "frame": 293,
+      "t_ms": 5129,
+      "valid": 0
+    },
+    {
+      "frame": 300,
+      "t_ms": 5251,
+      "valid": 1
+    },
+    {
+      "frame": 301,
+      "t_ms": 5269,
+      "valid": 0
+    },
+    {
+      "frame": 304,
+      "t_ms": 5321,
+      "valid": 1
+    },
+    {
+      "frame": 306,
+      "t_ms": 5356,
+      "valid": 0
+    },
+    {
+      "frame": 312,
+      "t_ms": 5461,
+      "valid": 1
+    },
+    {
+      "frame": 313,
+      "t_ms": 5480,
+      "valid": 0
+    },
+    {
+      "frame": 315,
+      "t_ms": 5514,
+      "valid": 1
+    },
+    {
+      "frame": 318,
+      "t_ms": 5566,
+      "valid": 0
+    },
+    {
+      "frame": 459,
+      "t_ms": 8036,
+      "valid": 1
+    },
+    {
+      "frame": 460,
+      "t_ms": 8053,
+      "valid": 0
+    },
+    {
+      "frame": 511,
+      "t_ms": 8946,
+      "valid": 1
+    },
+    {
+      "frame": 512,
+      "t_ms": 8964,
+      "valid": 0
+    },
+    {
+      "frame": 516,
+      "t_ms": 9034,
+      "valid": 1
+    },
+    {
+      "frame": 518,
+      "t_ms": 9069,
+      "valid": 0
+    },
+    {
+      "frame": 520,
+      "t_ms": 9104,
+      "valid": 1
+    },
+    {
+      "frame": 523,
+      "t_ms": 9157,
+      "valid": 0
+    },
+    {
+      "frame": 631,
+      "t_ms": 11048,
+      "valid": 1
+    },
+    {
+      "frame": 632,
+      "t_ms": 11066,
+      "valid": 0
+    },
+    {
+      "frame": 698,
+      "t_ms": 12222,
+      "valid": 1
+    },
+    {
+      "frame": 699,
+      "t_ms": 12239,
+      "valid": 0
+    },
+    {
+      "frame": 981,
+      "t_ms": 17179,
+      "valid": 1
+    },
+    {
+      "frame": 982,
+      "t_ms": 17196,
+      "valid": 0
+    },
+    {
+      "frame": 1004,
+      "t_ms": 17616,
+      "valid": 1
+    },
+    {
+      "frame": 1005,
+      "t_ms": 17634,
+      "valid": 0
+    },
+    {
+      "frame": 1024,
+      "t_ms": 17966,
+      "valid": 1
+    }
+  ],
+  "position_jumps": [],
+  "checks": {
+    "duration": true,
+    "fps_reported": true,
+    "uart": true,
+    "calib_id": true,
+    "interval": true,
+    "process_p95": true,
+    "fault": true
+  },
+  "preflight": {
+    "sha256": {
+      "config.json": "8f814f58c80c6527918de5e7ac0b3c3cf59b81462e6a18d050d3ed7551fec3d6",
+      "calib.json": "0806ebd00ee78d87756e2ffa511744f493ade49545a797c4f4c57bd3d570debb"
+    },
+    "calib_id": 61441,
+    "config": {
+      "uart": {
+        "id": 1,
+        "tx_pin": 3,
+        "baud": 115200,
+        "rx_pin": 4
+      },
+      "roi": {
+        "y": 150,
+        "x": 0,
+        "w": 640,
+        "h": 48
+      },
+      "chn_detect": {
+        "format": "GRAYSCALE",
+        "crop": null,
+        "height": 360,
+        "width": 640
+      },
+      "sensor": {
+        "width": 1920,
+        "vflip": false,
+        "fps": 60,
+        "hmirror": false,
+        "id": 2,
+        "height": 1080
+      },
+      "status_hz": 2,
+      "tracker": {
+        "r_meas": 0.3,
+        "reacquire_frames": 3,
+        "coast_max": 3,
+        "gate_mm": 15.0,
+        "q_accel": 2000.0
+      },
+      "detector": {
+        "name": "hybrid",
+        "params": {
+          "noise_floor": 0.5,
+          "diameter_px": 20,
+          "gate_px": 20,
+          "snr_min": 6,
+          "hybrid_first_row": 0,
+          "background_alpha": 0.05,
+          "noise_update_interval": 30,
+          "snr_good": 20,
+          "background_recovery_alpha": 0.05,
+          "m1_fast": true,
+          "background_recovery_frames": 30,
+          "hybrid_diameter_px": 26.8,
+          "polarity": "dark",
+          "hybrid_rows": 40
+        }
+      }
+    },
+    "preview": {
+      "width": 640,
+      "height": 360,
+      "mean_gray": 97.9086328125,
+      "dark_fraction": 0.02150607638888889,
+      "saturated_fraction": 0.0,
+      "tube_in_frame": null,
+      "endpoints_plus_minus_12cm": null
+    }
+  },
+  "acquisition_errors": [],
+  "actions": "30秒随机测试复测，动作以同步画面为准",
+  "source": "生产 K230 实板 UART 与同步画面",
+  "result": "通过",
+  "recognition_review": {
+    "tracking_passed": false,
+    "valid_frames": 926,
+    "valid_frames_in_right_band": 926,
+    "right_band_cm": [
+      10.61,
+      11.17
+    ],
+    "examples_mislocalized_frames": [
+      115,
+      172,
+      229,
+      286
+    ],
+    "examples_visible_without_valid_frames": [
+      343,
+      400,
+      457,
+      515,
+      572,
+      629,
+      686,
+      743,
+      800,
+      857,
+      914,
+      971
+    ],
+    "absolute_error_mm": null
+  }
+}
