@@ -13,6 +13,7 @@ from OCP.BRepGProp import BRepGProp
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism
 from OCP.GProp import GProp_GProps
 from OCP.IFSelect import IFSelect_RetDone
+from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
 from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
 from OCP.TopAbs import TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
@@ -89,6 +90,20 @@ def seat(z, clearance=.2, depth=SEAT_DEPTH):
     return box(-10-clearance,10+clearance,-35-clearance,35+clearance,z,z+depth+1)
 
 
+def shim_mouth_chamfer(opening_z):
+    cuts = BRepOffsetAPI_ThruSections(True, True)
+    # The taper starts 0.5 mm below the opening and continues past the surface.
+    for z, clearance in ((opening_z-.5,.3), (opening_z+.25,1.05)):
+        profile = BRepBuilderAPI_MakePolygon()
+        for x,y in ((-1,-1),(1,-1),(1,1),(-1,1)):
+            profile.Add(gp_Pnt(x*(10+clearance),y*(35+clearance),z))
+        profile.Close()
+        cuts.AddWire(profile.Wire())
+    cuts.Build()
+    assert cuts.IsDone()
+    return cuts.Shape()
+
+
 def chamber(x0,x1,y0,y1,offset=0):
     # The pointed end closes at 45 degrees when +Y is on the print bed.
     hw=(x1-x0)/2
@@ -140,7 +155,9 @@ def shim(thickness, glue=False):
     shape = fuse([stock(depth,thickness+depth),
                   box(-10,10,-35,35,0,depth+.1)])
     cuts = [seat(thickness,.3 if glue else .2,depth)]
-    if not glue:
+    if glue:
+        cuts.append(shim_mouth_chamfer(thickness+depth))
+    else:
         cuts += [cyl(1.75,-1,thickness+depth+1,x,y) for x,y in BASE_HOLES]
     segments = []
     for i,digit in enumerate(str(thickness)):
@@ -217,8 +234,11 @@ def build(original_path, out, offset, glue=False):
             write_step(out/(key+".step"),shape)
             if key == 'riser-120':
                 print_shape = transform(shape,axis=(1,0,0),deg=-90)
+            elif glue:
+                flipped = transform(shape,axis=(1,0,0),deg=180)
+                print_shape = transform(flipped,deg=90)
             else:
-                print_shape = transform(shape,deg=90) if offset or glue else shape
+                print_shape = transform(shape,deg=90) if offset else shape
             p,t=mesh_solid(print_shape,Path(scratch)/"shape.stl")
             p += np.array([x,y,0])-p.min(axis=0)
             meshes.append((key,p,t))
