@@ -1,0 +1,15 @@
+{
+  "remote": "/sdcard/hcv/run/a2-approved-t2-224337",
+  "board_sha256": {
+    ".pgm": "a7e75ffbf400ed153bb25a68da09f4291273ad4981591df67893ff23f19a7c44",
+    ".raw": "509203ab1f746975ed88f1149a43dafc0844b551f736c1c1771c1a4281ac24a7",
+    ".time": "b8bd99e6712221c04c70d0f29ccd7b6e8744487335f1bcde7b907647d23889cf"
+  },
+  "local_sha256": {
+    "preview.pgm": "a7e75ffbf400ed153bb25a68da09f4291273ad4981591df67893ff23f19a7c44",
+    "track-frames.npz": "462b2d37556ebf044836b5b063ac1e9a40021c4eb688b6e0955cbcd3c21819ed"
+  },
+  "frames": 100,
+  "first_elapsed_s": 0.000332,
+  "last_elapsed_s": 4.950337
+}

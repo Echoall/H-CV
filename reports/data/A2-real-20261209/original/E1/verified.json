@@ -1,0 +1,15 @@
+{
+  "remote": "/sdcard/hcv/run/a2-self-e1-2da6f71b75",
+  "board_sha256": {
+    ".pgm": "77b713401f3dfcf9870148bad9da069877046b95b7bd88264ff2488f9b976617",
+    ".raw": "b9ea8be68e3f642d03e5b5008ee3e46f2ea0ed4fc78b5e30a50e9b787daf19c1",
+    ".time": "715b156df86c60e73f740bd63efcd99ad397c80c2d420269cc843cccc639c1ea"
+  },
+  "local_sha256": {
+    "preview.pgm": "77b713401f3dfcf9870148bad9da069877046b95b7bd88264ff2488f9b976617",
+    "track-frames.npz": "0476af04d8dbda5a5db44a9e362484b8c8a0980951d96e5e3dd2e27f01a8d15a"
+  },
+  "frames": 200,
+  "first_elapsed_s": 0.000325,
+  "last_elapsed_s": 9.950335
+}

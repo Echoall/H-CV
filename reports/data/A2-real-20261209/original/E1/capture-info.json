@@ -1,0 +1,14 @@
+{
+  "remote": "/sdcard/hcv/run/a2-self-e1-2da6f71b75",
+  "seconds": 10,
+  "position_cm": null,
+  "tilt": "空管 · 来回倾斜",
+  "angle_deg": null,
+  "visible_scale_cm": null,
+  "started_at": "2026-12-09T23:09:13+0800",
+  "sizes": [
+    230415,
+    23936000,
+    800
+  ]
+}

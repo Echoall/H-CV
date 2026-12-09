@@ -1,0 +1,1000 @@
+{
+  "dataset_role": "training",
+  "variant": "rectified",
+  "ruler_note": "纸尺有胶斑，约在 −7～−4、−3、+3～+5、+11 cm。右端控制机构保留。",
+  "interpolation": "bilinear",
+  "outside_original": 0,
+  "coordinate_system": "x, y are zero-based pixel coordinates; affine maps source to output",
+  "segments": [
+    {
+      "segment": "E0",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:16:08+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000327,
+      "last_elapsed_s": 4.950333,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "E0/preview.pgm",
+      "data": "E0/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "1e322d2b0aa7634b19d4f5156bb50dc37b1581b68d8bdd596eaaf28dcb1080e6",
+        "preview.pgm": "39b4a7c953eb4c319f0aefb5bfb5ab6d91758046db5a2dbf254ac159c90c827b"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999910993465151,
+          0.004219150121542574,
+          39.24550631197154
+        ],
+        [
+          -0.004219150121542574,
+          0.9999910993465151,
+          41.349616131133395
+        ]
+      ],
+      "preview_angle_deg": 0.24174021231221113,
+      "angle_before_deg": {
+        "min": 0.02608001045882702,
+        "max": 0.25277385115623474,
+        "abs_p95": 0.11535374075174332
+      },
+      "angle_after_abs_p95_deg": 0.033252011984586716,
+      "angle_after_abs_max_deg": 0.05115693062543869
+    },
+    {
+      "segment": "C0",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:24:43.525978+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000324,
+      "last_elapsed_s": 2.950338,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "C0/preview.pgm",
+      "data": "C0/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "0a8da1ce4d8f0ba1a6ce26075c96d6a9ad635a6939f0c3672504ef5abf6b1053",
+        "preview.pgm": "c4425ed63ebc339b8115864d783fc1c2c9ba7fa0a15e5704dc33b61759e77350"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999987309592592,
+          0.001593135233145942,
+          39.714437684166995
+        ],
+        [
+          -0.001593135233145942,
+          0.9999987309592592,
+          40.50923449980311
+        ]
+      ],
+      "preview_angle_deg": 0.0912799636655204,
+      "angle_before_deg": {
+        "min": 0.06319385021924973,
+        "max": 0.1113414466381073,
+        "abs_p95": 0.1113414466381073
+      },
+      "angle_after_abs_p95_deg": 0.03315170481801033,
+      "angle_after_abs_max_deg": 0.04814770072698593
+    },
+    {
+      "segment": "Cminus3",
+      "position_cm": -3,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:26:04.724992+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000331,
+      "last_elapsed_s": 2.950334,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus3/preview.pgm",
+      "data": "Cminus3/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "a0e2833c46972074b148b2b2a284d12f8bc1d6fc634001ab2e39b223aed5724a",
+        "preview.pgm": "b6628c37eedd987215bb295ad44368b804d052a3a94a7906bb6a30ee5db2fe3a"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.999998840071134,
+          0.0015231074769991102,
+          39.726972805151334
+        ],
+        [
+          -0.0015231074769991102,
+          0.999998840071134,
+          40.48684104613265
+        ]
+      ],
+      "preview_angle_deg": 0.08726766391829821,
+      "angle_before_deg": {
+        "min": 0.036110781133174896,
+        "max": 0.09930455684661865,
+        "abs_p95": 0.09729841351509094
+      },
+      "angle_after_abs_p95_deg": 0.0333523191511631,
+      "angle_after_abs_max_deg": 0.0381169356405735
+    },
+    {
+      "segment": "Cplus3",
+      "position_cm": 3,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:27:53.816387+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000328,
+      "last_elapsed_s": 2.950384,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus3/preview.pgm",
+      "data": "Cplus3/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "3d1ee77be9101dd74220cdd3115199594667776d4508d8497ceac1a005fe2021",
+        "preview.pgm": "e1f243d6139faf7afd44c03bb738c61dc86af0bd25d1af1265d03285396093d0"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999977190709194,
+          0.0021358494700044195,
+          39.61734377697546
+        ],
+        [
+          -0.0021358494700044195,
+          0.9999977190709194,
+          40.68281333243638
+        ]
+      ],
+      "preview_angle_deg": 0.12237525334961248,
+      "angle_before_deg": {
+        "min": -0.08024613559246063,
+        "max": 0.09027688950300217,
+        "abs_p95": 0.08139967918395996
+      },
+      "angle_after_abs_p95_deg": 0.026230471208691597,
+      "angle_after_abs_max_deg": 0.23772796988487244
+    },
+    {
+      "segment": "Cminus5",
+      "position_cm": -5,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:28:50.085558+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000325,
+      "last_elapsed_s": 2.95033,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus5/preview.pgm",
+      "data": "Cminus5/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "b84130212625ce4e84d002c480c184422f529e8217ae49302790366544068aa3",
+        "preview.pgm": "28a3f9940838136c1256742161c34decd827e07f18d6862575a2f1678aed0052"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999980776679805,
+          0.001960780544446983,
+          39.648654077351985
+        ],
+        [
+          -0.001960780544446983,
+          0.9999980776679805,
+          40.6268144425483
+        ]
+      ],
+      "preview_angle_deg": 0.11234452173600884,
+      "angle_before_deg": {
+        "min": -0.039120011031627655,
+        "max": 0.1223752498626709,
+        "abs_p95": 0.1113414466381073
+      },
+      "angle_after_abs_p95_deg": 0.04338306933641434,
+      "angle_after_abs_max_deg": 0.1715257167816162
+    },
+    {
+      "segment": "Cplus5",
+      "position_cm": 5,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:30:33.751710+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000323,
+      "last_elapsed_s": 2.950329,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus5/preview.pgm",
+      "data": "Cplus5/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "7385af4cacffe25960ed35662206683340b37d516908994a8420440391341fa2",
+        "preview.pgm": "a4c70cda70d21eda62f9b611082656ba73fe218fa4d184b5b5a7a4ee7845b2e2"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.999999879853924,
+          -0.0004901960195361965,
+          40.088028572178025
+        ],
+        [
+          0.0004901960195361965,
+          0.999999879853924,
+          39.84340393797882
+        ]
+      ],
+      "preview_angle_deg": -0.028086164178350654,
+      "angle_before_deg": {
+        "min": -0.042129240930080414,
+        "max": 0.1314029097557068,
+        "abs_p95": 0.12247555702924728
+      },
+      "angle_after_abs_p95_deg": 0.04243016242980957,
+      "angle_after_abs_max_deg": 0.14745204150676727
+    },
+    {
+      "segment": "Cminus7",
+      "position_cm": -7,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:32:30.857273+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.001572,
+      "last_elapsed_s": 2.950333,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus7/preview.pgm",
+      "data": "Cminus7/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "8b6ea38e2e9e443fa91dfffce6f9786692fd9ad2ecca8eae41738066919307a9",
+        "preview.pgm": "ea2c2853168a7254f71800b602f447efbb20a75a258a91e24727da5c8db4fff4"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999998882825376,
+          0.00047268902282262393,
+          39.915188014132575
+        ],
+        [
+          -0.00047268902282262393,
+          0.9999998882825376,
+          40.15104419607633
+        ]
+      ],
+      "preview_angle_deg": 0.027083087038450658,
+      "angle_before_deg": {
+        "min": -0.009027696214616299,
+        "max": 0.16450423002243042,
+        "abs_p95": 0.15853597223758698
+      },
+      "angle_after_abs_p95_deg": 0.03917016461491585,
+      "angle_after_abs_max_deg": 0.12839369475841522
+    },
+    {
+      "segment": "Cplus7",
+      "position_cm": 7,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:33:41.439291+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 2.950505,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus7/preview.pgm",
+      "data": "Cplus7/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "9b8c6b68b6b5df200287540eefb0cad25f2b82222b306655a4b80bb0fedb1f81",
+        "preview.pgm": "bc29e57888dd1d817719fc3eb32d26a753b6c845dd17b9e6477b321aaaced87c"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999948679315172,
+          0.0032037650705788925,
+          39.42656386571136
+        ],
+        [
+          -0.0032037650705788925,
+          0.9999948679315172,
+          41.02452414634263
+        ]
+      ],
+      "preview_angle_deg": 0.1835625311142038,
+      "angle_before_deg": {
+        "min": 0.09228304028511047,
+        "max": 0.1464489847421646,
+        "abs_p95": 0.1416342407464981
+      },
+      "angle_after_abs_p95_deg": 0.039120011031627655,
+      "angle_after_abs_max_deg": 0.05416616052389145
+    },
+    {
+      "segment": "T1",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_small",
+      "started_at": "2026-12-09T22:37:18.152104+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950335,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T1/preview.pgm",
+      "data": "T1/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "fa3a34f7f91b5d5716d3a29b06bf3d42f4a9df5dc98018ad919352c24b84fe9e",
+        "preview.pgm": "2ad27d07fbec91608cab56fb5a1ac73114689c6e0567f0f187e8270c30598b17"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999270468142656,
+          -0.012078950670550467,
+          42.19148018820596
+        ],
+        [
+          0.012078950670550467,
+          0.9999270468142656,
+          36.15387035759845
+        ]
+      ],
+      "preview_angle_deg": -0.6920897245011847,
+      "angle_before_deg": {
+        "min": -0.7562764286994934,
+        "max": -0.7111453413963318,
+        "abs_p95": 0.747300386428833
+      },
+      "angle_after_abs_p95_deg": 0.022067701444029808,
+      "angle_after_abs_max_deg": 0.028086164966225624
+    },
+    {
+      "segment": "T2",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_medium",
+      "started_at": "2026-12-09T22:43:37.050172+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000332,
+      "last_elapsed_s": 4.950337,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T2/preview.pgm",
+      "data": "T2/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "6ea2ad130775b01dc615c7408cb98652e7b78bd6b94e8c9221cf465fbc4a71e7",
+        "preview.pgm": "14c129262dcfb0bae6f7c7c49a936cbf3cdcb57a917146b95fba02adefca9f84"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999387948607489,
+          -0.011063748570588164,
+          42.00549791041131
+        ],
+        [
+          0.011063748570588164,
+          0.9999387948607489,
+          36.47611865419266
+        ]
+      ],
+      "preview_angle_deg": -0.6339190317755757,
+      "angle_before_deg": {
+        "min": -0.6971043944358826,
+        "max": -0.6499662399291992,
+        "abs_p95": 0.6842166781425476
+      },
+      "angle_after_abs_p95_deg": 0.022067701444029808,
+      "angle_after_abs_max_deg": 0.025076933205127716
+    },
+    {
+      "segment": "T3",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_maximum",
+      "started_at": "2026-12-09T22:45:28.370476+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000329,
+      "last_elapsed_s": 4.950338,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T3/preview.pgm",
+      "data": "T3/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "0e14168a5a2cb029c1cb660d4534627215abe3da5f49394b82966f7dee23f986",
+        "preview.pgm": "daa20d47d500fe5d29fccce99e237b9397a623e56bbd74676c3f5018b66a683a"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9997129130500432,
+          -0.02396020619687512,
+          44.39258129285029
+        ],
+        [
+          0.02396020619687512,
+          0.9997129130500432,
+          32.39624622761565
+        ]
+      ],
+      "preview_angle_deg": -1.3729500792091465,
+      "angle_before_deg": {
+        "min": -1.377962589263916,
+        "max": -1.3539023399353027,
+        "abs_p95": 1.377962589263916
+      },
+      "angle_after_abs_p95_deg": 0.03315170481801033,
+      "angle_after_abs_max_deg": 0.03410462662577629
+    },
+    {
+      "segment": "T4",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 小幅倾斜",
+      "started_at": "2026-12-09T23:02:45+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950554,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T4/preview.pgm",
+      "data": "T4/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "d67c4cb9d6072daf445f59ae22e78f0e318a7542b48304356ee481e5d793485e",
+        "preview.pgm": "c720f76e624d8a61728b81265d3ee021cac6217a3f7879da8331db9457937fb3"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999864824588764,
+          -0.005199509546398588,
+          40.93763081796752
+        ],
+        [
+          0.005199509546398588,
+          0.9999864824588764,
+          38.34118309855733
+        ]
+      ],
+      "preview_angle_deg": -0.2979112948905565,
+      "angle_before_deg": {
+        "min": -0.48046278953552246,
+        "max": -0.2818624675273895,
+        "abs_p95": 0.3842230439186096
+      },
+      "angle_after_abs_p95_deg": 0.11761066317558289,
+      "angle_after_abs_max_deg": 0.23672491312026978
+    },
+    {
+      "segment": "T5",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 中等倾斜",
+      "started_at": "2026-12-09T23:03:23+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000323,
+      "last_elapsed_s": 4.950369,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T5/preview.pgm",
+      "data": "T5/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "c58f0a1d3126947680678e10ec4d4107e21ad1d5c33f8eae0ecefff34b44143e",
+        "preview.pgm": "11fb5b6de0bf787dd6249d5f9aa7ef645b5efe78f003c676770d84b143c6b718"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.999955975492519,
+          -0.009383340386274367,
+          41.69837542947642
+        ],
+        [
+          0.009383340386274367,
+          0.999955975492519,
+          37.009925145678174
+        ]
+      ],
+      "preview_angle_deg": -0.5376336915774921,
+      "angle_before_deg": {
+        "min": -0.6961014270782471,
+        "max": -0.48046278953552246,
+        "abs_p95": 0.5958566069602966
+      },
+      "angle_after_abs_p95_deg": 0.2939492464065552,
+      "angle_after_abs_max_deg": 0.31997835636138916
+    },
+    {
+      "segment": "T6",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 最大倾斜",
+      "started_at": "2026-12-09T23:04:00+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000328,
+      "last_elapsed_s": 4.950333,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T6/preview.pgm",
+      "data": "T6/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "910ad32e1c70a9e260f79213b60006549484513eacb4903e39bcb63ae15880a6",
+        "preview.pgm": "8f4612f41cfd109d3bd5cbfa1e7d8225a22788ca8716ca188db1b2d11a6edd74"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.999993992136269,
+          -0.0034663657290437975,
+          40.6241321608254
+        ],
+        [
+          0.0034663657290437975,
+          0.999993992136269,
+          38.89357456111021
+        ]
+      ],
+      "preview_angle_deg": -0.19860852426080744,
+      "angle_before_deg": {
+        "min": -0.37715163826942444,
+        "max": -0.1624981015920639,
+        "abs_p95": 0.3070892095565796
+      },
+      "angle_after_abs_p95_deg": 0.23782826960086823,
+      "angle_after_abs_max_deg": 0.2507677376270294
+    },
+    {
+      "segment": "T7",
+      "position_cm": 5,
+      "angle_deg": null,
+      "tilt": "原方向 · +5 cm",
+      "started_at": "2026-12-09T23:07:02+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000327,
+      "last_elapsed_s": 4.950418,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T7/preview.pgm",
+      "data": "T7/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "b1f0a7d018edb37826b39fa923a0acdfc3f11360401389a556d67571ff39bfe8",
+        "preview.pgm": "9905464eb8912d140319bd2c5698ceebc9fc071fde29de17bb5481188b83d6fe"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999138093843982,
+          0.01312912039632878,
+          37.67086079054375
+        ],
+        [
+          -0.01312912039632878,
+          0.9999138093843982,
+          44.210225182127566
+        ]
+      ],
+      "preview_angle_deg": 0.752264800275033,
+      "angle_before_deg": {
+        "min": 0.7402299046516418,
+        "max": 0.7923806309700012,
+        "abs_p95": 0.7803459167480469
+      },
+      "angle_after_abs_p95_deg": 0.02608001045882702,
+      "angle_after_abs_max_deg": 0.031095394864678383
+    },
+    {
+      "segment": "T8",
+      "position_cm": -5,
+      "angle_deg": null,
+      "tilt": "反方向 · −5 cm",
+      "started_at": "2026-12-09T23:07:56+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950375,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "T8/preview.pgm",
+      "data": "T8/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "83ff57006bba7aba5fadeb89d03c7746d31ef429de299084f943f58a8e523f87",
+        "preview.pgm": "0a8913034435390aecda7dee11afa34fcb3cd61d1767727ee0871b83aef3c53c"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9998387189830187,
+          0.01795928791450589,
+          36.82783710427172
+        ],
+        [
+          -0.01795928791450589,
+          0.9998387189830187,
+          45.76694243123278
+        ]
+      ],
+      "preview_angle_deg": 1.029046723057013,
+      "angle_before_deg": {
+        "min": 0.9598552584648132,
+        "max": 1.0370687246322632,
+        "abs_p95": 1.0303001403808594
+      },
+      "angle_after_abs_p95_deg": 0.031095394864678383,
+      "angle_after_abs_max_deg": 0.06219077110290527
+    },
+    {
+      "segment": "E1",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": "空管 · 来回倾斜",
+      "started_at": "2026-12-09T23:09:13+0800",
+      "seconds": 10,
+      "visible_scale_cm": null,
+      "frames": 200,
+      "first_elapsed_s": 0.000325,
+      "last_elapsed_s": 9.950335,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "E1/preview.pgm",
+      "data": "E1/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "d33f079221cfdedefb9c99f3a65d431bb2cb76f1545e5d3648fe6ea295126b71",
+        "preview.pgm": "570b006f72bd8d9902dc068da99d62891b6f0b3d3e150a0290e84501cb384d7f"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999607654134113,
+          0.008858195856078176,
+          38.42248929424906
+        ],
+        [
+          -0.008858195856078176,
+          0.9999607654134113,
+          42.83723618430965
+        ]
+      ],
+      "preview_angle_deg": 0.5075438744289464,
+      "angle_before_deg": {
+        "min": -0.19860851764678955,
+        "max": 0.555687427520752,
+        "abs_p95": 0.5035318732261658
+      },
+      "angle_after_abs_p95_deg": 0.0654006153345108,
+      "angle_after_abs_max_deg": 0.09729841351509094
+    },
+    {
+      "segment": "R",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": "滚球 · 来回倾斜",
+      "started_at": "2026-12-09T23:12:24+0800",
+      "seconds": 30,
+      "visible_scale_cm": null,
+      "frames": 600,
+      "first_elapsed_s": 0.000347,
+      "last_elapsed_s": 29.950967,
+      "sensor_mode": "1920x1080@60",
+      "nominal_sampling_hz": 20,
+      "preview": "R/preview.pgm",
+      "data": "R/track-frames.npz",
+      "sha256": {
+        "track-frames.npz": "0083bb3899f43ba90bf255875af6a1b216799e5e23155b205fb69c4f5201375e",
+        "preview.pgm": "6d88e84086db8a4340447482f538477f23cbfe3d07fabb34a7475d2b75285d29"
+      },
+      "source_roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "source_channel": "640x360 grayscale",
+      "corrected_strip_wh": [
+        720,
+        267
+      ],
+      "corrected_preview_wh": [
+        720,
+        440
+      ],
+      "preview_affine_src_to_rectified": [
+        [
+          0.9999295619853751,
+          0.011868911817683559,
+          37.89203527439846
+        ],
+        [
+          -0.011868911817683559,
+          0.9999295619853751,
+          43.80476094937507
+        ]
+      ],
+      "preview_angle_deg": 0.6800545218713147,
+      "angle_before_deg": {
+        "min": 0.12337832897901535,
+        "max": 2.286804437637329,
+        "abs_p95": 1.5945814847946167
+      },
+      "angle_after_abs_p95_deg": 0.10938546061515808,
+      "angle_after_abs_max_deg": 0.19660238921642303
+    }
+  ]
+}

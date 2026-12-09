@@ -1,0 +1,15 @@
+{
+  "remote": "/sdcard/hcv/run/a2-approved-cplus7-223341",
+  "board_sha256": {
+    ".pgm": "74c1abfae94688f1edaf265720a3b45d1cdcd62c9091bf8f1ba37c280691fd95",
+    ".raw": "94c416eda07e33c9ed214b92b5fd8ec6d7c6f47716c44f189252433033aa11cd",
+    ".time": "35d78f8c10745aaa6ce7160eb4caf7ab1b3add05fe24e218d32ec6dd3fc764f0"
+  },
+  "local_sha256": {
+    "preview.pgm": "74c1abfae94688f1edaf265720a3b45d1cdcd62c9091bf8f1ba37c280691fd95",
+    "track-frames.npz": "9c1a163a782b44065883a94436dd885f6a63b8ec8e3e171baea0fdeed71eda5e"
+  },
+  "frames": 60,
+  "first_elapsed_s": 0.000326,
+  "last_elapsed_s": 2.950505
+}

@@ -1,0 +1,491 @@
+{
+  "segments": [
+    {
+      "segment": "E0",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:16:08+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000327,
+      "last_elapsed_s": 4.950333,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "E0/preview.pgm",
+      "data": "E0/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "93c9ac03c1aae8d7950a902619b858761dc6905c0f324fe39449434b652345e7",
+        "track-frames.npz": "06f4ce417e3a8be4ae08c581101e6a9f86f87f89d7269b02c7d53f2cf23d814f"
+      }
+    },
+    {
+      "segment": "C0",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:24:43.525978+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000324,
+      "last_elapsed_s": 2.950338,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "C0/preview.pgm",
+      "data": "C0/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "bf4d3f3a9b2dd70651e6901a50ebbe4d33dd02f1ff343a80a04684ded7bf984d",
+        "track-frames.npz": "545da284a773b552b422123bc89ae1f7339c0b4242927390aef6ce1083968158"
+      }
+    },
+    {
+      "segment": "Cminus3",
+      "position_cm": -3,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:26:04.724992+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000331,
+      "last_elapsed_s": 2.950334,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus3/preview.pgm",
+      "data": "Cminus3/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "61437c7746f2cb2306bceb8008ff446947bfbbe6352a832b88db7e10b050ed10",
+        "track-frames.npz": "389ba45e6d1eee36e0f022d90fad7e888469da6a7a5e1b5e331764d5b3dcd5b7"
+      }
+    },
+    {
+      "segment": "Cplus3",
+      "position_cm": 3,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:27:53.816387+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000328,
+      "last_elapsed_s": 2.950384,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus3/preview.pgm",
+      "data": "Cplus3/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "244808173d72e9f89c09136ff5e7f79069e5109106334bb700f1a7f45c3dd3a5",
+        "track-frames.npz": "8834f2ba72c16203786acdecf81e22725057ef42d6fe3a75f38ca8a5bac54d4d"
+      }
+    },
+    {
+      "segment": "Cminus5",
+      "position_cm": -5,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:28:50.085558+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000325,
+      "last_elapsed_s": 2.95033,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus5/preview.pgm",
+      "data": "Cminus5/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "70590b3e8b03003e853ef43aa13c9675e4bc4529be98377321ac20b5147b895f",
+        "track-frames.npz": "fd688a62ae60eacd842614903d4096db84e814a07cb6e6ffc90db3f7521f4ae7"
+      }
+    },
+    {
+      "segment": "Cplus5",
+      "position_cm": 5,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:30:33.751710+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000323,
+      "last_elapsed_s": 2.950329,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus5/preview.pgm",
+      "data": "Cplus5/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "f61c21d21f30ca4af87df1bc2a304d02fc2c36f35ab2ca2a027576988d75a681",
+        "track-frames.npz": "7c5dcb945f32216ef5c7c9488569309651d8a028a487621b38f3bb76a03ca5f3"
+      }
+    },
+    {
+      "segment": "Cminus7",
+      "position_cm": -7,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:32:30.857273+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.001572,
+      "last_elapsed_s": 2.950333,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cminus7/preview.pgm",
+      "data": "Cminus7/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "0d415e0b45e66e8a19bf5d88e3a9893525148331b8a7267fac47580fe7d0da61",
+        "track-frames.npz": "3a30b3a8cd0d3dd15775b4115cd08d11772b77a95abf741ed4fc8db1a1505ead"
+      }
+    },
+    {
+      "segment": "Cplus7",
+      "position_cm": 7,
+      "angle_deg": null,
+      "tilt": null,
+      "started_at": "2026-12-09T22:33:41.439291+08:00",
+      "seconds": 3,
+      "visible_scale_cm": null,
+      "frames": 60,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 2.950505,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "Cplus7/preview.pgm",
+      "data": "Cplus7/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "74c1abfae94688f1edaf265720a3b45d1cdcd62c9091bf8f1ba37c280691fd95",
+        "track-frames.npz": "9c1a163a782b44065883a94436dd885f6a63b8ec8e3e171baea0fdeed71eda5e"
+      }
+    },
+    {
+      "segment": "T1",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_small",
+      "started_at": "2026-12-09T22:37:18.152104+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950335,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T1/preview.pgm",
+      "data": "T1/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "888542bdd52d12f0e3419668f48c6cedf42a0b8c16cfcf3816a2e588deb97ee4",
+        "track-frames.npz": "40ebd240cf0204617a0212d1c85c36d470c47758c0c1284a97601d6a4c706186"
+      }
+    },
+    {
+      "segment": "T2",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_medium",
+      "started_at": "2026-12-09T22:43:37.050172+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000332,
+      "last_elapsed_s": 4.950337,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T2/preview.pgm",
+      "data": "T2/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "a7e75ffbf400ed153bb25a68da09f4291273ad4981591df67893ff23f19a7c44",
+        "track-frames.npz": "462b2d37556ebf044836b5b063ac1e9a40021c4eb688b6e0955cbcd3c21819ed"
+      }
+    },
+    {
+      "segment": "T3",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "first_side_maximum",
+      "started_at": "2026-12-09T22:45:28.370476+08:00",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000329,
+      "last_elapsed_s": 4.950338,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T3/preview.pgm",
+      "data": "T3/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "56ef1449a2e3cb531f2e6809d3d7eebac16f238d1945a3edfc8768083974f008",
+        "track-frames.npz": "186fdeee3f1bca710b832838d7a1254e10ea54a06ecabb8f02a178e922a84092"
+      }
+    },
+    {
+      "segment": "T4",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 小幅倾斜",
+      "started_at": "2026-12-09T23:02:45+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950554,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T4/preview.pgm",
+      "data": "T4/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "d2a257bf5f24c27812cc3334d84e83af6badf828883b53dbfaab67d1806d9f41",
+        "track-frames.npz": "3e677ac7ca5dc7c1c193c4381a5ae93465bc4146f13f3415ae1199bac752161c"
+      }
+    },
+    {
+      "segment": "T5",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 中等倾斜",
+      "started_at": "2026-12-09T23:03:23+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000323,
+      "last_elapsed_s": 4.950369,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T5/preview.pgm",
+      "data": "T5/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "3b15378949a30c01920194b51ca7261daec0cea59964cb9eba1391001aa3bd9c",
+        "track-frames.npz": "579d9b39839e774a42a4eecd86ca814ff5850a37bd5aa65ea6ae22d97e5dc817"
+      }
+    },
+    {
+      "segment": "T6",
+      "position_cm": 0,
+      "angle_deg": null,
+      "tilt": "反方向 · 最大倾斜",
+      "started_at": "2026-12-09T23:04:00+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000328,
+      "last_elapsed_s": 4.950333,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T6/preview.pgm",
+      "data": "T6/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "1324423fc794e10a679d98aa5b16005dc8a23c2136004a7c7f6a899c79c0e884",
+        "track-frames.npz": "c2bfaca69742a711f56a70bfd08a45ebdd4d5c98d5a2953c252accb9ddde0d1c"
+      }
+    },
+    {
+      "segment": "T7",
+      "position_cm": 5,
+      "angle_deg": null,
+      "tilt": "原方向 · +5 cm",
+      "started_at": "2026-12-09T23:07:02+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000327,
+      "last_elapsed_s": 4.950418,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T7/preview.pgm",
+      "data": "T7/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "e011da5dc6d629619b0e267207b00fb72a45c18a5ee79671f331f042d5ad870f",
+        "track-frames.npz": "6f3faa02e51ea415e64b0bbc5a404438b142716ff0db9eb893dbb3d83e8c2392"
+      }
+    },
+    {
+      "segment": "T8",
+      "position_cm": -5,
+      "angle_deg": null,
+      "tilt": "反方向 · −5 cm",
+      "started_at": "2026-12-09T23:07:56+0800",
+      "seconds": 5,
+      "visible_scale_cm": null,
+      "frames": 100,
+      "first_elapsed_s": 0.000326,
+      "last_elapsed_s": 4.950375,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "T8/preview.pgm",
+      "data": "T8/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "057a168406c7273a0da9c258d5fa6c08a535dcff84e8889e8388c9d13a7cf904",
+        "track-frames.npz": "4200bf5f7cb5249cacf4b928ec0836c7b8bac06acb04ae6e01997627a494eda3"
+      }
+    },
+    {
+      "segment": "E1",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": "空管 · 来回倾斜",
+      "started_at": "2026-12-09T23:09:13+0800",
+      "seconds": 10,
+      "visible_scale_cm": null,
+      "frames": 200,
+      "first_elapsed_s": 0.000325,
+      "last_elapsed_s": 9.950335,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "E1/preview.pgm",
+      "data": "E1/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "77b713401f3dfcf9870148bad9da069877046b95b7bd88264ff2488f9b976617",
+        "track-frames.npz": "0476af04d8dbda5a5db44a9e362484b8c8a0980951d96e5e3dd2e27f01a8d15a"
+      }
+    },
+    {
+      "segment": "R",
+      "position_cm": null,
+      "angle_deg": null,
+      "tilt": "滚球 · 来回倾斜",
+      "started_at": "2026-12-09T23:12:24+0800",
+      "seconds": 30,
+      "visible_scale_cm": null,
+      "frames": 600,
+      "first_elapsed_s": 0.000347,
+      "last_elapsed_s": 29.950967,
+      "roi_xywh": [
+        0,
+        82,
+        640,
+        187
+      ],
+      "sensor_mode": "1920x1080@60",
+      "channel": "640x360 grayscale",
+      "nominal_sampling_hz": 20,
+      "preview": "R/preview.pgm",
+      "data": "R/track-frames.npz",
+      "sha256": {
+        "preview.pgm": "e361e3e2c50a38b1462c2b2e4eb25a13e9dbe86f0fea2b1951ac909398543c73",
+        "track-frames.npz": "850f13b977c169ec8b4f9293023f994f1e5f94b4c0ab904a07aec5586d8c001a"
+      }
+    }
+  ],
+  "ruler_note": "纸尺有胶斑，约在 −7～−4、−3、+3～+5、+11 cm。右端控制机构保留。"
+}

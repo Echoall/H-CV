@@ -1,0 +1,15 @@
+{
+  "remote": "/sdcard/hcv/run/a2-approved-cminus3-222604",
+  "board_sha256": {
+    ".pgm": "61437c7746f2cb2306bceb8008ff446947bfbbe6352a832b88db7e10b050ed10",
+    ".raw": "5310fa420e26f856e3b41ae05379f03229de34ae148a38b2ce4eebeec0a0a275",
+    ".time": "7452781c8b32d97337b533c6f68de38ce9b456c509b39ae2db8b81dba0e4c8a5"
+  },
+  "local_sha256": {
+    "preview.pgm": "61437c7746f2cb2306bceb8008ff446947bfbbe6352a832b88db7e10b050ed10",
+    "track-frames.npz": "389ba45e6d1eee36e0f022d90fad7e888469da6a7a5e1b5e331764d5b3dcd5b7"
+  },
+  "frames": 60,
+  "first_elapsed_s": 0.000331,
+  "last_elapsed_s": 2.950334
+}
