@@ -129,9 +129,29 @@ def _validate(config):
     _require(len(positions) == 3 and all(type(value) in (int, float) for value in positions)
              and -125 <= positions[0] < positions[1] < positions[2] <= 125, "markers.x_mm")
     _require(markers["polarity"] in ("dark", "bright"), "markers.polarity")
-    _require(config["detector"]["name"] in ("blob", "profile", "hybrid"), "detector.name")
+    _require(config["detector"]["name"] in ("blob", "profile", "hybrid", "ruler"), "detector.name")
     if config["detector"]["name"] == "hybrid":
         hybrid_geometry(config)
+    elif config["detector"]["name"] == "ruler":
+        _require((detect["width"], detect["height"], detect["format"], detect["crop"])
+                 == (640, 360, "GRAYSCALE", None), "chn_detect for ruler")
+        _require(roi == {"x": 0, "y": 0, "w": 640, "h": 360}, "roi for ruler")
+        _require(not sensor["hmirror"] and not sensor["vflip"], "sensor orientation for ruler")
+        params = config["detector"]["params"]
+        field = "detector.params for ruler"
+        limits = (("min_edge_rise", 254), ("min_zero_contrast", 1020),
+                  ("min_tick_contrast", 1020), ("min_end_contrast", 510),
+                  ("gradient_floor", 254), ("gradient_cap", 127), ("min_score", 4826),
+                  ("center_floor", 254), ("center_cap", 255),
+                  ("min_columns", 21), ("min_texture", 21), ("min_mass", 5355))
+        _require(params.get("profile") == "competition-10mm-v1"
+                 and len(params) == len(limits) + 1, field)
+        for key, high in limits:
+            value = params.get(key)
+            _require(type(value) is int and 1 <= value <= high, field + "." + key)
+        _require(params["center_floor"] >= params["gradient_floor"]
+                 and params["min_score"] <= 38 * params["gradient_cap"]
+                 and params["min_mass"] <= 21 * params["center_cap"], field)
 
     tracker = config["tracker"]
     for name in ("q_accel", "r_meas", "gate_mm"):
@@ -215,7 +235,7 @@ def hybrid_geometry(config):
 
 def runtime_config_warning(config):
     """Return a startup warning and ICD error for an uncalibrated polarity."""
-    if config["detector"]["name"] == "hybrid":
+    if config["detector"]["name"] in ("hybrid", "ruler"):
         return None, 0
     polarity = config["detector"]["params"].get("polarity")
     if polarity == "both":
@@ -256,6 +276,8 @@ def calibration_fingerprint(config):
         # A different center estimator must never silently reuse an old LUT.
         payload["hybrid_geometry"] = hybrid_geometry(config)
         payload["hybrid_refinement"] = params["hybrid_refinement"]
+    if config["detector"]["name"] == "ruler":
+        payload["ruler_profile"] = params
     digest = hashlib.sha256()
     digest.update(_canonical_json(payload).encode("utf-8"))
     return binascii.hexlify(digest.digest()).decode("ascii")[:16]

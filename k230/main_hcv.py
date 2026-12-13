@@ -139,7 +139,9 @@ def _exists(path):
 
 
 def _load_lut(config, width, path="/sdcard/hcv/calib.json"):
-    nominal = PixelLUT((0.0, float(width - 1)), (NOMINAL_MIN_MM, NOMINAL_MAX_MM))
+    span = (NOMINAL_MIN_MM, NOMINAL_MAX_MM)
+    ruler = config["detector"]["name"] == "ruler"
+    nominal = PixelLUT(span if ruler else (0.0, float(width - 1)), span)
     if not _exists(path):
         return nominal, False, 0, ERR_CALIB_MISSING, None
     try:
@@ -160,6 +162,19 @@ def make_hybrid(config, image_factory=None):
     rule = config["detector"]["params"].get("hybrid_refinement")
     detector = HybridDetector(roi["w"], rows, diameter, image_factory, rule)
     return detector, (roi["x"], roi["y"] + first_row)
+
+
+def make_frame_detector(config, image_factory=None):
+    """Use the same sensor-frame measurement path in the runner and preview."""
+    if config["detector"]["name"] == "ruler":
+        from hcv.detect_ruler import RulerDetector
+        return RulerDetector(config["detector"]["params"], image_factory), (0, 0)
+    return make_hybrid(config, image_factory)
+
+
+def _reading(detector):
+    # The ruler's u is for drawing only. Its calibration input is in mm.
+    return getattr(detector, "position_mm", detector.u)
 
 
 def configure_detector_sensor(sensor, config):
@@ -405,7 +420,7 @@ def _allocation_probe(
             quality_min = min(quality_min, detector.quality)
             quality_max = max(quality_max, detector.quality)
         before = gc.mem_free()
-        position_mm = lut.map(detector.u) if found else None
+        position_mm = lut.map(_reading(detector)) if found else None
         after = gc.mem_free()
         stage_deltas[3][frame_count] = before - after
 
@@ -614,18 +629,21 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         roi = config["roi"]
         x0, y0, width, height = roi["x"], roi["y"], roi["w"], roi["h"]
         roi_bounds = (x0, y0, width, height)
-        roi_pixels = bytearray(width * height)
-        profile_pixels = bytearray(width)
-        import ulab.numpy as np
-        profile_array = np.frombuffer(profile_pixels, dtype=np.uint8)
+        frame_detector = config["detector"]["name"] in ("hybrid", "ruler")
+        roi_pixels = profile_pixels = profile_array = None
+        if not frame_detector:
+            roi_pixels = bytearray(width * height)
+            profile_pixels = bytearray(width)
+            import ulab.numpy as np
+            profile_array = np.frombuffer(profile_pixels, dtype=np.uint8)
         calibration = (
             _load_lut(config, width) if calibration_path is None
             else _load_lut(config, width, calibration_path)
         )
         lut, calib_ok, calib_id, lut_err, background = calibration
         hybrid_origin = None
-        if config["detector"]["name"] == "hybrid":
-            detector, hybrid_origin = make_hybrid(config)
+        if frame_detector:
+            detector, hybrid_origin = make_frame_detector(config)
         else:
             if background is None:
                 image = sensor.snapshot(chn=channel, timeout=1000)
@@ -652,6 +670,9 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             allocation_fast_probe = array("i", [0] * 8)
         gc.collect()
         gc.disable()
+        # Bound temporary numeric storage on small heaps. An early collection
+        # goes through the normal timing and dropped-frame accounting below.
+        ruler_reserve = gc.mem_free() // 4 if config["detector"]["name"] == "ruler" else 0
         started_us = time.ticks_us()
         round_start_us = started_us
         next_status_us = started_us
@@ -728,7 +749,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
                 detector.update(image, hybrid_origin[0], hybrid_origin[1])
             found = detector.found
             quality = detector.quality if found else 0
-            u_px = detector.u if found else None
+            reading = _reading(detector) if found else None
             if found:
                 found_count += 1
                 found_streak += 1
@@ -738,13 +759,13 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             health.add("detect", time.ticks_diff(time.ticks_us(), detect_start))
 
             map_start = time.ticks_us()
-            position_mm = lut.map(u_px) if measurement_found else None
+            position_mm = lut.map(reading) if measurement_found else None
             extrapolated = False
             if calib_ok and position_mm is not None:
                 if not NOMINAL_MIN_MM <= position_mm <= NOMINAL_MAX_MM:
                     position_mm = None
                 else:
-                    extrapolated = u_px < lut.pixels[0] or u_px > lut.pixels[-1]
+                    extrapolated = reading < lut.pixels[0] or reading > lut.pixels[-1]
             health.add("map", time.ticks_diff(time.ticks_us(), map_start))
 
             track_start = time.ticks_us()
@@ -893,7 +914,8 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
             round_now_us = time.ticks_us()
             if (
                 round_start_us is not None
-                and time.ticks_diff(round_now_us, round_start_us) >= 30_000_000
+                and (time.ticks_diff(round_now_us, round_start_us) >= 30_000_000
+                     or (ruler_reserve and gc.mem_free() < ruler_reserve))
             ):
                 _log_memory(round_index, "before_gc")
                 gc_start = time.ticks_us()
