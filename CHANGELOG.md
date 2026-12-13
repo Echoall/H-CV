@@ -1,15 +1,37 @@
 # K230 板端开发日志
 
-**当前开发版 [A-1.3](https://github.com/Echoall/H-CV/tree/A-1.3/k230)　｜　上一版 [A-1.2](https://github.com/Echoall/H-CV/tree/A-1.2/k230)　｜　[下载主程序和回退包](https://github.com/Echoall/H-CV/releases/tag/A-1.3)**
+**当前联调版 [A-1.3-LINK](https://github.com/Echoall/H-CV/tree/A-1.3-LINK/k230)　｜　识别基线 [A-1.3](https://github.com/Echoall/H-CV/tree/A-1.3/k230)　｜　[下载主程序和回退包](https://github.com/Echoall/H-CV/releases/tag/A-1.3-LINK)**
 
 只给板上主程序编号。电脑工具、照片收集、分析脚本和中间实验不占用版本号。每个发布版本对应一个固定的 Git 标签，后续修复用新标签。标定编号 `calib_id`、CanMV 固件版本和主程序版本分别管理。
 
 | 版本 | 修改内容 | 使用状态 |
 |---|---|---|
+| [A-1.3-LINK](https://github.com/Echoall/H-CV/tree/A-1.3-LINK/k230) | 保持识别算法，增加实车球位串口发送和 USB 手动控制 | 旧图和模拟串口已验证，待电控实板联调 |
 | [A-1.3](https://github.com/Echoall/H-CV/tree/A-1.3/k230) | 按杆上活动刻度换算位置，核对管口，过滤支架和胶带反光 | 实机演示版，独立回放完成，待现场与实车验收 |
 | [A-1.2](https://github.com/Echoall/H-CV/tree/A-1.2/k230) | 比赛高度检测范围、反光下的球心修正、两端管口过滤、配置与标定匹配检查、可读取的程序版本 | 实机演示版，等待现场验收 |
 | [A-1.1](https://github.com/Echoall/H-CV/tree/A-1.1/k230) | 修复串口接收异常导致主循环中断 | 本轮开发基线和回退点 |
 | [A-1](https://github.com/Echoall/H-CV/tree/A-1/k230) | 固定检测范围、球心识别、位置查表、跟踪、串口上报和上电启动 | 最早保留的基线 |
+
+## A-1.3-LINK　2026-12-13
+
+[主代码 e26f61c](https://github.com/Echoall/H-CV/commit/e26f61c73d4e09fd92dffac7dd5ebf059e080b4a) · [与 A-1.3 比较](https://github.com/Echoall/H-CV/compare/A-1.3...A-1.3-LINK) · [联调入口](k230/car_link.py) · [球位和发送](k230/hcv/vehicle_ball.py)
+
+沿用 A-1.3 的识别算法、比赛配置和版本字段 `0x0103`。后缀 LINK 表示增加只在电脑控制下工作的实车通信。用启动标识 `A-1.3-LINK` 区分联调版。
+
+- **部署与启动**　整套程序放在 `/sdcard/hcv/k230_a13_link/`，另放本机位的 `calib.json`。手动入口为 `car_link.py`。保留旧的 `main_hcv.py` 供复用硬件配置与检测器，直接执行旧入口会走旧通信逻辑。联调版未接管自启动。
+- **预览与发送**　启动时打印并逐字节检查两条已知 BALL 帧。完成预览且标定匹配后才接受手动开启。每 20 ms 安排一次新测量，预览按需低频取图。停止发送后仍可看画面。USB 控制命令为 `f` 请求并续约一张预览、`+` 开启、`-` 停发、`q` 退出。约 400 ms 未收到预览请求即停发，约 3 秒无请求结束会话。恢复联络后必须手动再开。本次会话最长约 30 分钟。
+- **接线与格式**　K230 UART1 TX 位于 IO3，接 STM32 PB11（USART3_RX），两板共地。115200、8N1、单向，只发 19 字节 BALL，帧头为 `A5 5A 0F 01`。CRC8 从 LEN 算到负载末尾，序号对 256 取模。位置和速度以 0.1 mm、0.1 mm/s 为单位。时间戳取图像返回后的毫秒低 16 位，延迟为到写入前的实际处理时间，倾角未知填 −32768。
+- **本次联调约定**　有效为 `0x05`、质量 255。无球、刻度不清、确认中、异常跳变或过期时继续发 `0x00`，质量、原始位置、滤波位置和速度均为 0。接收端必须先判状态再用数值。该约定优先于旧文档中丢球使用哨兵的描述，仅适用于 LINK。预测值不作为实测位置。
+- **查看记录**　完整写入 19 字节后才记录成功，并通过 USB 报告同一帧的原始字节。短写或写入异常立即停发。UART 不等待回包、不重发。板端写出计数不能证明 STM32 实收。
+
+### 联调验证范围
+
+| 项目 | 结果 |
+|---|---|
+| 电脑回归 | 原有 467 项通过。模拟串口 976 帧，692 帧有效、284 帧无效。用仓库 STM32 C 接收代码和模拟硬件接口核对正反方向、速度和丢球判断。 |
+| K230 回放 | 12 张旧图、72 次模拟写入。验证两条自检帧、七个参考位置、空管和固定球。模拟失联约 401 ms 停发，短写停止且不计成功。 |
+| USB 联调回放 | 用旧图局部重建有球和空管交替输入。120 组图像与读数配对，模拟串口 415 帧，首段约 49.53 Hz。已验证手动停发、继续预览、模拟失联后不自动再开及退出释放。 |
+| 待实车验证 | 真摄像头连续工作时的频率、端到端延迟、PB11 实收和机构闭环。仓库的 C 接收样例使用 USART1，实车需要电控侧核对 USART3。机位标定和电脑操作工具留在本机。 |
 
 ## A-1.3　2026-12-13
 
@@ -74,14 +96,15 @@
 
 ## 怎样回退
 
-**板上本轮安装**　A-1.3 放在 `/sdcard/hcv/k230_a13/`，停止新版实测后可以重新选择 A-1.2。A-1.2 放在 `/sdcard/hcv/k230_a12/`，原有 `/sdcard/hcv/m4_autostart/`、根目录 `main.py`、原配置、旧标定和跳过自启开关均保留。关闭演示即释放设备。关闭演示不会自动启动旧程序。原有维护开关启用时，重新上电也不会自动运行电控链路。
+**板上本轮安装**　A-1.3-LINK 位于独立目录 `/sdcard/hcv/k230_a13_link/`。停止发送并关闭预览后，可直接切回原版 A-1.3 仅显示球位。A-1.3 放在 `/sdcard/hcv/k230_a13/`，停止新版实测后可以重新选择 A-1.2。A-1.2 放在 `/sdcard/hcv/k230_a12/`，原有 `/sdcard/hcv/m4_autostart/`、根目录 `main.py`、原配置、旧标定和跳过自启开关均保留。关闭演示即释放设备。关闭演示不会自动启动旧程序。原有维护开关启用时，重新上电也不会自动运行电控链路。
 
-**取回程序**　打开[发布页](https://github.com/Echoall/H-CV/releases/tag/A-1.3)，按版本下载 `H-CV-K230-A-1.1.zip`、`H-CV-K230-A-1.2.zip` 或 `H-CV-K230-A-1.3.zip`，与 `SHA256SUMS.txt` 核对。每包包含一套 `main_hcv.py`、`hcv/` 运行模块和 `config.json`。包内不含根目录自启脚本、机位标定、可视化界面或电脑工具。恢复时整套选择对应版本，并配对同机位的标定。当前比赛高度不能沿用旧机位的临时表。
+**取回程序**　打开[发布页](https://github.com/Echoall/H-CV/releases/tag/A-1.3-LINK)，下载 `H-CV-K230-A-1.3-LINK.zip`，或按回退版本下载 `H-CV-K230-A-1.1.zip`、`H-CV-K230-A-1.2.zip` 或 `H-CV-K230-A-1.3.zip`，与 `SHA256SUMS.txt` 核对。每包包含一套 `main_hcv.py`、`hcv/` 运行模块和 `config.json`。包内不含根目录自启脚本、机位标定、可视化界面或电脑工具。恢复时整套选择对应版本，并配对同机位的标定。当前比赛高度不能沿用旧机位的临时表。
 
 **从 Git 提取源码**　在现有仓库中执行以下命令即可分开存放各版源码。它不会切换工作分支、覆盖正在编辑的文件或写入设备。若同名压缩包已存在，请另取文件名。
 
 ```powershell
 git fetch origin --tags
+git archive --format=zip -o K230-source-A-1.3-LINK.zip A-1.3-LINK k230/car_link.py k230/main_hcv.py k230/hcv k230/config.competition.json
 git archive --format=zip -o K230-source-A-1.1.zip A-1.1 k230/main_hcv.py k230/hcv k230/config.example.json
 git archive --format=zip -o K230-source-A-1.3.zip A-1.3 k230/main_hcv.py k230/hcv k230/config.competition.json
 git archive --format=zip -o K230-source-A-1.2.zip A-1.2 k230/main_hcv.py k230/hcv k230/config.competition.json
