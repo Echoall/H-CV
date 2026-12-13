@@ -16,7 +16,7 @@ class UART1Link:
         try:
             self.mux.set_function(TX_IO, FPIOA.UART1_TXD)
             self.mux.set_function(RX_IO, FPIOA.UART1_RXD)
-            kwargs = {"bits": 8, "stop": 1, "timeout": 2}
+            kwargs = {"bits": 8, "parity": UART.PARITY_NONE, "stop": 1, "timeout": 2}
             if txbuf is not None:
                 kwargs["txbuf"] = txbuf
             self.uart = UART(UART.UART1, baud, **kwargs)
