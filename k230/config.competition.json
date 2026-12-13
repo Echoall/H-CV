@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "sensor": {
+    "id": 2,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "hmirror": false,
+    "vflip": false
+  },
+  "chn_detect": {
+    "width": 640,
+    "height": 360,
+    "format": "GRAYSCALE",
+    "crop": null
+  },
+  "chn_stream": {
+    "width": 1280,
+    "height": 720,
+    "format": "YUV420SP"
+  },
+  "isp": {
+    "ae_lock": true,
+    "exposure_us": 3000,
+    "gain": null,
+    "awb_lock": true
+  },
+  "roi": {
+    "x": 64,
+    "y": 150,
+    "w": 504,
+    "h": 48
+  },
+  "markers": {
+    "enabled": true,
+    "x_mm": [
+      -110.0,
+      0.0,
+      110.0
+    ],
+    "search_px": 12,
+    "polarity": "dark"
+  },
+  "detector": {
+    "name": "hybrid",
+    "params": {
+      "hybrid_diameter_px": 20,
+      "hybrid_first_row": 20,
+      "hybrid_rows": 20,
+      "hybrid_refinement": {
+        "radius": 18,
+        "floor": 3,
+        "cap": 8,
+        "end_zone": 20,
+        "min_columns": 11
+      }
+    }
+  },
+  "tracker": {
+    "q_accel": 2000.0,
+    "r_meas": 0.3,
+    "gate_mm": 15.0,
+    "coast_max": 3,
+    "reacquire_frames": 3
+  },
+  "uart": {
+    "id": 1,
+    "tx_pin": 3,
+    "rx_pin": 4,
+    "baud": 115200
+  },
+  "status_hz": 2,
+  "latency_const_ms": 0,
+  "wifi": {
+    "mode": "off",
+    "ssid": "HCV-0000",
+    "channel": 6,
+    "password": "SEE_LOCAL"
+  },
+  "stream": {
+    "enabled": false,
+    "port": 8554,
+    "path": "hcv",
+    "fps": 30,
+    "bitrate_kbps": 2000,
+    "gop": 15
+  },
+  "telemetry": {
+    "enabled": false,
+    "hello_port": 9101,
+    "data_port": 9100,
+    "batch_ms": 100
+  },
+  "log": {
+    "level": "info",
+    "run_csv": false
+  },
+  "safe_boot": {
+    "button_gpio": null,
+    "skip_file": "/sdcard/hcv/SKIP_AUTOSTART"
+  }
+}

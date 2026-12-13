@@ -29,6 +29,7 @@ from hcv.health import STAGES, TimingWindow
 from hcv.link_uart import UART1Link
 from hcv.tracker import KalmanTracker
 from hcv.proto import (
+    FW_VER,
     INV,
     MSG_CMD,
     MSG_RUN_INFO,
@@ -59,7 +60,6 @@ ERR_PROCESS_TIMEOUT = 7
 ERR_CONFIG = 10
 ERR_UNKNOWN = 255
 
-FW_VER = 0x0100
 NOMINAL_MIN_MM = -125.0
 NOMINAL_MAX_MM = 125.0
 ALLOC_PROBE_STAGES = (
@@ -151,6 +151,15 @@ def _load_lut(config, width, path="/sdcard/hcv/calib.json"):
         return lut, True, calibration_id, 0, background
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return nominal, False, 0, ERR_CALIB_MISMATCH, None
+
+
+def make_hybrid(config, image_factory=None):
+    """Shared board setup for live measurements and the local visual check."""
+    diameter, first_row, rows = hybrid_geometry(config)
+    roi = config["roi"]
+    rule = config["detector"]["params"].get("hybrid_refinement")
+    detector = HybridDetector(roi["w"], rows, diameter, image_factory, rule)
+    return detector, (roi["x"], roi["y"] + first_row)
 
 
 def configure_detector_sensor(sensor, config):
@@ -538,6 +547,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         channel = 1
         if allocation_probe:
             raise ValueError("allocation probe requires exclusive sensor access")
+    print("HCV_VERSION,A-%d.%d" % (FW_VER >> 8, FW_VER & 255))
     warning, warning_err = runtime_config_warning(config)
     if warning:
         print("HCV_CONFIG_WARNING," + warning)
@@ -615,9 +625,7 @@ def run(max_runtime_s=10, max_frames=None, allocation_probe=False, observe_ball=
         lut, calib_ok, calib_id, lut_err, background = calibration
         hybrid_origin = None
         if config["detector"]["name"] == "hybrid":
-            diameter, first_row, rows = hybrid_geometry(config)
-            hybrid_origin = (x0, y0 + first_row)
-            detector = HybridDetector(width, rows, diameter)
+            detector, hybrid_origin = make_hybrid(config)
         else:
             if background is None:
                 image = sensor.snapshot(chn=channel, timeout=1000)

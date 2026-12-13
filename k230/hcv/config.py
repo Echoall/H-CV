@@ -199,6 +199,17 @@ def hybrid_geometry(config):
     _require(type(first) is int and 0 <= first < roi["h"], "detector.params.hybrid_first_row")
     _require(type(height) is int and 0 < height <= min(255, roi["h"] - first),
              "detector.params.hybrid_rows")
+    if "hybrid_refinement" in params:
+        rule = params["hybrid_refinement"]
+        field = "detector.params.hybrid_refinement"
+        _require(isinstance(rule, dict) and len(rule) == 5 and type(diameter) is int, field)
+        for name in ("radius", "floor", "cap", "end_zone", "min_columns"):
+            _require(type(rule.get(name)) is int, field + "." + name)
+        _require(1 <= rule["radius"] <= roi["w"] // 2, field + ".radius")
+        _require(0 <= rule["floor"] < 255, field + ".floor")
+        _require(1 <= rule["cap"] <= 255, field + ".cap")
+        _require(1 <= rule["end_zone"] <= roi["w"] // 2, field + ".end_zone")
+        _require(1 <= rule["min_columns"] <= 2 * rule["radius"] + 1, field + ".min_columns")
     return diameter, first, height
 
 
@@ -240,6 +251,11 @@ def calibration_fingerprint(config):
         "vflip": sensor["vflip"],
         "detector.name": config["detector"]["name"],
     }
+    params = config["detector"]["params"]
+    if config["detector"]["name"] == "hybrid" and "hybrid_refinement" in params:
+        # A different center estimator must never silently reuse an old LUT.
+        payload["hybrid_geometry"] = hybrid_geometry(config)
+        payload["hybrid_refinement"] = params["hybrid_refinement"]
     digest = hashlib.sha256()
     digest.update(_canonical_json(payload).encode("utf-8"))
     return binascii.hexlify(digest.digest()).decode("ascii")[:16]

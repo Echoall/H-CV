@@ -50,8 +50,15 @@ def _interpolated(values, count, fixed_position):
 
 
 class HybridDetector:
-    def __init__(self, width, height, diameter_px, image_factory=None):
+    def __init__(self, width, height, diameter_px, image_factory=None, refinement=None):
         self.pool_options = {}
+        self.refine = refinement is not None
+        if self.refine:
+            self.edge_radius = refinement["radius"]
+            self.edge_floor = refinement["floor"]
+            self.edge_cap = refinement["cap"]
+            self.edge_zone = refinement["end_zone"]
+            self.edge_support = refinement["min_columns"]
         if image_factory is None:
             from image import ALLOC_REF, GRAYSCALE, Image
 
@@ -98,9 +105,35 @@ class HybridDetector:
         if not self.found:
             self.quality = 0
             return
-        self.u = self._center(proposal)
+        center = self._center(proposal)
+        if self.refine:
+            center = self._edge_center(center)
+            if center is None:
+                self.found = False
+                self.quality = 0
+                return
+        self.u = center
         # The selected reference reports a binary gate and no confidence score.
         self.quality = 255
+
+    def _edge_center(self, center):
+        # energy[i] is the gradient between pixels i and i + 1. Limit glints
+        # and reject narrow end-cap edges instead of returning a false ball.
+        mid = round(center)
+        radius, energy = self.edge_radius, self.energy
+        floor, cap = self.edge_floor, self.edge_cap
+        mass = moment = active = 0
+        for i in range(max(0, mid - radius), min(len(energy), mid + radius + 1)):
+            weight = min(cap, energy[i] - floor)
+            if weight > 0:
+                mass += weight
+                moment += (2 * i + 1) * weight
+                active += 1
+        if mass:
+            center = moment / (2 * mass)
+        if min(center, len(energy) - center) < self.edge_zone and active < self.edge_support:
+            return None
+        return center
 
     def _proposal(self):
         n, hist, energy = self.gradient_count, self.histogram, self.energy

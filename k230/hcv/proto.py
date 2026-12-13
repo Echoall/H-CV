@@ -3,6 +3,7 @@
 import struct
 
 
+FW_VER = 0x0102
 SOF0 = 0xA5
 SOF1 = 0x5A
 MSG_BALL = 0x01
